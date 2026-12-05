@@ -61,7 +61,7 @@ jobs:
       - name: Verify search content and default brand icon preservation
         run: |
           node --test docs/car-data-preview/scripts/search-intent-content.test.mjs docs/car-data-preview/scripts/favicon-ico.test.mjs docs/car-data-preview/scripts/ranking-calculator-links.test.mjs
-          node --test docs/car-data-preview/scripts/search-editorial-context.test.mjs
+          node --test docs/car-data-preview/scripts/search-editorial-context.test.mjs docs/car-data-preview/scripts/search-vehicle-fuel-answers.test.mjs
       - name: Verify new calculator arithmetic and official snapshot semantics
         run: |
           node --test docs/car-data-preview/scripts/annual-mileage.test.mjs docs/car-data-preview/scripts/annual-mileage-page.test.mjs docs/car-data-preview/scripts/car-inspection.test.mjs

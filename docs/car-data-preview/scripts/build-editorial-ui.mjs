@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {applySearchIntentContent} from './search-intent-content.mjs';
 import {applySearchEditorialContext} from './search-editorial-context.mjs';
+import {applySearchVehicleFuelAnswer} from './search-vehicle-fuel-answers.mjs';
 import {applyHybridRankingCalculatorLinks} from './ranking-calculator-links.mjs';
 import {patchSavedConditions} from './saved-conditions.mjs';
 
@@ -54,7 +55,7 @@ function homeMain(html){
  const panels=compareGroups.map(([key,label,slugs],groupIndex)=>`<div class="home-compare-panel" id="home-compare-${key}" role="tabpanel"${groupIndex?' hidden':''}>${slugs.map(slug=>{const file=path.join(root,'compare',slug,'index.html');if(!fs.existsSync(file))return '';const source=fs.readFileSync(file,'utf8'),title=stripHtml(source.match(/<h1>([\s\S]*?)<\/h1>/)?.[1]),lead=stripHtml(source.match(/<p class="comparison-lead"[^>]*>([\s\S]*?)<\/p>/)?.[1]);return `<a class="home-compare-row" href="./compare/${slug}/"><strong>${escapeHtml(title)}</strong><span>${escapeHtml(lead)}</span><b>비교하기</b></a>`}).join('')}</div>`).join('');
  const comparison=`<section class="home-compare"><div class="home-compare-head"><h2>인기 비교</h2><a href="./compare/">직접 비교하기</a></div><div class="home-compare-tabs" role="tablist" aria-label="비교 유형">${compareGroups.map(([key,label],i)=>`<button type="button" role="tab" aria-selected="${i===0}" aria-controls="home-compare-${key}" data-home-tab="${key}">${label}</button>`).join('')}</div>${panels}</section>`;
  const heroSources=heroImage.files.map(file=>`./${file.path} ${file.width}w`).join(', '),heroFallback=heroImage.files.at(-1);
- const hero=`<section class="editorial-hero"><div class="hero-intro"><h1>차량 찾기부터 비교·계산·순위·리콜까지</h1><form class="db-search" action="./cars/" method="get"><input name="q" type="search" placeholder="그랜저, 아이오닉 5, 쏘렌토…" aria-label="차량 검색"><button type="submit">검색</button></form><nav class="home-quick" aria-label="빠른 비교"><a href="./compare/grandeur-vs-k8/">그랜저 vs K8</a><a href="./compare/sorento-vs-santafe/">쏘렌토 vs 싼타페</a><a href="./compare/grandeur-gasoline-vs-hybrid/">가솔린 vs 하이브리드</a><a href="./tools/car-tax/">자동차세 계산기</a></nav></div><figure class="home-hero-visual" aria-label="아이오닉 6 스튜디오 사진"><picture><source type="image/webp" srcset="${heroSources}" sizes="100vw"><img src="./${heroFallback.path}" width="${heroFallback.width}" height="${heroFallback.height}" alt="스튜디오에 주차된 검은색 아이오닉 6 측면" fetchpriority="high" decoding="async"></picture></figure></section>`;
+ const hero=`<section class="editorial-hero"><div class="hero-intro"><h1>차량 찾기부터 비교·계산·순위·리콜까지</h1><form class="db-search" action="./cars/" method="get"><input name="q" type="search" placeholder="그랜저, 아이오닉 5, 쏘렌토…" aria-label="차량 검색"><button type="submit">검색</button></form><nav class="home-quick" aria-label="빠른 비교"><a href="./compare/grandeur-vs-k8/">그랜저 vs K8</a><a href="./compare/sorento-vs-santafe/">쏘렌토 vs 싼타페</a><a href="./compare/grandeur-gasoline-vs-hybrid/">가솔린 vs 하이브리드</a><a href="./tools/car-tax/">자동차세 계산기</a></nav><nav class="home-tool-links" aria-label="차량 검사 및 할부 도구"><a href="./tools/car-inspection/">자동차 검사 기간 확인</a><a href="./tools/car-installment/">자동차 할부 계산</a></nav></div><figure class="home-hero-visual" aria-label="아이오닉 6 스튜디오 사진"><picture><source type="image/webp" srcset="${heroSources}" sizes="100vw"><img src="./${heroFallback.path}" width="${heroFallback.width}" height="${heroFallback.height}" alt="스튜디오에 주차된 검은색 아이오닉 6 측면" fetchpriority="high" decoding="async"></picture></figure></section>`;
  return `<main class="editorial-home">${hero}${comparison}${catalog}</main>`;
 }
 function shell(prefix,route){
@@ -186,6 +187,7 @@ function walk(dir){
   if(route.startsWith('qa/'))html=html.replace(/^[ \t]+$/gm,'');
   html=applySearchIntentContent(html,route);
   html=applySearchEditorialContext(html,route);
+  html=applySearchVehicleFuelAnswer(html,route);
   if(route==='rankings/hybrid-fuel-economy/index.html')html=applyHybridRankingCalculatorLinks(html,allCalcData);
   html=patchSavedConditions(html,route);
   fs.writeFileSync(file,brandHtml(html,prefix,route==='index.html'));
