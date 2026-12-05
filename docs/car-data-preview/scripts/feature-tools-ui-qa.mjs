@@ -161,6 +161,7 @@ async function seedGeometry(page, route) {
   if(route===routes[2]){
     await loanValues(page);
     await page.locator('#carInstallmentForm button[type="submit"]').click();
+    await page.locator('#loanPrincipalHelper summary').click();
     await page.locator('#loanSchedule summary').click();
   }
   if (route === fuelTripRoute) {
@@ -488,6 +489,7 @@ try {
     await page.locator('#carInstallmentForm button[type="submit"]').click();
     const helper = page.locator('#loanPrincipalHelper');
     check(!await helper.evaluate(element => element.open), 'optional principal helper starts collapsed');
+    check(await page.locator('#loanVehiclePrice').isHidden(), 'collapsed helper input is hidden');
     await helper.locator('summary').click();
     const apply = page.locator('#loanApplyPrincipal');
     await fill(page, {loanVehiclePrice:35000000, loanDownPayment:35000001});
