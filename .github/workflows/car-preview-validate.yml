@@ -64,7 +64,7 @@ jobs:
           node --test docs/car-data-preview/scripts/search-editorial-context.test.mjs
       - name: Verify new calculator arithmetic and official snapshot semantics
         run: |
-          node --test docs/car-data-preview/scripts/annual-mileage.test.mjs docs/car-data-preview/scripts/annual-mileage-page.test.mjs
+          node --test docs/car-data-preview/scripts/annual-mileage.test.mjs docs/car-data-preview/scripts/annual-mileage-page.test.mjs docs/car-data-preview/scripts/car-inspection.test.mjs
           node --test docs/car-data-preview/scripts/measured-efficiency.test.mjs docs/car-data-preview/scripts/car-installment.test.mjs docs/car-data-preview/scripts/ev-charge-planner.test.mjs docs/car-data-preview/scripts/saved-conditions.test.mjs docs/car-data-preview/scripts/cost-context-initialization.test.mjs docs/car-data-preview/scripts/reviewed-tool-index-quality.test.mjs docs/car-data-preview/scripts/reference-family-navigation.test.mjs
           node --test docs/car-data-preview/scripts/official-issues-data.test.mjs docs/car-data-preview/scripts/official-issues-links.test.mjs docs/car-data-preview/scripts/official-issues-refresh-plan.test.mjs docs/car-data-preview/scripts/official-issues-workflow.test.mjs
       - name: Install and verify community dependencies

@@ -10,6 +10,7 @@ const root = fileURLToPath(new URL('../../../build/peekmycar-production/', impor
 const output = fileURLToPath(new URL('../../../output/playwright/feature-tools/', import.meta.url));
 const routes = ['/tools/fuel-efficiency/', '/tools/ev-charge-cost/', '/tools/car-installment/'];
 const fuelTripRoute = '/tools/fuel-cost/';
+const inspectionRoute = '/tools/car-inspection/';
 const viewports = [{width:375,height:812},{width:390,height:844},{width:430,height:932},{width:768,height:1024},{width:1280,height:900},{width:1440,height:900}];
 const storageKey = 'peekmycar.saved-conditions.v1';
 const checks = [], failures = [], errors = [], renders = [];
@@ -51,7 +52,7 @@ async function qaPage(options = {}) {
   page.on('pageerror', error => errors.push({url:page.url(), message:error.message}));
   return page;
 }
-async function open(page, route) {
+async function open(page, route, {scripted=true} = {}) {
   const response = await page.goto(base + route, {waitUntil:'load'});
   check(response?.status() === 200, route + ' HTTP 200', response?.status());
   await page.evaluate(() => document.fonts.ready);
@@ -60,6 +61,9 @@ async function open(page, route) {
   if (ready === routes[0]) await page.waitForFunction(() => document.querySelector('#measuredEfficiencyForm')?.dataset.measuredReady === 'true');
   if (ready === routes[1]) await page.waitForFunction(() => document.querySelector('[data-ev-charge-planner]')?.dataset.chargePlannerReady === 'true');
   if (ready === routes[2]) await page.waitForFunction(() => document.querySelector('#carInstallmentForm')?.dataset.installmentReady === 'true');
+  if (ready === inspectionRoute && scripted) {
+    await page.waitForFunction(() => document.querySelector('#inspectionForm')?.dataset.inspectionReady === 'true');
+  }
 }
 async function fill(page, values) {for (const [id,value] of Object.entries(values)) await page.locator('#' + id).fill(String(value));}
 async function equals(page, selector, expected, label) {
@@ -90,7 +94,7 @@ async function geometry(page, route, viewport) {
   const metrics = await page.evaluate(() => {
     const rect = element => {const r=element.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
     const visible = element => {const r=element.getBoundingClientRect(),s=getComputedStyle(element);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden';};
-    const controls = [...document.querySelectorAll('main input:not([type="hidden"]),main select,main button,main summary,main a.utility-button,.charge-tool-nav a')].filter(visible);
+    const controls = [...document.querySelectorAll('main input:not([type="hidden"]),main select,main button,main summary,main a.utility-button,.charge-tool-nav a,.inspection-official-links a')].filter(visible);
     const targets = controls.map(element => ({id:element.id || element.getAttribute('data-save-condition') || element.textContent.trim().slice(0,55),...rect(element)}));
     const fields = controls.filter(element => element.matches('input,select'));
     const labels = fields.map(element => {
@@ -140,6 +144,7 @@ async function geometry(page, route, viewport) {
     if(viewport.width>700)check(alignment.pairs.every(([,form,result])=>Math.abs(form-result)<=1),label+' EV input and result panels share their top axis',alignment.pairs);
     check(alignment.rows.length===3&&alignment.rows.every(row=>row.term&&row.value&&row.separated),label+' EV mixed results preserve labelled definition rows and numeric spacing',alignment.rows);
   }
+  if(route===inspectionRoute) check(metrics.labels.every(item=>item.labelGap!==null&&item.labelGap>=5.5),label+' inspection label remains visibly above its date field',metrics.labels);
   for (const target of metrics.targets) check(target.height >= 43.5 && target.width >= 43.5, label + ' 44px target ' + target.id, target);
   const file=route.split('/').filter(Boolean).at(-1)+'-'+viewport.width+'.png';
   await screenshot(page,file);
@@ -163,6 +168,11 @@ async function seedGeometry(page, route) {
     await page.locator('#carInstallmentForm button[type="submit"]').click();
     await page.locator('#loanPrincipalHelper summary').click();
     await page.locator('#loanSchedule summary').click();
+  }
+  if (route === inspectionRoute) {
+    await fill(page, {inspectionExpiry:'2027-01-15'});
+    await page.locator('#inspectionForm button[type="submit"]').click();
+    check(await page.locator('#inspectionResult').isVisible(), 'inspection dates are visible for geometry checks');
   }
   if (route === fuelTripRoute) {
     await page.locator('#tripMode').selectOption('roundtrip');
@@ -200,7 +210,7 @@ try {
   const page=await qaPage();
   for(const viewport of viewports) {
     await page.setViewportSize(viewport);
-    for(const route of [...routes, fuelTripRoute]) await scenario(route+' '+viewport.width+' geometry',async()=>{await open(page,route);await seedGeometry(page,route);await geometry(page,route,viewport);});
+    for(const route of [...routes, fuelTripRoute, inspectionRoute]) await scenario(route+' '+viewport.width+' geometry',async()=>{await open(page,route);await seedGeometry(page,route);await geometry(page,route,viewport);});
     console.log(JSON.stringify({progress:'viewport complete',...viewport}));
   }
   await page.setViewportSize({width:390,height:844});
@@ -235,6 +245,70 @@ try {
       const dates = await schedule.locator('..').textContent();
       check(['6월 16일','6월 30일','12월 16일','12월 31일'].every(date => dates.includes(date)), 'both statutory payment windows are visible');
       check(await staticPage.getByRole('link',{name:'위택스에서 지방세 조회·납부'}).getAttribute('href') === 'https://www.wetax.go.kr/', 'tax schedule links to official payment lookup');
+    } finally {
+      await staticPage.context().close();
+    }
+  });
+
+  await scenario('inspection dates, keyboard validation and private calendar download', async () => {
+    await open(page, inspectionRoute);
+    const expiry = page.locator('#inspectionExpiry');
+    const result = page.locator('#inspectionResult');
+    const announce = page.locator('#inspectionAnnouncement');
+    const calculate = page.locator('#inspectionForm button[type="submit"]');
+    const calendar = page.locator('#inspectionCalendar');
+    const originalUrl = page.url();
+    const savedBefore = await page.evaluate(() => JSON.stringify([localStorage,sessionStorage]));
+    check(await expiry.inputValue() === '' && await result.isHidden() && await calendar.isHidden(), 'inspection starts without a date, result or download');
+    check(await expiry.getAttribute('name') === null, 'expiry is excluded from native form submission');
+    await calculate.press('Enter');
+    check(await result.isHidden() && await expiry.evaluate(input => input.validity.valueMissing && input.validationMessage.length > 0), 'keyboard submission of an empty date is rejected');
+    const requests = [];
+    const captureRequest = request => requests.push(request.url()+' '+(request.postData() || ''));
+    page.on('request',captureRequest);
+    try {
+      await expiry.fill('2027-01-15');
+      await calculate.press('Enter');
+      check(await result.isVisible() && await calendar.isVisible(), 'keyboard calculation reveals dates and the calendar action');
+      const start = await page.locator('#inspectionStart').getAttribute('datetime');
+      const end = await page.locator('#inspectionEnd').getAttribute('datetime');
+      check(start === '2026-10-17' && end === '2027-02-15', 'inspection window crosses both years correctly',{start,end});
+      check((await announce.getAttribute('aria-live')) === 'polite' && (await announce.textContent()).trim().length > 0, 'calculation announces its result without relying on visual changes');
+      const [download] = await Promise.all([page.waitForEvent('download'),calendar.click()]);
+      const ics = fs.readFileSync(await download.path(),'utf8');
+      check(download.suggestedFilename().endsWith('.ics') && ics.startsWith('BEGIN:VCALENDAR\r\n') && ics.endsWith('END:VCALENDAR\r\n'), 'downloads a complete CRLF iCalendar file',download.suggestedFilename());
+      check(ics.includes('DTSTART;VALUE=DATE:20270215\r\n') && ics.includes('DTEND;VALUE=DATE:20270216\r\n'), 'calendar deadline is an all-day event with an exclusive next-day end');
+      check(ics.includes('BEGIN:VALARM\r\n') && ics.includes('TRIGGER:-P7D\r\n'), 'calendar event has a seven-day reminder');
+      await expiry.fill('2028-02-29');
+      check(await result.isHidden() && await calendar.isHidden(), 'new input immediately hides the stale range and its download');
+      await calculate.press('Enter');
+      const leapEnd = await page.locator('#inspectionEnd').getAttribute('datetime');
+      check(await result.isVisible() && leapEnd === '2028-03-31', 'leap day input calculates the correct following month',leapEnd);
+      await expiry.fill('1899-12-31');
+      await calculate.press('Enter');
+      check(await result.isHidden() && await calendar.isHidden() && await expiry.evaluate(input => input.validity.rangeUnderflow), 'invalid range clears dates and cannot produce a calendar event');
+      await expiry.fill('');
+      check(await result.isHidden() && await calendar.isHidden(), 'clearing the input leaves no stale calculation');
+      check(page.url() === originalUrl, 'calculation and download keep dates outside the URL',page.url());
+      check(await page.evaluate(() => JSON.stringify([localStorage,sessionStorage])) === savedBefore, 'inspection dates do not modify browser storage');
+      check(requests.every(request => !/2027-01-15|20270115|2028-02-29|20280229/.test(request)), 'inspection dates are not included in browser requests');
+    } finally {
+      page.off('request',captureRequest);
+    }
+  });
+
+  await scenario('inspection fees and official handoffs are readable without scripts', async () => {
+    const staticPage = await qaPage({javaScriptEnabled:false});
+    try {
+      await open(staticPage,inspectionRoute,{scripted:false});
+      const content = await staticPage.locator('main').innerText();
+      check(/90\s*일/.test(content) && /31\s*일/.test(content), 'inspection date rule remains readable with JavaScript disabled');
+      check(content.includes('23,000') && /정기검사/.test(content) && /종합검사/.test(content), 'published fees distinguish periodic and comprehensive inspections without JavaScript');
+      for (const url of [
+        'https://www.cyberts.kr/is/pvi/pvi/readIsPviPrsecValidityInqireView.do',
+        'https://www.cyberts.kr/cp/pvr/prm/readCpPvrPrsecResveMainView.do'
+      ]) check(await staticPage.locator('main a[href="'+url+'"]:visible').count() >= 1, 'official inspection link remains visible without JavaScript',url);
+      check(await staticPage.locator('#inspectionResult').isHidden(), 'no unofficial computed date is displayed without scripts');
     } finally {
       await staticPage.context().close();
     }
@@ -568,7 +642,7 @@ finally {
   await new Promise(resolve=>server.close(resolve));
 }
 check(errors.length===0,'no browser JavaScript errors',errors);
-const report={build:root,routes,viewports,renders:renders.length,checks:checks.length,failures:failures.length,details:failures,screenshots:renders,errors};
+const report={build:root,routes:[...routes,fuelTripRoute,inspectionRoute],viewports,renders:renders.length,checks:checks.length,failures:failures.length,details:failures,screenshots:renders,errors};
 fs.writeFileSync(path.join(output,'report.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({renders:report.renders,checks:report.checks,failures:report.failures,output,details:failures}));
 if(failures.length)process.exitCode=1;

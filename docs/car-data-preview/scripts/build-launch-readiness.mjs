@@ -8,6 +8,7 @@ import {tools,guides,annualFaq,sources} from './utility-content.mjs';
 import {updateStaticCosts} from './static-cost-values.mjs';
 import {renderMeasuredEfficiencyPage} from './measured-efficiency-page.mjs';
 import {renderCarInstallmentPage} from './car-installment-page.mjs';
+import {renderCarInspectionPage} from './car-inspection-page.mjs';
 import {reviewedToolStructuredData} from './reviewed-tool-index-quality.mjs';
 import {renderEvChargePlanner, renderEvChargeNavigation, renderEvChargeMethod} from './ev-charge-planner.mjs';
 import {renderAnnualMileagePlanner} from './annual-mileage-page.mjs';
@@ -60,12 +61,16 @@ for(const tool of tools){
   const content=taxDatesLink+(ev?renderEvChargeNavigation()+calculator.replace('<section class="db-section">','<section id="charge_distance" class="db-section">')+renderEvChargePlanner()+renderEvChargeMethod():calculator)+taxSummary+(tax?section(renderCarTaxPaymentSchedule()):'')+(trip?fuelExample:'')+faq(tool.faqs)+reading;
   write(`tools/${tool.slug}`,page(tool.title,tool.description,`tools/${tool.slug}`,content).replace('</body>',`<script src="../../assets/cost-math.js"></script><script src="../../assets/simple-cost-tools.js"></script>${ev?'<script type="module" src="../../assets/ev-charge-planner.js"></script>':''}</body>`));
 }
-const additionalTools=[{slug:'fuel-efficiency',...renderMeasuredEfficiencyPage()},{slug:'car-installment',...renderCarInstallmentPage()}];
+const additionalTools=[
+  {slug:'fuel-efficiency',...renderMeasuredEfficiencyPage()},
+  {slug:'car-installment',...renderCarInstallmentPage()},
+  {slug:'car-inspection',actionLabel:'검사 기간 확인',...renderCarInspectionPage()}
+];
 for(const tool of additionalTools){
   const scripts=tool.scripts.map(script=>`<script type="module" src="../../assets/${script.src}"></script>`).join('');
   write(`tools/${tool.slug}`,page(tool.title,tool.description,`tools/${tool.slug}`,tool.content+faq(tool.faqs)).replace('</body>',scripts+'</body>'));
 }
-write('tools',page('자동차 계산 도구','자동차세, 연료·충전비, 실연비와 할부금을 필요한 항목별로 계산하세요.','tools',section(`<div class="utility-directory">${[...tools,...additionalTools,{slug:'annual-cost',title:'자동차세·연료·충전비 계산기',description:'차량 사양을 선택해 자동차세와 연료·충전비를 함께 계산합니다.'}].map(t=>`<a href="./${t.slug}/"><h2>${t.title}</h2><p>${t.description}</p><span>계산하기</span></a>`).join('')}<a href="../guide/annual-mileage-estimate/"><h2>연간 주행거리 계산기</h2><p>출퇴근·주말 운행으로 연간 거리를 계산하고 비용 도구에 적용합니다.</p><span>계산하기</span></a></div>`)));
+write('tools',page('자동차 계산 도구','자동차세, 연료·충전비, 실연비, 할부금을 계산하고 자동차 검사 기간을 확인하세요.','tools',section(`<div class="utility-directory">${[...tools,...additionalTools,{slug:'annual-cost',title:'자동차세·연료·충전비 계산기',description:'차량 사양을 선택해 자동차세와 연료·충전비를 함께 계산합니다.'}].map(t=>`<a href="./${t.slug}/"><h2>${t.title}</h2><p>${t.description}</p><span>${t.actionLabel||'계산하기'}</span></a>`).join('')}<a href="../guide/annual-mileage-estimate/"><h2>연간 주행거리 계산기</h2><p>출퇴근·주말 운행으로 연간 거리를 계산하고 비용 도구에 적용합니다.</p><span>계산하기</span></a></div>`)));
 for(const guide of guides){
   const sourceLinks=guide.source==='tax'?`<a href="${sources.tax}">지방세법 제127조</a> · <a href="${sources.education}">제151조</a> · <a href="${sources.age}">시행령 제122조</a>`:`<a href="${sources[guide.source]}">${guide.source==='fuel'?'오피넷 유가 정보':'한국에너지공단 자동차 표시연비'}</a>`;
   const mileage=guide.slug==='annual-mileage-estimate';
@@ -129,6 +134,6 @@ function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){
   if(graph.length)html=html.replace('</head>',marker('SCHEMA',`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>`)+'</head>');
   fs.writeFileSync(file,html);
 }}walk(root);
-console.log(`Launch readiness: static six-car fallback, fuel status, structured data, four tools and ${guides.length} generated guides.`);
+console.log(`Launch readiness: static six-car fallback, fuel status, structured data, ${tools.length+additionalTools.length} generated tools and ${guides.length} generated guides.`);
 
 await import('./build-popular-models.mjs');

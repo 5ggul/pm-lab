@@ -102,3 +102,42 @@
 .installment-table-scroll thead th{font-weight:600}
 @media(max-width:700px){.page-hero h1{font-size:32px}.tool-grid,.tool-fields,.utility-grid{grid-template-columns:1fr}.utility-grid{gap:24px}.utility-grid .tool-panel{padding:20px 0}.utility-fields{grid-template-columns:1fr;gap:16px}.utility-fields>*,.utility-fields>label{grid-column:1}.utility-button{width:100%;margin-top:16px}.utility-result output{font-size:30px}.benchmark-values{gap:8px}.benchmark-values strong{font-size:15px}.benchmark-rank{display:block}}
 @media(max-width:700px){.ev-charge-planner .utility-fields{grid-template-columns:1fr}.charge-tool-nav{gap:8px 16px}}
+
+.car-inspection [hidden]{display:none!important}
+.car-inspection .utility-grid{align-items:start;gap:24px}
+.car-inspection .utility-grid .tool-panel{
+  border:1px solid var(--line);padding:20px;background:var(--surface)
+}
+.car-inspection .tool-panel h2{margin:0 0 16px}
+.car-inspection input[type=date]{font-size:16px;font-variant-numeric:tabular-nums}
+.car-inspection .inspection-result{margin-top:16px}
+.car-inspection .inspection-result button+.notice{margin-top:12px}
+.car-inspection .inspection-dates{margin:0 0 16px}
+.car-inspection .inspection-dates>div{flex-wrap:wrap;gap:4px 16px}
+.car-inspection time,.car-inspection p[data-calculation-formula] strong{white-space:nowrap}
+.inspection-date-lookup{display:none}
+.inspection-official-links{display:grid;gap:0}
+.inspection-official-links a,.inspection-source-links a,.inspection-related-links a{
+  display:inline-flex;align-items:center;min-height:44px;padding-block:8px
+}
+.inspection-official-links a+a{border-top:1px solid var(--line)}
+.inspection-fees{margin-block:32px 20px}
+.inspection-fee-scroll{max-width:100%;overflow:auto;border:1px solid var(--line);background:var(--surface)}
+.inspection-fee-scroll+.notice{margin-top:12px}
+.inspection-fee-table{width:100%;min-width:470px;border-collapse:collapse}
+.inspection-fee-table th,.inspection-fee-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.inspection-fee-table th:first-child{position:sticky;left:0;background:var(--surface);text-align:left}
+.inspection-fee-table td{font-variant-numeric:tabular-nums}
+.inspection-fee-table tbody tr:last-child>*{border-bottom:0}
+.inspection-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:700px){
+  .car-inspection .utility-grid .tool-panel{padding:16px}
+  .car-inspection .inspection-dates>div{display:grid}
+  .car-inspection .inspection-dates dd{text-align:left}
+  .inspection-date-lookup{display:flex;align-items:center;min-height:44px;width:fit-content;margin-top:8px;font-size:14px}
+}
+@media(max-width:480px){
+  .inspection-fee-table{min-width:0;font-size:13px}
+  .inspection-fee-table th,.inspection-fee-table td{padding:8px 5px}
+  .inspection-fee-table th:first-child{position:static;white-space:normal}
+}

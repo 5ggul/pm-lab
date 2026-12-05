@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {renderMeasuredEfficiencyPage} from './measured-efficiency-page.mjs';
 import {renderCarInstallmentPage} from './car-installment-page.mjs';
+import {renderCarInspectionPage} from './car-inspection-page.mjs';
 import {calculateMeasuredEfficiency} from '../assets/measured-efficiency.js';
 import {calculateInstallment} from '../assets/car-installment.js';
 import {renderEvChargeMethod} from './ev-charge-planner.mjs';
@@ -10,21 +11,23 @@ import {REVIEWED_TOOL_FILES, REVIEWED_TOOL_ROUTES, reviewedToolIndexChecks, revi
 
 const measuredFile='tools/fuel-efficiency/index.html';
 const loanFile='tools/car-installment/index.html';
+const inspectionFile='tools/car-inspection/index.html';
 const measured=()=>renderMeasuredEfficiencyPage().content;
 const loan=()=>renderCarInstallmentPage().content;
 const failures=(file,html)=>reviewedToolIndexChecks(file,html).filter(check=>!check.pass).map(check=>check.name);
 const text=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const money=number=>number.toLocaleString('ko-KR')+'원';
 
-test('new indexing approval names exactly the two reviewed calculator routes',()=>{
-  assert.deepEqual(REVIEWED_TOOL_FILES,[measuredFile,loanFile]);
-  assert.deepEqual(REVIEWED_TOOL_ROUTES,['/tools/fuel-efficiency/','/tools/car-installment/']);
+test('new indexing approval names exactly the reviewed calculator routes',()=>{
+  assert.deepEqual(REVIEWED_TOOL_FILES,[measuredFile,loanFile,inspectionFile]);
+  assert.deepEqual(REVIEWED_TOOL_ROUTES,['/tools/fuel-efficiency/','/tools/car-installment/','/tools/car-inspection/']);
   for(const file of ['tools/index.html','community/index.html','cars/family/index.html','search/index.html'])assert.equal(reviewedToolIndexChecks(file,measured()),null);
 });
 
-test('both real templates pass the published method, example, limits and linking checks',()=>{
+test('real templates pass the published method, example, limits and linking checks',()=>{
   assert.deepEqual(failures(measuredFile,measured()),[]);
   assert.deepEqual(failures(loanFile,loan()),[]);
+  assert.deepEqual(failures(inspectionFile,renderCarInspectionPage().content),[]);
   assert.equal(renderMeasuredEfficiencyPage().faqs.length,4);
   assert.equal(renderCarInstallmentPage().faqs.length,4);
 });
@@ -81,8 +84,8 @@ test('measured optional price markup accepts an explicitly free record',()=>{
 });
 
 
-test('both newly approved pages declare an informational WebPage and breadcrumbs only',()=>{
-  for(const [file,page] of [[measuredFile,renderMeasuredEfficiencyPage()],[loanFile,renderCarInstallmentPage()]]) {
+test('reviewed calculator pages declare an informational WebPage and breadcrumbs only',()=>{
+  for(const [file,page] of [[measuredFile,renderMeasuredEfficiencyPage()],[loanFile,renderCarInstallmentPage()],[inspectionFile,renderCarInspectionPage()]]) {
     assert.equal(page.schemaType,'WebPage');
     for(const base of ['https://peekmycar.com/','https://5ggul.github.io/pm-lab/car-data-preview/']) {
       const url=new URL(file.replace(/index\.html$/,''),base).href;
@@ -98,7 +101,7 @@ test('both newly approved pages declare an informational WebPage and breadcrumbs
   }
 });
 
-test('the schema change cannot apply outside the three reviewed tools',()=>{
+test('the schema change cannot apply outside the reviewed tools',()=>{
   for(const file of ['tools/annual-cost/index.html','tools/car-tax/index.html','community/index.html','cars/family/index.html']) {
     assert.equal(reviewedToolStructuredData(file,{url:'https://peekmycar.com/',title:'unchanged',base:'https://peekmycar.com/'}),null);
   }
