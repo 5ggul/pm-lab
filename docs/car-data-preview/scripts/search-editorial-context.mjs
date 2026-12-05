@@ -20,7 +20,7 @@ export const searchEditorialMetadata=Object.freeze({
   'compare/sorento-vs-santafe/index.html':{title:'쏘렌토 vs 싼타페 2.5 가솔린 터보 비교',description:'쏘렌토와 싼타페 가솔린의 신고 연비·자동차세·연료비를 같은 거리와 유가로 비교하세요. 구동·휠·인승 조건과 연료비 차이의 근거를 확인합니다.'},
   'compare/sorento-gasoline-vs-hybrid/index.html':{title:'쏘렌토 가솔린 vs 하이브리드 자동차세·연료비',description:'쏘렌토 가솔린과 하이브리드의 연료비·자동차세를 비교하세요. 서로 다른 휠·인승 조건을 확인하고 본인의 주행거리와 유가를 적용할 수 있습니다.'},
   'compare/ioniq5-vs-ev6/index.html':{title:'아이오닉 5 vs EV6 전비·자동차세·충전비',description:'아이오닉 5와 EV6의 신고 전비·자동차세·충전비를 비교하세요. 화면의 비교용 초기 단가를 본인 충전단가로 바꿔 같은 주행거리의 차이를 확인합니다.'},
-  'tools/car-tax/index.html':{title:'자동차세 계산기 · 배기량·차령별 연 세액',description:'차량 유형·배기량·차령기산 참고월로 비영업용 승용차의 연간 자동차세와 지방교육세를 계산합니다. 연납 할인·개별 감면·연중 일할계산은 제외합니다.'},
+  'tools/car-tax/index.html':{title:'자동차세 계산기 · 배기량·차령·납부기간',description:'비영업용 승용차의 배기량·차령에 따른 연간 자동차세와 지방교육세를 계산합니다. 6월·12월 정기 납부기간과 위택스 조회 방법도 확인하세요.'},
   'guide/car-tax-basics/index.html':{title:'자동차세 계산 방법 · 배기량·교육세·차령',description:'비영업용 승용차의 배기량별 자동차세와 지방교육세, 차령 경감 기준을 설명합니다. 하이브리드·전기차의 과세 방식과 실제 고지액의 차이도 확인하세요.'},
   'guide/grandeur-wheel-fuel-cost/index.html':{title:'그랜저 휠별 연비·연료비 비교 방법',description:'그랜저의 휠별 신고 연비를 같은 엔진·구동 조건에서 비교하는 방법입니다. 같은 주행거리와 유가를 적용하고 자동차세 차이와 연료비 차이를 구분합니다.'},
   'guide/hybrid-savings/index.html':{title:'가솔린 vs 하이브리드 연료비·자동차세 비교',description:'가솔린과 하이브리드의 연간 연료비·자동차세를 같은 거리와 유가로 비교하는 방법입니다. 연간 지출 차이와 구매가격 차이의 회수 시점을 구분합니다.'}

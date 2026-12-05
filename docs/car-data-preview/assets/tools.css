@@ -46,6 +46,13 @@
 .utility-result dt{font-size:14px;color:var(--muted);min-width:0}
 .utility-result dd{margin:0;text-align:right;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .utility-result a,.measured-efficiency a,.ev-charge-planner button{min-height:44px;display:inline-flex;align-items:center}
+.fuel-cost-guides a {display:inline-flex;align-items:center;min-height:44px}
+#car-tax-payment-schedule {scroll-margin-top:88px}
+@media (min-width:375px) and (max-width:700px), (min-width:1000px) {
+  [data-kind="fuel-cost"] .utility-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-kind="fuel-cost"] .utility-fields label {grid-column:auto;grid-template-rows:1fr auto}
+  [data-kind="fuel-cost"] .utility-fields > p {grid-column:1/-1}
+}
 .annual-mileage .mileage-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .annual-mileage .tool-panel h2{margin-top:0}
 .annual-mileage .utility-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}

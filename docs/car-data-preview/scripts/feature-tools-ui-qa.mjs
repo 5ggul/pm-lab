@@ -9,6 +9,7 @@ import {newQaPage} from './qa-photo-fixture.mjs';
 const root = fileURLToPath(new URL('../../../build/peekmycar-production/', import.meta.url));
 const output = fileURLToPath(new URL('../../../output/playwright/feature-tools/', import.meta.url));
 const routes = ['/tools/fuel-efficiency/', '/tools/ev-charge-cost/', '/tools/car-installment/'];
+const fuelTripRoute = '/tools/fuel-cost/';
 const viewports = [{width:375,height:812},{width:390,height:844},{width:430,height:932},{width:768,height:1024},{width:1280,height:900},{width:1440,height:900}];
 const storageKey = 'peekmycar.saved-conditions.v1';
 const checks = [], failures = [], errors = [], renders = [];
@@ -162,6 +163,10 @@ async function seedGeometry(page, route) {
     await page.locator('#carInstallmentForm button').click();
     await page.locator('#loanSchedule summary').click();
   }
+  if (route === fuelTripRoute) {
+    await page.locator('#tripMode').selectOption('roundtrip');
+    await fill(page, {distance:100, efficiency:12, unitPrice:1800, tripPeople:3});
+  }
 }
 async function saveAndReopen(page, label, verify) {
   await page.evaluate(() => {
@@ -194,10 +199,45 @@ try {
   const page=await qaPage();
   for(const viewport of viewports) {
     await page.setViewportSize(viewport);
-    for(const route of routes) await scenario(route+' '+viewport.width+' geometry',async()=>{await open(page,route);await seedGeometry(page,route);await geometry(page,route,viewport);});
+    for(const route of [...routes, fuelTripRoute]) await scenario(route+' '+viewport.width+' geometry',async()=>{await open(page,route);await seedGeometry(page,route);await geometry(page,route,viewport);});
     console.log(JSON.stringify({progress:'viewport complete',...viewport}));
   }
   await page.setViewportSize({width:390,height:844});
+
+  await scenario('fuel cost round trip, split, saved query and legacy URL', async () => {
+    await open(page, fuelTripRoute + '?distance=100&efficiency=12&unitPrice=1800&fuel=gasoline');
+    await equals(page, '#costResult', 15000, 'existing direct-distance link keeps its original total');
+    await page.locator('#tripMode').selectOption('roundtrip');
+    await page.locator('#tripPeople').fill('3');
+    await equals(page, '#costResult', 30000, 'round trip doubles the entered one-way distance');
+    await equals(page, '#fuelTripDistance', 200, 'applied distance is 200km');
+    check((await page.locator('#costBreakdown').textContent()).startsWith('200 km ÷'), 'visible formula uses the same round-trip distance as the total');
+    await equals(page, '#fuelTripLiters', 16.67, 'required liters are displayed');
+    await equals(page, '#fuelTripPerPerson', 10000, 'three travelers split the exact cost');
+    await saveAndReopen(page, 'QA 왕복 유류비', async () => {
+      check(await page.locator('#tripMode').inputValue() === 'roundtrip' && await page.locator('#tripPeople').inputValue() === '3', 'saved trip restores both new parameters');
+      await equals(page, '#fuelTripPerPerson', 10000, 'saved trip restores its amount');
+    });
+    await page.locator('#tripPeople').fill('2.5');
+    check((await page.locator('#fuelTripPerPerson').textContent()).includes('1~100명'), 'fractional traveler count is rejected');
+    await equals(page, '#costResult', 30000, 'invalid split retains valid route cost');
+    await page.locator('#efficiency').fill('0');
+    check(await page.locator('#fuelTripDetails').isHidden(), 'invalid efficiency clears prior detail results');
+  });
+
+  await scenario('tax payment dates are usable without scripts', async () => {
+    const staticPage = await qaPage({javaScriptEnabled:false});
+    try {
+      await open(staticPage, '/tools/car-tax/');
+      const schedule = staticPage.locator('#car-tax-payment-schedule');
+      check(await schedule.isVisible(), 'tax schedule renders without JavaScript');
+      const dates = await schedule.locator('..').textContent();
+      check(['6월 16일','6월 30일','12월 16일','12월 31일'].every(date => dates.includes(date)), 'both statutory payment windows are visible');
+      check(await staticPage.getByRole('link',{name:'위택스에서 지방세 조회·납부'}).getAttribute('href') === 'https://www.wetax.go.kr/', 'tax schedule links to official payment lookup');
+    } finally {
+      await staticPage.context().close();
+    }
+  });
 
   await scenario('measured efficiency and exact fuel-cost handoff',async()=>{
     await open(page,routes[0]);

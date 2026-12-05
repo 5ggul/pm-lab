@@ -11,6 +11,7 @@ import {renderCarInstallmentPage} from './car-installment-page.mjs';
 import {reviewedToolStructuredData} from './reviewed-tool-index-quality.mjs';
 import {renderEvChargePlanner, renderEvChargeNavigation, renderEvChargeMethod} from './ev-charge-planner.mjs';
 import {renderAnnualMileagePlanner} from './annual-mileage-page.mjs';
+import {renderCarTaxPaymentSchedule} from './car-tax-payment-content.mjs';
 import '../assets/cost-math.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
@@ -30,16 +31,33 @@ function page(title,description,rel,content){
 const section=body=>`<section class="db-section"><div class="db-shell">${body}</div></section>`;
 const faq=items=>`<section class="db-section utility-faq"><div class="db-shell"><h2>자주 묻는 질문</h2>${items.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`;
 const input=(id,label,value,attrs='')=>`<label for="${id}">${label}<input id="${id}" name="${id}" type="number" value="${value}" ${attrs}></label>`;
+const tripModeField = '<label for="tripMode">거리 적용<select id="tripMode" name="tripMode"><option value="total">입력 거리 그대로</option><option value="roundtrip">편도 × 2 (왕복)</option></select></label>';
+const fuelField = '<label for="fuel">연료<select id="fuel"><option value="gasoline">휘발유</option><option value="diesel">경유</option><option value="lpg">LPG</option></select></label>';
+const fuelPriceStatus = '<p id="priceOrigin" class="notice">전국 평균 가격을 확인하고 있습니다. 직접 입력할 수도 있습니다.</p><p id="liveFuelStatus" class="fuel-status" role="status">유가 확인 중</p>';
+function fuelTripFields() {
+  return [
+    fuelField,
+    tripModeField,
+    input('distance','<span id="fuelTripDistanceLabel">전체 주행거리 (km)</span>','100','min="0" max="10000000" step="any" required'),
+    input('efficiency','연비 (km/L)','12','min="0.000001" max="10000" step="any" required'),
+    input('unitPrice','연료가격 (원/L)','','min="0" max="10000000" step="any" required'),
+    input('tripPeople','인원 (운전자 포함)','1','min="1" max="100" step="1" inputmode="numeric" required'),
+    fuelPriceStatus
+  ].join('');
+}
+const tripDetails = '<dl id="fuelTripDetails" hidden><div><dt>계산에 적용한 거리</dt><dd id="fuelTripDistance">—</dd></div><div><dt>예상 사용량</dt><dd id="fuelTripLiters">—</dd></div><div><dt>1인당 유류비 (반올림)</dt><dd id="fuelTripPerPerson">—</dd></div></dl>';
+const fuelExample = section('<div class="utility-reading"><h2>왕복 기름값 계산 예시</h2><p>편도 100km를 왕복하면 200km입니다. 연비 12km/L, 예시 단가 1,800원/L를 적용하면 200 ÷ 12 × 1,800 = 30,000원입니다. 운전자 포함 3명이 비용을 나누면 1인당 10,000원입니다.</p><p>이미 왕복 거리나 한 달 주행거리를 알고 있다면 ‘입력 거리 그대로’를 선택하세요. 실제 주유 가격을 단가에 넣으면 내 지출에 더 가깝게 계산할 수 있습니다.</p></div>');
 for(const tool of tools){
-  const tax=tool.slug==='car-tax',ev=tool.slug==='ev-charge-cost';
-  const fields=tax?`<label for="taxFuel">차량 유형<select id="taxFuel"><option value="engine">배기량 있는 승용차</option><option value="electric">전기 승용차</option></select></label>${input('cc','배기량 (cc)','1598','min="1" step="1" required')}<label for="registration">차령기산 참고월<input type="month" id="registration" value="${catalog.taxYear}-01" min="1900-01" max="${catalog.taxYear}-12" required></label><p class="notice">${catalog.taxYear}년 비영업용 승용차 기준입니다. 첫 등록월과 법정 차령기산월이 다른 차량은 관할 지자체에서 확인하세요.</p>`:`${!ev?'<label for="fuel">연료<select id="fuel"><option value="gasoline">휘발유</option><option value="diesel">경유</option><option value="lpg">LPG</option></select></label>':''}${input('distance','주행거리 (km)','20000','min="0" step="any" required')}${input('efficiency',ev?'전비 (km/kWh)':'연비 (km/L)',ev?'5':'12','min="0.01" step="any" required')}${input('unitPrice',ev?'충전단가 (원/kWh)':'연료가격 (원/L)','','min="0" max="10000000" step="any" required')}${!ev?'<p id="priceOrigin" class="notice">전국 평균 가격을 확인하고 있습니다. 직접 입력할 수도 있습니다.</p><p id="liveFuelStatus" class="fuel-status" role="status">유가 확인 중</p>':'<p class="notice">이용할 충전기의 단가를 입력하세요. 전비 5는 계산 예시이며 차량 사양에 맞춰 바꾸세요.</p>'}`;
+  const tax=tool.slug==='car-tax',ev=tool.slug==='ev-charge-cost',trip=tool.slug==='fuel-cost';
+  const fields=tax?`<label for="taxFuel">차량 유형<select id="taxFuel"><option value="engine">배기량 있는 승용차</option><option value="electric">전기 승용차</option></select></label>${input('cc','배기량 (cc)','1598','min="1" step="1" required')}<label for="registration">차령기산 참고월<input type="month" id="registration" value="${catalog.taxYear}-01" min="1900-01" max="${catalog.taxYear}-12" required></label><p class="notice">${catalog.taxYear}년 비영업용 승용차 기준입니다. 첫 등록월과 법정 차령기산월이 다른 차량은 관할 지자체에서 확인하세요.</p>`:trip?fuelTripFields():`${input('distance','주행거리 (km)','20000','min="0" step="any" required')}${input('efficiency','전비 (km/kWh)','5','min="0.01" step="any" required')}${input('unitPrice','충전단가 (원/kWh)','','min="0" max="10000000" step="any" required')}<p class="notice">이용할 충전기의 단가를 입력하세요. 전비 5는 계산 예시이며 차량 사양에 맞춰 바꾸세요.</p>`;
   const sourceLinks=tax?`<a href="${sources.tax}">지방세법 제127조</a><a href="${sources.education}">지방교육세 제151조</a><a href="${sources.age}">차령 계산 기준</a>`:`<a href="${sources.efficiency}">한국에너지공단 표시연비</a>${!ev?`<a href="${sources.fuel}">오피넷 유가 정보</a>`:''}`;
   const electricTax=tax?globalThis.CAR_COST_MATH.annualTax(null,true,'',catalog.taxYear):null;
   const taxSummary=tax?section(`<div class="utility-reading"><h2>전기차 자동차세</h2><p>비영업용 전기 승용차의 연간 자동차세는 본세 ${electricTax.auto.toLocaleString('ko-KR')}원과 지방교육세 ${electricTax.education.toLocaleString('ko-KR')}원을 더한 <strong>${electricTax.total.toLocaleString('ko-KR')}원</strong>입니다.</p><p>배기량으로 과세하는 승용차의 차령 경감은 전기차의 정액 세액에 적용하지 않습니다. 연납 할인·개별 감면·일할계산을 제외한 금액이며 실제 고지액은 위택스·관할 지자체에서 확인하세요.</p></div>`):'';
   const guideLinks=tax?`<div class="utility-links tax-guide-links">${['car-tax-basics','car-age-tax-reduction','car-tax-1600-boundary'].map(slug=>`<a href="../../guide/${slug}/">${esc(guides.find(g=>g.slug===slug).title)} →</a>`).join('')}</div>`:`<a href="../../guide/${tool.guide}/">${guides.find(g=>g.slug===tool.guide).title} →</a>`;
-  const calculator=section(`<div class="utility-grid"><form id="simpleCostForm" class="tool-panel" data-kind="${tool.slug}" data-tax-year="${catalog.taxYear}"><h2>${ev?'주행거리로 계산':'계산 조건'}</h2><div class="utility-fields">${fields}</div><button class="utility-button" type="submit">계산하기</button></form><div class="tool-panel utility-result"><h2>${tool.unit}</h2><output id="costResult" aria-live="polite">${tax?'290,836원':'거리·효율·단가를 입력하세요'}</output><p id="costBreakdown">${tax?'1,598cc 신차 · 지방교육세 포함':'입력한 거리 전체에 대한 예상 비용입니다.'}</p><p class="notice">${tax?'연납 할인·개별 감면·일할계산은 제외합니다. 실제 고지액은 위택스·지자체 안내가 우선합니다.':ev?'전력 요금만 계산합니다. 주차료·점유 요금·구독료는 별도입니다.':'연료비만 계산합니다. 통행료·보험·정비비는 포함하지 않습니다.'}</p><a href="../annual-cost/">자동차세와 연료·충전비 함께 계산 →</a></div></div>`);
+  const calculator=section(`<div class="utility-grid"><form id="simpleCostForm" class="tool-panel" data-kind="${tool.slug}" data-tax-year="${catalog.taxYear}"><h2>${ev?'주행거리로 계산':'계산 조건'}</h2><div class="utility-fields">${fields}</div><button class="utility-button" type="submit">계산하기</button></form><div class="tool-panel utility-result"><h2>${tool.unit}</h2><output id="costResult" aria-live="polite">${tax?'290,836원':'거리·효율·단가를 입력하세요'}</output><p id="costBreakdown">${tax?'1,598cc 신차 · 지방교육세 포함':'입력한 거리 전체에 대한 예상 비용입니다.'}</p>${trip?tripDetails:''}<p class="notice">${tax?'연납 할인·개별 감면·일할계산은 제외합니다. 실제 고지액은 위택스·지자체 안내가 우선합니다.':ev?'전력 요금만 계산합니다. 주차료·점유 요금·구독료는 별도입니다.':'연료비만 계산합니다. 통행료·주차료·보험·정비비는 별도입니다.'}</p><a href="../annual-cost/">자동차세와 연료·충전비 함께 계산 →</a></div></div>`);
   const reading=section(`<div class="utility-reading"><h2>${ev?'자료 기준':'계산 기준과 예시'}</h2>${guideLinks}<div class="utility-links">${sourceLinks}${ev?'<a href="https://ev.or.kr/nportal/evcarInfo/initEvcarChargePriceV2.do" rel="noopener noreferrer">무공해차 통합누리집 충전요금 안내</a>':''}</div>${ev?'<p class="notice">사업자·회원 여부·로밍·시간대에 따라 단가가 다릅니다. 이용할 충전기의 고지 단가를 확인하세요.</p>':'<p class="notice">기준 확인 2026.09.07</p>'}</div>`);
-  const content=(ev?renderEvChargeNavigation()+calculator.replace('<section class="db-section">','<section id="charge_distance" class="db-section">')+renderEvChargePlanner()+renderEvChargeMethod():calculator)+taxSummary+faq(tool.faqs)+reading;
+  const taxDatesLink = tax ? '<nav class="db-shell utility-links tax-guide-links" aria-label="자동차세 안내"><a href="#car-tax-payment-schedule">6월·12월 납부기간 보기</a></nav>' : '';
+  const content=taxDatesLink+(ev?renderEvChargeNavigation()+calculator.replace('<section class="db-section">','<section id="charge_distance" class="db-section">')+renderEvChargePlanner()+renderEvChargeMethod():calculator)+taxSummary+(tax?section(renderCarTaxPaymentSchedule()):'')+(trip?fuelExample:'')+faq(tool.faqs)+reading;
   write(`tools/${tool.slug}`,page(tool.title,tool.description,`tools/${tool.slug}`,content).replace('</body>',`<script src="../../assets/cost-math.js"></script><script src="../../assets/simple-cost-tools.js"></script>${ev?'<script type="module" src="../../assets/ev-charge-planner.js"></script>':''}</body>`));
 }
 const additionalTools=[{slug:'fuel-efficiency',...renderMeasuredEfficiencyPage()},{slug:'car-installment',...renderCarInstallmentPage()}];
