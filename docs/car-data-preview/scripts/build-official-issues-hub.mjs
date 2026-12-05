@@ -18,12 +18,12 @@ const finish=html.indexOf('</main>',begin);
 if(begin<0||finish<0)throw new Error('Official issues hub: recall DOM not found');
 const recall=html.slice(begin,finish);
 const hub=`${start}
+<p class="issues-filter-caption"><a class="issues-official-link" href="../tools/car-inspection/">자동차 검사 기간과 예약 안내</a></p>
 <nav class="official-issues-tabs" aria-label="공식 자료 종류">
  <a id="issues-tab-recalls" href="?tab=recalls#issues-recalls" data-issues-tab="recalls">리콜</a>
  <a id="issues-tab-reports" href="?tab=reports#issues-reports" data-issues-tab="reports">공식 신고 현황</a>
  <a id="issues-tab-free-repairs" href="?tab=free-repairs#issues-free-repairs" data-issues-tab="free-repairs">무상수리</a>
 </nav>
-<p class="issues-filter-caption"><a class="issues-official-link" href="../tools/car-inspection/">자동차 검사 기간과 예약 안내</a></p>
 <section id="issues-recalls" class="official-issues-panel" aria-labelledby="issues-tab-recalls" data-issues-panel="recalls">${recallStart}${recall}${recallEnd}</section>
 <section id="issues-reports" class="official-issues-panel" aria-labelledby="issues-tab-reports" data-issues-panel="reports">
  <div class="issues-section-head"><h2>공식 제작결함 신고</h2><p>신고는 확정 결함이나 고장률이 아닙니다.</p></div>
