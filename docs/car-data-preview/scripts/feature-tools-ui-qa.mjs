@@ -160,7 +160,7 @@ async function seedGeometry(page, route) {
   if(route===routes[1])await fill(page,{charge_kwh:40,charge_price:300,charge_monthly_km:1000,charge_efficiency:5,charge_slow_price:200,charge_fast_price:400,charge_fast_share:25});
   if(route===routes[2]){
     await loanValues(page);
-    await page.locator('#carInstallmentForm button').click();
+    await page.locator('#carInstallmentForm button[type="submit"]').click();
     await page.locator('#loanSchedule summary').click();
   }
   if (route === fuelTripRoute) {
@@ -451,7 +451,7 @@ try {
   await scenario('loan results, zero rate, equal principal, stale clearing and URL reload',async()=>{
     await open(page,routes[2]);
     check(await page.locator('#loanAnnualRate').inputValue()==='','loan starts with no invented quote rate');
-    await loanValues(page);await page.locator('#carInstallmentForm button').click();
+    await loanValues(page);await page.locator('#carInstallmentForm button[type="submit"]').click();
     await equals(page,'#loanTotalInterest',15025,'loan two-month total interest');
     await equals(page,'#loanPayment',507512,'loan first month');
     await equals(page,'#loanLastPayment',507513,'loan last month');
@@ -462,10 +462,10 @@ try {
     await equals(page,'#loanScheduleBody tr:last-child td:last-child',0,'loan ends with zero balance');
     await page.locator('#loanAnnualRate').fill('0');
     check(await page.locator('#loanMetrics').isHidden()&&await page.locator('#loanSchedule').isHidden(),'editing the quote clears old loan results');
-    await page.locator('#carInstallmentForm button').click();
+    await page.locator('#carInstallmentForm button[type="submit"]').click();
     await equals(page,'#loanPayment',500000,'zero-rate first payment');
     await equals(page,'#loanTotalInterest',0,'zero-rate loan has no interest');
-    await fill(page,{loanPrincipal:120000,loanAnnualRate:12,loanMonths:12});await page.locator('#loanMethod').selectOption('equal-principal');await page.locator('#carInstallmentForm button').click();
+    await fill(page,{loanPrincipal:120000,loanAnnualRate:12,loanMonths:12});await page.locator('#loanMethod').selectOption('equal-principal');await page.locator('#carInstallmentForm button[type="submit"]').click();
     await equals(page,'#loanPayment',11200,'equal-principal first payment');
     await equals(page,'#loanLastPayment',10100,'equal-principal final payment');
     await equals(page,'#loanTotalInterest',7800,'equal-principal total interest');
@@ -473,13 +473,44 @@ try {
     check(await page.locator('#loanPrincipal').inputValue()==='120000'&&await page.locator('#loanAnnualRate').inputValue()==='12'&&await page.locator('#loanMonths').inputValue()==='12'&&await page.locator('#loanMethod').inputValue()==='equal-principal','loan restores all four query values');
     await equals(page,'#loanTotalInterest',7800,'restored loan recalculates its own result');
     for(const [id,value]of [['loanPrincipal',''],['loanAnnualRate','-1'],['loanMonths','1.5']]) {
-      await loanValues(page);await page.locator('#carInstallmentForm button').click();await page.locator('#'+id).fill(value);await page.locator('#carInstallmentForm button').click();
+      await loanValues(page);await page.locator('#carInstallmentForm button[type="submit"]').click();await page.locator('#'+id).fill(value);await page.locator('#carInstallmentForm button[type="submit"]').click();
       check(await page.locator('#loanMetrics').isHidden()&&await page.locator('#loanSchedule').isHidden()&&await page.locator('#loanError').isVisible(),'invalid '+id+' clears numbers and identifies the error');
     }
-    await loanValues(page,{loanPrincipal:0,loanAnnualRate:0,loanMonths:36});await page.locator('#carInstallmentForm button').click();
+    await loanValues(page,{loanPrincipal:0,loanAnnualRate:0,loanMonths:36});await page.locator('#carInstallmentForm button[type="submit"]').click();
     check((await page.locator('#loanStatus').innerText()).includes('상환할 차입금과 이자가 없습니다')&&await page.locator('#loanSchedule').isHidden(),'zero principal explicitly reports no borrowing');
     await equals(page,'#loanTotalPayment',0,'zero principal total is zero');
     await screenshot(page,'loan-zero-and-states-390.png');
+  });
+
+  await scenario('car price helper applies principal without changing quote or saved URL format', async () => {
+    await open(page, routes[2]);
+    await fill(page, {loanPrincipal:900000, loanAnnualRate:0, loanMonths:12});
+    await page.locator('#carInstallmentForm button[type="submit"]').click();
+    const helper = page.locator('#loanPrincipalHelper');
+    check(!await helper.evaluate(element => element.open), 'optional principal helper starts collapsed');
+    await helper.locator('summary').click();
+    const apply = page.locator('#loanApplyPrincipal');
+    await fill(page, {loanVehiclePrice:35000000, loanDownPayment:35000001});
+    await apply.click();
+    check(await page.locator('#loanDownPayment').getAttribute('aria-invalid') === 'true', 'deposit greater than vehicle price is rejected');
+    check(await page.locator('#loanPrincipal').inputValue() === '900000', 'invalid deposit leaves existing principal');
+    await equals(page, '#loanPayment', 75000, 'invalid helper does not change the existing result');
+    await page.locator('#loanDownPayment').fill('5000000');
+    await apply.click();
+    check(await page.locator('#loanPrincipal').inputValue() === '30000000', 'vehicle price minus deposit becomes the principal');
+    const state = new URL(page.url()).searchParams;
+    check(state.get('loan_principal') === '30000000' && state.get('loan_rate') === '0' && state.get('loan_months') === '12', 'helper updates the existing loan state format');
+    check(!state.has('loanVehiclePrice') && !state.has('loanDownPayment'), 'helper fields stay out of the saved URL');
+    await page.locator('#carInstallmentForm button[type="submit"]').click();
+    await equals(page, '#loanPayment', 2500000, 'existing monthly calculator uses applied principal');
+    await page.locator('#loanDownPayment').fill('0');
+    await page.locator('#loanDownPayment').press('Enter');
+    check(await page.locator('#loanPrincipal').inputValue() === '35000000', 'keyboard accepts a zero deposit');
+    await page.locator('#loanDownPayment').fill('35000000');
+    await apply.click();
+    check(await page.locator('#loanPrincipal').inputValue() === '0', 'full initial payment sets principal to zero');
+    await page.reload({waitUntil:'load'});
+    await equals(page, '#loanTotalPayment', 0, 'existing URL restores zero principal');
   });
 
   await scenario('saved measured record opens the same current inputs',async()=>{
@@ -521,7 +552,7 @@ try {
     const blocked=await qaPage();
     await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('Storage blocked for QA','SecurityError');}}));
     const startErrors=errors.length;
-    await open(blocked,routes[2]);await loanValues(blocked,{loanAnnualRate:0});await blocked.locator('#carInstallmentForm button').click();
+    await open(blocked,routes[2]);await loanValues(blocked,{loanAnnualRate:0});await blocked.locator('#carInstallmentForm button[type="submit"]').click();
     await equals(blocked,'#loanPayment',500000,'storage-blocked loan still calculates');
     const widget=await savedWidget(blocked);await widget.locator('[data-save-condition]').click();
     await blocked.waitForFunction(()=>/저장하지 못|저장 공간/.test(document.querySelector('[data-saved-status]')?.textContent||''));

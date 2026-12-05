@@ -90,7 +90,10 @@ function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){
     // Keep fallback visible if JS is disabled, its module fails, or the fetch fails.
     html=html.replace('한국에너지공단 공식 신고 데이터를 제조사 → 차종 → 세대 → 파워트레인 순으로 한눈에 확인할 수 있습니다.','차종을 선택하면 제원과 사양별 연비를 볼 수 있습니다.');
   }
-  if(rel==='tools/annual-cost/index.html')html=html.replace('</main>',marker('FAQ',faq(annualFaq))+'</main>');
+  if(rel==='tools/annual-cost/index.html'){
+    const purchaseLink=section('<div class="utility-links tax-guide-links"><a href="../car-installment/">차량 구매 비용도 확인하려면 자동차 할부 계산기</a></div>');
+    html=html.replace('</main>',marker('FAQ',faq(annualFaq)+purchaseLink)+'</main>');
+  }
   const car=catalog.cars.find(c=>rel===c.path.replace(/^\.\//,'')+'index.html');
   if(car)html=updateStaticCosts(html,car,catalog);
   if(rel==='cars/hyundai/grandeur-gn7/index.html'&&!html.includes('assets/catalog-data.js'))html=html.replace(/<script src="([^"<>]*assets\/detail.js)"><\/script>/,`<script src="${prefix}assets/catalog-data.js"></script><script src="$1"></script>`);
