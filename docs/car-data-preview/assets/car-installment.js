@@ -171,8 +171,55 @@ export function initCarInstallment(documentRoot = globalThis.document, browser =
       } catch { /* Restricted history must not prevent input. */ }
     }
   }
-  form.addEventListener('input', changed);
-  form.addEventListener('change', changed);
+  const helper = documentRoot.getElementById('loanPrincipalHelper');
+  const vehiclePrice = documentRoot.getElementById('loanVehiclePrice');
+  const downPayment = documentRoot.getElementById('loanDownPayment');
+  const applyPrincipal = documentRoot.getElementById('loanApplyPrincipal');
+  const helperStatus = documentRoot.getElementById('loanPrincipalHelperStatus');
+
+  function fieldChanged(event) {
+    if (helper?.contains(event.target)) return;
+    if (event.target === fields.principal && helperStatus) helperStatus.textContent = '';
+    changed();
+  }
+  form.addEventListener('input', fieldChanged);
+  form.addEventListener('change', fieldChanged);
+
+  if (helper && vehiclePrice && downPayment && applyPrincipal && helperStatus) {
+    function clearHelperStatus() {
+      helperStatus.textContent = '';
+      vehiclePrice.removeAttribute('aria-invalid');
+      downPayment.removeAttribute('aria-invalid');
+    }
+    function applyVehiclePrice() {
+      clearHelperStatus();
+      const price = vehiclePrice.valueAsNumber;
+      const deposit = downPayment.valueAsNumber;
+      const validAmount = amount => Number.isSafeInteger(amount) && amount >= 0 && amount <= INSTALLMENT_LIMITS.principal;
+      const invalidField = !validAmount(price) ? vehiclePrice : !validAmount(deposit) || deposit > price ? downPayment : null;
+      if (invalidField) {
+        const message = invalidField === vehiclePrice ? '계약 차량 가격을 0원부터 1조 원까지 정수로 입력하세요.'
+          : '선수금을 0원부터 계약 차량 가격까지 정수로 입력하세요.';
+        invalidField.setAttribute('aria-invalid', 'true');
+        helperStatus.textContent = message;
+        invalidField.focus();
+        return;
+      }
+      const principal = price - deposit;
+      fields.principal.value = String(principal);
+      changed();
+      helperStatus.textContent = `대출 원금에 ${money(principal)}을 적용했습니다.`;
+      fields.principal.focus();
+    }
+    helper.addEventListener('input', clearHelperStatus);
+    applyPrincipal.addEventListener('click', applyVehiclePrice);
+    helper.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && (event.target === vehiclePrice || event.target === downPayment)) {
+        event.preventDefault();
+        applyVehiclePrice();
+      }
+    });
+  }
   const restored = installmentStateFromSearch(browser.location.search);
   if (restored) {
     for (const [key, field] of Object.entries(fields)) field.value = String(restored[key]);

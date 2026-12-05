@@ -1,9 +1,30 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import {chromium} from 'playwright';import {newQaPage} from './qa-photo-fixture.mjs';import '../assets/cost-math.js';import '../assets/decision-math.js';
-const base=process.env.CAR_PREVIEW_BASE||'http://127.0.0.1:4173/car-data-preview',root=new URL('../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root))),models=read('data/popular-models-reviewed.json').models,pairs=read('data/decision-comparisons.json').pairs,notices=read('data/recalls.json').notices;
+const base=process.env.CAR_PREVIEW_BASE||'http://127.0.0.1:4173/car-data-preview',root=new URL('../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root))),models=read('data/popular-models-reviewed.json').models,pairs=read('data/decision-comparisons.json').pairs;
+const {data_as_of: recallSnapshotDate, notices} = read('data/recalls.json');
 const hybridPairCount=3+pairs.filter(p=>p.a===p.b&&p.a!=='reviewed').length;
 const a={cc:1598,combined:10},b={cc:1598,combined:20};assert.equal(CAR_DECISION_MATH.payback(a,b,10000,2000,3000000).years,3);assert.equal(CAR_DECISION_MATH.payback(a,a,10000,2000,3000000).years,null);assert.equal(CAR_DECISION_MATH.payback(b,a,10000,2000,3000000).years,null);assert.equal(CAR_DECISION_MATH.payback(a,b,0,2000,0).years,0);assert.equal(CAR_DECISION_MATH.payback(a,b,10000,0,3000000),null);assert.equal(CAR_DECISION_MATH.payback(a,b,-1,2000,3000000),null);assert.equal(CAR_DECISION_MATH.payback(a,b,10000,2000,NaN),null);
 const ev={fuel:'electric',cc:null,combined:5};assert.equal(CAR_DECISION_MATH.annual(ev,20000,300).tax,130000);assert.equal(CAR_DECISION_MATH.annual(ev,20000,300).energy,1200000);
-for(const n of notices){assert.equal(n.recall_start,n.date);assert(n.published_on<=n.recall_start);assert.match(n.source_sha256,/^[a-f0-9]{64}$/);assert(n.production.length&&n.remedy);for(const p of n.production)assert(p.from<=p.to)}assert.equal(notices.find(n=>n.official_id==='6372').published_on,'2026-08-27');assert.equal(notices.find(n=>n.official_id==='6351').production[0].to,'2025-04-28');
+const koreaToday = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', dateStyle:'short'}).format(new Date());
+function assertIsoDate(value, label) {
+  assert.match(value, /^\d{4}-\d{2}-\d{2}$/, label);
+  const date = new Date(value + 'T00:00:00Z');
+  assert(Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value, label);
+}
+assertIsoDate(recallSnapshotDate, 'Recall snapshot date');
+assert(recallSnapshotDate <= koreaToday, 'Recall snapshot must not be dated in the future');
+for (const notice of notices) {
+  assertIsoDate(notice.published_on, notice.id + ' publication date');
+  assertIsoDate(notice.recall_start, notice.id + ' correction start date');
+  assertIsoDate(notice.reviewed_on, notice.id + ' reviewed date');
+  assert.equal(notice.recall_start, notice.date, notice.id + ' legacy correction start');
+  // Car Recall Center can enter a notice after correction has already begun.
+  assert(notice.published_on <= notice.reviewed_on && notice.reviewed_on <= recallSnapshotDate, notice.id + ' public notice and snapshot chronology');
+  assert.match(notice.source_sha256, /^[a-f0-9]{64}$/);
+  assert(notice.production.length && notice.remedy);
+  for (const period of notice.production) assert(period.from <= period.to);
+}
+assert.equal(notices.find(n=>n.official_id==='6372').published_on,'2026-08-27');
+assert.equal(notices.find(n=>n.official_id==='6351').production[0].to,'2025-04-28');
 const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}:{});try{
  for(const width of [375,390,430,1280]){const page=await newQaPage(browser,{viewport:{width,height:900}});for(const p of ['tools/hybrid-break-even/','recalls/',...pairs.map(p=>'compare/'+p.slug+'/'),...notices.map(n=>'recalls/'+n.slug+'/')]){await page.goto(base+'/'+p,{waitUntil:'networkidle'});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width} ${p}`);assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/);assert.equal(await page.locator('h1').count(),1);}
   for(const m of models){await page.goto(base+'/'+m.path,{waitUntil:'networkidle'});assert(await page.locator('#calculate').evaluate(el=>el.compareDocumentPosition(document.getElementById('specs'))&Node.DOCUMENT_POSITION_FOLLOWING));const jump=page.getByRole('link',{name:'내 비용 계산 ↓'});assert((await jump.boundingBox()).y<900);await jump.click();await page.waitForFunction(()=>document.getElementById('pm-variant').getBoundingClientRect().y<650);await page.locator('#pm-variant').selectOption(m.variants.at(-1).id);assert.equal(await page.locator('#pm-selected').textContent(),m.variants.at(-1).label);}
