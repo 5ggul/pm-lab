@@ -1,7 +1,7 @@
-// New indexing approval is limited to the two reviewed calculator routes.
+// New calculator URLs must pass the reviewed indexing checks.
 // Check their published formulas, worked amounts, limitations and related links;
 // collapsible saved-condition widgets are not evidence of editorial quality.
-export const REVIEWED_TOOL_FILES = Object.freeze(['tools/fuel-efficiency/index.html', 'tools/car-installment/index.html']);
+export const REVIEWED_TOOL_FILES = Object.freeze(['tools/fuel-efficiency/index.html', 'tools/car-installment/index.html', 'tools/car-inspection/index.html']);
 export const REVIEWED_TOOL_ROUTES = Object.freeze(REVIEWED_TOOL_FILES.map(file => '/' + file.replace(/index\.html$/, '')));
 // The EV route was already indexable. Review its method/schema without adding
 // another indexing exception or widening the approved sitemap additions.
@@ -19,7 +19,12 @@ export function reviewedToolIndexChecks(file, html) {
   const methods = marked(html, 'data-reviewed-tool', slug, 'section');
   const body = methods.length === 1 ? methods[0] : '';
   const checks = [result('reviewed_method_section', methods.length === 1, methods.length)];
-  const requiredLinks = slug === 'fuel-efficiency' ? ['../fuel-cost/', '../ev-charge-cost/', '../../guide/official-efficiency/'] : slug === 'ev-charge-cost' ? ['../fuel-efficiency/', '../annual-cost/', '../../guide/ev-charging-budget/'] : ['../car-tax/', '../annual-cost/', '../../methodology/'];
+  const requiredLinks = {
+    'fuel-efficiency': ['../fuel-cost/', '../ev-charge-cost/', '../../guide/official-efficiency/'],
+    'ev-charge-cost': ['../fuel-efficiency/', '../annual-cost/', '../../guide/ev-charging-budget/'],
+    'car-installment': ['../car-tax/', '../annual-cost/', '../../methodology/'],
+    'car-inspection': ['../car-tax/', '../../recalls/']
+  }[slug];
   checks.push(result('related_calculation_links', requiredLinks.every(href => body.includes('href="' + href + '"')), requiredLinks));
   if (slug === 'fuel-efficiency') {
     const formula = compact(marked(body, 'data-calculation-formula', 'measured').join(' '));
@@ -36,6 +41,19 @@ export function reviewedToolIndexChecks(file, html) {
     checks.push(result('charging_worked_examples', /20,000km.*5km\/kWh.*300원\/kWh.*1,200,000원/.test(examples[0])&&/50kWh.*300원\/kWh.*15,000원/.test(examples[1])&&/1,000km.*5km\/kWh.*300원\/kWh.*450원\/kWh.*30%.*345원\/kWh.*69,000원.*828,000원/.test(examples[2])));
     const limits=compact(marked(body,'data-calculation-limits','ev-charge').join(' '));
     checks.push(result('charging_scope_and_measurement_limits',['현재사업자요금이아닙니다','같은기간','충전손실','전체유지비가아닙니다','원단위로반올림'].every(term=>limits.includes(term))));
+  } else if (slug === 'car-inspection') {
+    const formula = compact(marked(body, 'data-calculation-formula', 'inspection-window').join(' '));
+    const example = marked(body, 'data-calculation-example', 'inspection-window').join(' ');
+    const limits = compact(marked(body, 'data-calculation-limits', 'inspection-window').join(' '));
+    checks.push(result('inspection_rule_and_example', /90일전.*31일후/.test(formula) && /2027-01-15.*2026-10-17.*2027-02-15/s.test(example)));
+    checks.push(result('inspection_official_sources', [
+      'www.cyberts.kr/is/pvi/pvi/readIsPviPrsecValidityInqireView.do',
+      'www.cyberts.kr/cp/pvr/prm/readCpPvrPrsecResveMainView.do',
+      'main.kotsa.or.kr/portal/contents.do?menuCode=01010102',
+      'lsJoLnkSeq=1032816139',
+      'lsJoLnkSeq=1031055443'
+    ].every(link => html.includes(link))));
+    checks.push(result('inspection_scope', ['연장', '유예', '이전등록'].every(term => limits.includes(term))));
   } else {
     const monthly = compact(marked(body, 'data-calculation-formula', 'monthly-rate').join(' '));
     const equalPayment = compact(marked(body, 'data-calculation-formula', 'equal-payment').join(' '));

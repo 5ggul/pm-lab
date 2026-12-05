@@ -34,7 +34,7 @@ const isRedirect=html=>tags(html,'meta').some(tag=>tag['http-equiv']?.toLowerCas
 function htmlPages(root){const files=new Map();function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(entry.isDirectory()&&['assets','data','scripts'].includes(entry.name))continue;const file=path.join(dir,entry.name);if(entry.isDirectory())walk(file);else if(entry.name.endsWith('.html'))files.set(path.relative(root,file).split(path.sep).join('/'),fs.readFileSync(file,'utf8'));}}walk(root);return files;}
 const toFile=route=>route.replace(/^\//,'').replace(/\/$/,'/index.html')||'index.html';
 const routeOf=file=>'/'+file.replace(/index\.html$/,'');
-const newTools=[{slug:'fuel-efficiency',module:'measured-efficiency.js'},{slug:'car-installment',module:'car-installment.js'}];
+const newTools=[{slug:'fuel-efficiency',module:'measured-efficiency.js'},{slug:'car-installment',module:'car-installment.js'},{slug:'car-inspection',module:'car-inspection.js'}];
 const baselineCostHash='3712e93eb0c014e23bbcb4ab8b2f2b4c7621c20a74d6ae0832dd87ab80767105';
 // Historical evidence of the first reviewed import, never an allowlist for
 // future annual replacements. Current assertions follow the validated manifest.
@@ -52,7 +52,7 @@ scenario('load isolated source, release and committed policy',()=>{
 });
 
 if(sourcePages&&releasePages&&baseline&&manifest){
-  scenario('only the two approved calculators and current recall notices may add indexable URLs',()=>{
+  scenario('only approved calculators and current recall notices may add indexable URLs',()=>{
     const current=json(source,'data/index-quality-gate.json');
     const currentByPath=new Map(current.pages.map(page=>[page.path,page]));
     const originalReady=baseline.pages.filter(page=>page.status==='release_ready').map(page=>page.path).sort();
@@ -102,7 +102,7 @@ if(sourcePages&&releasePages&&baseline&&manifest){
     const styles=tags(html,'link').filter(tag=>tag.rel==='stylesheet').map(tag=>assetName(tag.href));equal(styles,['tokens.css','base.css','tools.css'],label+' new tool uses exactly tokens/base/tools');
   });
 
-  for(const [label,pages,base]of [['source',sourcePages,siteConfig.baseUrl],['production',releasePages,manifest.origin]])scenario(label+' tools hub keeps every old tool and both new links',()=>{
+  for(const [label,pages,base]of [['source',sourcePages,siteConfig.baseUrl],['production',releasePages,manifest.origin]])scenario(label+' tools hub keeps every old tool and the reviewed tool links',()=>{
     const html=pages.get('tools/index.html');valid(typeof html==='string',label+' hub exists');
     const hrefs=tags(html,'a').filter(tag=>tag.href).map(tag=>new URL(tag.href,new URL('tools/',base)).pathname);
     const legacy=execFileSync('git',['ls-tree','-d','--name-only','HEAD:docs/car-data-preview/tools'],{cwd:repo,encoding:'utf8'}).trim().split('\n').filter(Boolean);
@@ -117,7 +117,7 @@ if(sourcePages&&releasePages&&baseline&&manifest){
     equal(tags(html,'section').filter(tag=>Object.hasOwn(tag,'data-ev-charge-planner')).length,1,label+' EV planner has one independent section');
   });
 
-  const savedEligible=(route,html)=>route==='tools/index.html'||/^tools\/[^/]+\/index\.html$/.test(route)||route==='cars/family/index.html'||/^cars\/[^/]+\/[^/]+\/(?:[^/]+\/)*index\.html$/.test(route)||(route.startsWith('compare/')&&!isRedirect(html));
+  const savedEligible=(route,html)=>route!=='tools/car-inspection/index.html'&&(route==='tools/index.html'||/^tools\/[^/]+\/index\.html$/.test(route)||route==='cars/family/index.html'||/^cars\/[^/]+\/[^/]+\/(?:[^/]+\/)*index\.html$/.test(route)||(route.startsWith('compare/')&&!isRedirect(html)));
   for(const [label,pages]of [['source',sourcePages],['production',releasePages]])scenario(label+' saved-condition widgets and modules have one owner',()=>{
     let eligible=0;
     for(const [route,html]of pages){
@@ -131,7 +131,7 @@ if(sourcePages&&releasePages&&baseline&&manifest){
   scenario('saved-condition patch is pure and idempotent on eligible and unrelated routes',()=>{
     const fixture='<html><head><title>계산</title></head><body><main><h1>계산</h1></main></body></html>';
     const yes=['tools/index.html','tools/fuel-efficiency/index.html','tools/car-installment/index.html','tools/ev-charge-cost/index.html','compare/index.html','compare/example/index.html','cars/family/index.html','cars/hyundai/grandeur-gn7/hybrid/index.html'];
-    const no=['index.html','community/index.html','auth/callback/index.html','search/index.html','cars/index.html','cars/hyundai/index.html','rankings/hybrid-fuel-economy/index.html','recalls/index.html'];
+    const no=['index.html','community/index.html','auth/callback/index.html','search/index.html','cars/index.html','cars/hyundai/index.html','rankings/hybrid-fuel-economy/index.html','recalls/index.html','tools/car-inspection/index.html'];
     for(const route of [...yes,...no]){const first=patchSavedConditions(fixture,route);equal(patchSavedConditions(first,route),first,route+' pure patch is idempotent');equal(scriptCount(first,'saved-conditions.js'),yes.includes(route)?1:0,route+' pure patch scope');}
     for(const [route,html]of sourcePages){const first=patchSavedConditions(html,route);equal(patchSavedConditions(first,route),first,route+' actual HTML can be patched idempotently without writes');}
   });
