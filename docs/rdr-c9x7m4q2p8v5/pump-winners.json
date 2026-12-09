@@ -1,7 +1,7 @@
 {
   "ok": true,
   "version": "pump-winners-v1",
-  "generated_at": "2026-12-09T04:31:53.445Z",
+  "generated_at": "2026-12-09T18:19:16.936Z",
   "refresh_minutes": 5,
   "method": {
     "criteria": "NEW <=7d: liquidity >=12k + fast move/volume/buy-flow; REVIVAL 7..90d: liquidity >=20k + stricter 1h/6h/24h breakout; MC/FDV 30k..75m",
@@ -33,15 +33,18 @@
       "provider": "x-md-live",
       "xmd_queries": 4,
       "xmd_statuses": 0,
-      "xmd_sources": {
-        "xsearch": 0
-      },
+      "xmd_sources": {},
       "xmd_degraded": 0,
       "indexed_statuses": 0,
       "source_verified": 0,
       "calls_added": 0,
-      "retry": 0,
-      "errors": []
+      "retry": 4,
+      "errors": [
+        "CATE xmd: HTTP 429 retry-after 632",
+        "SAH xmd: HTTP 429 retry-after 630",
+        "TYRION xmd: HTTP 429 retry-after 629",
+        "CLAWDE xmd: HTTP 429 retry-after 627"
+      ]
     }
   },
   "items": [
@@ -175,21 +178,21 @@
       "source": "dexscreener:retained-refresh",
       "source_url": "https://dexscreener.com/ethereum/0x6528fa941050f5e830af1a76e1e5250ab656484158acfc8930981cd3d886e1ac",
       "pair_created_at": "2026-11-19T22:33:11.000Z",
-      "price_usd": 0.000001671,
-      "market_cap": 1672,
-      "fdv": 1672,
-      "liquidity_usd": 1671.98,
+      "price_usd": 0.000001427,
+      "market_cap": 1428,
+      "fdv": 1428,
+      "liquidity_usd": 1427.99,
       "change": {
         "m5": 0,
         "h1": 0,
         "h6": 0,
-        "h24": 0
+        "h24": -0.17
       },
       "volume": {
         "m5": 0,
         "h1": 0,
         "h6": 0,
-        "h24": 1.78
+        "h24": 0.18
       },
       "txns": {
         "m5": {
@@ -205,8 +208,8 @@
           "sells": 0
         },
         "h24": {
-          "buys": 0,
-          "sells": 1
+          "buys": 2,
+          "sells": 0
         }
       },
       "boosts": 0,
@@ -219,7 +222,7 @@
       "pump_stage": "WINNER",
       "pump_origin": "NEW",
       "calls": [],
-      "last_seen_at": "2026-11-30T22:24:34.639Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24FIONA%200xCDBBbfE2Abc91Bc670827A43a37E93D80F76f369&src=typed_query&f=live",
       "last_narrative_scan_at": "2026-11-19T23:48:45.384Z",
       "narrative_scan_version": "xmd-v5",
@@ -235,38 +238,38 @@
       "source": "dexscreener:retained-refresh",
       "source_url": "https://dexscreener.com/elysium/0xc14ad6da01e39123631472a905943cadc2783afda6915724a543706c79d3212d",
       "pair_created_at": "2026-11-28T03:12:14.000Z",
-      "price_usd": 0.00001186,
-      "market_cap": 11185,
-      "fdv": 11185,
-      "liquidity_usd": 8360.92,
+      "price_usd": 0.00001315,
+      "market_cap": 12399,
+      "fdv": 12399,
+      "liquidity_usd": 9206.31,
       "change": {
-        "m5": 0,
-        "h1": 0,
-        "h6": 0.03,
-        "h24": -6.74
+        "m5": -2.04,
+        "h1": -3.94,
+        "h6": -3.56,
+        "h24": 1.91
       },
       "volume": {
-        "m5": 0,
-        "h1": 0,
-        "h6": 311.19,
-        "h24": 1345.93
+        "m5": 74.03,
+        "h1": 133.87,
+        "h6": 668.25,
+        "h24": 1759.81
       },
       "txns": {
         "m5": {
           "buys": 0,
-          "sells": 0
+          "sells": 1
         },
         "h1": {
-          "buys": 0,
-          "sells": 0
-        },
-        "h6": {
-          "buys": 12,
+          "buys": 1,
           "sells": 4
         },
+        "h6": {
+          "buys": 5,
+          "sells": 9
+        },
         "h24": {
-          "buys": 45,
-          "sells": 27
+          "buys": 35,
+          "sells": 25
         }
       },
       "boosts": 0,
@@ -279,7 +282,7 @@
       "pump_stage": "WINNER",
       "pump_origin": "NEW",
       "calls": [],
-      "last_seen_at": "2026-12-09T04:31:53.445Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24M10%200xB97b1A77C2039Addc78b594300C4f69EBBCbA3e2&src=typed_query&f=live",
       "narrative_search_status": "searched_no_match",
       "narrative_scan_version": "xmd-v5",
@@ -475,21 +478,21 @@
       "source": "dexscreener:retained-refresh",
       "source_url": "https://dexscreener.com/avalanche/0x5e6b9feb24eb1cc1b71c5c0e3cd601570a5e5db6",
       "pair_created_at": "2026-10-17T13:36:58.000Z",
-      "price_usd": 0.002963,
-      "market_cap": 277791,
-      "fdv": 277791,
-      "liquidity_usd": 43569.87,
+      "price_usd": 0.003082,
+      "market_cap": 288929,
+      "fdv": 288843,
+      "liquidity_usd": 45339.23,
       "change": {
         "m5": 0,
-        "h1": 1.82,
-        "h6": -1.04,
-        "h24": -8.55
+        "h1": 0,
+        "h6": 8.24,
+        "h24": 1.51
       },
       "volume": {
         "m5": 0,
-        "h1": 240.75,
-        "h6": 503.67,
-        "h24": 4928.1
+        "h1": 0,
+        "h6": 2921.11,
+        "h24": 21304.46
       },
       "txns": {
         "m5": {
@@ -497,16 +500,16 @@
           "sells": 0
         },
         "h1": {
-          "buys": 2,
-          "sells": 1
+          "buys": 0,
+          "sells": 0
         },
         "h6": {
-          "buys": 4,
+          "buys": 16,
           "sells": 7
         },
         "h24": {
-          "buys": 27,
-          "sells": 27
+          "buys": 66,
+          "sells": 37
         }
       },
       "boosts": 0,
@@ -519,7 +522,7 @@
       "pump_stage": "WINNER",
       "pump_origin": "NEW",
       "calls": [],
-      "last_seen_at": "2026-12-09T04:31:53.445Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24PEAK%200xe916BeB9ADdfEcC2c7C12C241d8EC65e0c55897F&src=typed_query&f=live",
       "last_narrative_scan_at": "2026-10-18T00:57:26.220Z",
       "narrative_scan_version": "xmd-v5",
@@ -722,14 +725,14 @@
       "change": {
         "m5": 0,
         "h1": 0,
-        "h6": -0.26,
-        "h24": -0.26
+        "h6": 0,
+        "h24": -10.03
       },
       "volume": {
         "m5": 0,
         "h1": 0,
-        "h6": 421.89,
-        "h24": 431.71
+        "h6": 0,
+        "h24": 421.89
       },
       "txns": {
         "m5": {
@@ -741,12 +744,12 @@
           "sells": 0
         },
         "h6": {
-          "buys": 1,
-          "sells": 1
+          "buys": 0,
+          "sells": 0
         },
         "h24": {
           "buys": 1,
-          "sells": 2
+          "sells": 1
         }
       },
       "boosts": 0,
@@ -787,7 +790,7 @@
           "mcap_note": "posted before first pump detection; detection MC 69198"
         }
       ],
-      "last_seen_at": "2026-12-09T04:31:53.445Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24FOCIL%200x474EF6C9a3e401e17C0838D7F10500b9125BCabc&src=typed_query&f=live",
       "last_narrative_scan_at": "2026-11-10T03:04:15.300Z",
       "narrative_scan_version": "xmd-v5",
@@ -1070,21 +1073,21 @@
       "source": "dexscreener:retained-refresh",
       "source_url": "https://dexscreener.com/bsc/0xb7adcf75d64974c61b57f98a074f129cfa8c55f32c3f8aef5995cee45ea83182",
       "pair_created_at": "2026-12-07T21:58:14.000Z",
-      "price_usd": 0.0004339,
-      "market_cap": 4340,
-      "fdv": 4340,
-      "liquidity_usd": 1.42,
+      "price_usd": 0.0003967,
+      "market_cap": 3968,
+      "fdv": 3968,
+      "liquidity_usd": 1.36,
       "change": {
         "m5": 0,
         "h1": 0,
-        "h6": -11.66,
-        "h24": -11.66
+        "h6": -8.57,
+        "h24": -19.23
       },
       "volume": {
         "m5": 0,
         "h1": 0,
-        "h6": 0.36,
-        "h24": 0.36
+        "h6": 0,
+        "h24": 0.39
       },
       "txns": {
         "m5": {
@@ -1097,11 +1100,11 @@
         },
         "h6": {
           "buys": 0,
-          "sells": 2
+          "sells": 0
         },
         "h24": {
           "buys": 0,
-          "sells": 2
+          "sells": 3
         }
       },
       "boosts": 0,
@@ -1114,7 +1117,7 @@
       "pump_stage": "WINNER",
       "pump_origin": "NEW",
       "calls": [],
-      "last_seen_at": "2026-12-09T04:31:53.445Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24INCORRECT%200x19d896E8197a4562EB30a260DC3C7d268616E9fB&src=typed_query&f=live",
       "last_narrative_scan_at": "2026-12-07T22:46:02.589Z",
       "narrative_scan_version": "xmd-v5",
@@ -1301,59 +1304,117 @@
       "narrative_search_status": "retry"
     },
     {
+      "key": "eth:0x8dd1e6f92851a81571a45b821256d4f8168180f2",
+      "network": "eth",
+      "token_address": "0x8dd1e6f92851a81571a45b821256d4f8168180f2",
+      "pair_address": "0x0c3c22abd71be549dafc9bf92721bbff041222bd109804108ae3ed2838080e1a",
+      "symbol": "CATE",
+      "name": "Catecoin",
+      "source": "geckoterminal:trending",
+      "source_url": "https://www.geckoterminal.com/eth/pools/0x0c3c22abd71be549dafc9bf92721bbff041222bd109804108ae3ed2838080e1a",
+      "pair_created_at": "2026-12-09T05:03:11Z",
+      "price_usd": 0.00028355011130659,
+      "market_cap": 283335.729731252,
+      "fdv": 283335.729731252,
+      "liquidity_usd": 40036.7088,
+      "change": {
+        "m5": 0,
+        "h1": 0.208,
+        "h6": 53.544,
+        "h24": 18346.11
+      },
+      "volume": {
+        "m5": 0,
+        "h1": 2.6951612953,
+        "h6": 46164.2478824916,
+        "h24": 394968.974685147
+      },
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0,
+          "buyers": 0,
+          "sellers": 0,
+          "unique_traders": 0
+        },
+        "h1": {
+          "buys": 1,
+          "sells": 1,
+          "buyers": 1,
+          "sellers": 1,
+          "unique_traders": 1
+        },
+        "h6": {
+          "buys": 75,
+          "sells": 25,
+          "buyers": 64,
+          "sellers": 25,
+          "unique_traders": 88
+        },
+        "h24": {
+          "buys": 960,
+          "sells": 365,
+          "buyers": 607,
+          "sellers": 333,
+          "unique_traders": 607
+        }
+      },
+      "first_qualified_at": "2026-12-09T18:19:16.936Z",
+      "first_seen_mcap": 283335.729731252,
+      "estimated_pre_pump_mcap": 1536,
+      "peak_mcap": 283335.729731252,
+      "peak_gain_from_detection": 1,
+      "pump_score": 90,
+      "pump_stage": "WINNER",
+      "pump_origin": "NEW",
+      "calls": [],
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
+      "x_search_url": "https://x.com/search?q=%24CATE%200x8dd1e6f92851a81571a45b821256d4f8168180f2&src=typed_query&f=live",
+      "narrative_search_status": "retry",
+      "narrative_scan_version": "xmd-v5"
+    },
+    {
       "key": "robinhood:0xbf36f3d3373046b6e04a17311aa3aa69d17c4bb1",
       "network": "robinhood",
       "token_address": "0xbf36f3d3373046b6e04a17311aa3aa69d17c4bb1",
       "pair_address": "0xf95a9f75ddba8f33f69b39007ccc43e7d7c91ef3ec83d8cc949abf9f28f1d3ff",
       "symbol": "CLAWDE",
       "name": "CLAWDE",
-      "source": "geckoterminal:trending",
-      "source_url": "https://www.geckoterminal.com/robinhood/pools/0xf95a9f75ddba8f33f69b39007ccc43e7d7c91ef3ec83d8cc949abf9f28f1d3ff",
-      "pair_created_at": "2026-12-09T01:47:48Z",
-      "price_usd": 0.000598464804890196,
-      "market_cap": 567046.1007,
-      "fdv": 567046.1007,
-      "liquidity_usd": 56022.535,
+      "source": "dexscreener:retained-refresh",
+      "source_url": "https://dexscreener.com/robinhood/0xf95a9f75ddba8f33f69b39007ccc43e7d7c91ef3ec83d8cc949abf9f28f1d3ff",
+      "pair_created_at": "2026-12-09T01:47:48.000Z",
+      "price_usd": 0.00000145,
+      "market_cap": 1450,
+      "fdv": 1450,
+      "liquidity_usd": 1450.14,
       "change": {
-        "m5": -2.562,
-        "h1": 103.446,
-        "h6": 37702.029,
-        "h24": 37702.029
+        "m5": 0,
+        "h1": 0,
+        "h6": 0,
+        "h24": -7.96
       },
       "volume": {
-        "m5": 10633.2854027133,
-        "h1": 249712.731166614,
-        "h6": 590461.845674572,
-        "h24": 590461.845674572
+        "m5": 0,
+        "h1": 0,
+        "h6": 0,
+        "h24": 1535936.98
       },
       "txns": {
         "m5": {
-          "buys": 29,
-          "sells": 8,
-          "buyers": 28,
-          "sellers": 8,
-          "unique_traders": 36
+          "buys": 0,
+          "sells": 0
         },
         "h1": {
-          "buys": 707,
-          "sells": 372,
-          "buyers": 311,
-          "sellers": 234,
-          "unique_traders": 356
+          "buys": 0,
+          "sells": 0
         },
         "h6": {
-          "buys": 1989,
-          "sells": 1450,
-          "buyers": 409,
-          "sellers": 402,
-          "unique_traders": 409
+          "buys": 0,
+          "sells": 0
         },
         "h24": {
-          "buys": 1989,
-          "sells": 1450,
-          "buyers": 409,
-          "sellers": 402,
-          "unique_traders": 409
+          "buys": 4571,
+          "sells": 3166
         }
       },
       "first_qualified_at": "2026-12-09T04:31:53.445Z",
@@ -1365,11 +1426,12 @@
       "pump_stage": "WINNER",
       "pump_origin": "NEW",
       "calls": [],
-      "last_seen_at": "2026-12-09T04:31:53.445Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24CLAWDE%200xbf36f3d3373046b6e04a17311aa3aa69d17c4bb1&src=typed_query&f=live",
       "last_narrative_scan_at": "2026-12-09T04:31:53.445Z",
       "narrative_scan_version": "xmd-v5",
-      "narrative_search_status": "searched_no_match"
+      "narrative_search_status": "retry",
+      "boosts": 0
     },
     {
       "key": "robinhood:0x75d08021F1A22ed2e7aDe7FE391144F354162158",
@@ -1425,7 +1487,7 @@
       "pump_stage": "WINNER",
       "pump_origin": "NEW",
       "calls": [],
-      "last_seen_at": "2026-12-09T04:31:53.445Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24401k%200x75d08021F1A22ed2e7aDe7FE391144F354162158&src=typed_query&f=live",
       "narrative_search_status": "searched_no_match",
       "narrative_scan_version": "xmd-v5",
@@ -1441,26 +1503,26 @@
       "source": "dexscreener:retained-refresh",
       "source_url": "https://dexscreener.com/elysium/0x35982541bb60a5c16f7b868ac927a5e471ec0beffad7340441589fa4e4786144",
       "pair_created_at": "2026-12-07T04:50:28.000Z",
-      "price_usd": 0.000002846,
-      "market_cap": 2803,
-      "fdv": 2803,
-      "liquidity_usd": 2835.46,
+      "price_usd": 0.000003009,
+      "market_cap": 2964,
+      "fdv": 2964,
+      "liquidity_usd": 3000.9,
       "change": {
-        "m5": 0,
-        "h1": 0.83,
-        "h6": -1.44,
-        "h24": -26.13
+        "m5": 1.41,
+        "h1": 1.41,
+        "h6": 4.91,
+        "h24": -1.3
       },
       "volume": {
-        "m5": 0,
-        "h1": 4.8,
-        "h6": 11.3,
-        "h24": 865.99
+        "m5": 0.39,
+        "h1": 0.39,
+        "h6": 1.9,
+        "h24": 120.68
       },
       "txns": {
         "m5": {
           "buys": 0,
-          "sells": 0
+          "sells": 1
         },
         "h1": {
           "buys": 0,
@@ -1468,11 +1530,11 @@
         },
         "h6": {
           "buys": 0,
-          "sells": 4
+          "sells": 2
         },
         "h24": {
-          "buys": 4,
-          "sells": 26
+          "buys": 0,
+          "sells": 12
         }
       },
       "boosts": 0,
@@ -1485,7 +1547,7 @@
       "pump_stage": "WINNER",
       "pump_origin": "NEW",
       "calls": [],
-      "last_seen_at": "2026-12-09T04:31:53.445Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24ECHO%200x5e044fF27b434df2F8c5cAbd898321b255525B29&src=typed_query&f=live",
       "last_narrative_scan_at": "2026-12-07T09:05:40.212Z",
       "narrative_scan_version": "xmd-v5",
@@ -1501,10 +1563,10 @@
       "source": "dexscreener:retained-refresh",
       "source_url": "https://dexscreener.com/elysium/0x2d57b19d0c3615741bca1e7be5dfc146a427427610628c7f37a55ab82a1595e1",
       "pair_created_at": "2026-11-30T21:28:45.000Z",
-      "price_usd": 0.000003985,
-      "market_cap": 3905,
-      "fdv": 3905,
-      "liquidity_usd": 3956.87,
+      "price_usd": 0.000004249,
+      "market_cap": 4163,
+      "fdv": 4163,
+      "liquidity_usd": 4219.32,
       "change": {
         "m5": 0,
         "h1": 0,
@@ -1514,8 +1576,8 @@
       "volume": {
         "m5": 0,
         "h1": 0,
-        "h6": 0,
-        "h24": 4.2
+        "h6": 1.99,
+        "h24": 1.99
       },
       "txns": {
         "m5": {
@@ -1528,7 +1590,7 @@
         },
         "h6": {
           "buys": 0,
-          "sells": 0
+          "sells": 1
         },
         "h24": {
           "buys": 0,
@@ -1545,7 +1607,7 @@
       "pump_stage": "WINNER",
       "pump_origin": "NEW",
       "calls": [],
-      "last_seen_at": "2026-12-08T19:56:39.575Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24aka%200x57073bD51A4e260cD076bb64CF7A9Ce3bBebC0D4&src=typed_query&f=live",
       "last_narrative_scan_at": "2026-12-01T11:02:28.967Z",
       "narrative_scan_version": "xmd-v5",
@@ -1621,21 +1683,21 @@
       "source": "dexscreener:retained-refresh",
       "source_url": "https://dexscreener.com/solana/hjxaedvdje644vhume3vpjptewlbmwgssgvyhf6lvw2l",
       "pair_created_at": "2026-11-08T14:58:19.000Z",
-      "price_usd": 0.000001462,
-      "market_cap": 1455,
-      "fdv": 1455,
-      "liquidity_usd": 1672.59,
+      "price_usd": 0.000001484,
+      "market_cap": 1477,
+      "fdv": 1477,
+      "liquidity_usd": 1699.14,
       "change": {
         "m5": 0,
         "h1": 0,
         "h6": 0,
-        "h24": -1.83
+        "h24": 0
       },
       "volume": {
         "m5": 0,
         "h1": 0,
         "h6": 0,
-        "h24": 10.1
+        "h24": 0.21
       },
       "txns": {
         "m5": {
@@ -1651,7 +1713,7 @@
           "sells": 0
         },
         "h24": {
-          "buys": 2,
+          "buys": 0,
           "sells": 1
         }
       },
@@ -1721,7 +1783,7 @@
           "mcap_note": "posted before first pump detection; detection MC 1409150"
         }
       ],
-      "last_seen_at": "2026-12-08T19:56:39.575Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24ELYSION%20AWaBBNoVuwQ22B8Y5nEtLne2uEfk8UaYEFws7vT7pump&src=typed_query&f=live",
       "last_narrative_scan_at": "2026-11-08T23:15:59.618Z",
       "narrative_scan_version": "xmd-v5",
@@ -1734,53 +1796,41 @@
       "pair_address": "0xaf497131d203b1e3b248972b6a7717c1e38cad3997b6d60e3cd6d37fff2c2178",
       "symbol": "NIO",
       "name": "Nigga Its Over",
-      "source": "geckoterminal:trending",
-      "source_url": "https://www.geckoterminal.com/eth/pools/0xaf497131d203b1e3b248972b6a7717c1e38cad3997b6d60e3cd6d37fff2c2178",
-      "pair_created_at": "2026-12-08T04:55:23Z",
-      "price_usd": 0.00034062154722321,
-      "market_cap": 326790.065236791,
-      "fdv": 326790.065236791,
-      "liquidity_usd": 41639.9674,
+      "source": "dexscreener:retained-refresh",
+      "source_url": "https://dexscreener.com/ethereum/0xaf497131d203b1e3b248972b6a7717c1e38cad3997b6d60e3cd6d37fff2c2178",
+      "pair_created_at": "2026-12-08T04:55:23.000Z",
+      "price_usd": 0.000001455,
+      "market_cap": 1456,
+      "fdv": 1456,
+      "liquidity_usd": 1455.7,
       "change": {
-        "m5": -0.671,
-        "h1": 20.64,
-        "h6": 18.818,
-        "h24": 18369.296
+        "m5": 0,
+        "h1": 0,
+        "h6": 0,
+        "h24": -99.46
       },
       "volume": {
-        "m5": 878.8847063263,
-        "h1": 12128.7846596619,
-        "h6": 80748.6500679616,
-        "h24": 468740.49760345
+        "m5": 0,
+        "h1": 0,
+        "h6": 0,
+        "h24": 202882.76
       },
       "txns": {
         "m5": {
-          "buys": 2,
-          "sells": 1,
-          "buyers": 2,
-          "sellers": 1,
-          "unique_traders": 3
+          "buys": 0,
+          "sells": 0
         },
         "h1": {
-          "buys": 18,
-          "sells": 11,
-          "buyers": 18,
-          "sellers": 11,
-          "unique_traders": 27
+          "buys": 0,
+          "sells": 0
         },
         "h6": {
-          "buys": 111,
-          "sells": 74,
-          "buyers": 92,
-          "sellers": 69,
-          "unique_traders": 115
+          "buys": 0,
+          "sells": 0
         },
         "h24": {
-          "buys": 852,
-          "sells": 389,
-          "buyers": 528,
-          "sellers": 285,
-          "unique_traders": 529
+          "buys": 247,
+          "sells": 159
         }
       },
       "first_qualified_at": "2026-12-08T19:56:39.575Z",
@@ -1792,10 +1842,11 @@
       "pump_stage": "WINNER",
       "pump_origin": "NEW",
       "calls": [],
-      "last_seen_at": "2026-12-09T04:31:53.445Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24NIO%200x3dfd2a5dc611ba33b0f9ef2465d9eec4f86f74f1&src=typed_query&f=live",
       "narrative_search_status": "retry",
-      "narrative_scan_version": "xmd-v5"
+      "narrative_scan_version": "xmd-v5",
+      "boosts": 0
     },
     {
       "key": "solana:F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4",
@@ -1807,38 +1858,38 @@
       "source": "dexscreener:retained-refresh",
       "source_url": "https://dexscreener.com/solana/3xwcgdwimy9xybiwbbjwfhssmsvbvdgmfeapbbbve391",
       "pair_created_at": "2026-12-01T23:17:45.000Z",
-      "price_usd": 0.007289,
-      "market_cap": 153088,
-      "fdv": 153088,
-      "liquidity_usd": 52195.49,
+      "price_usd": 0.005797,
+      "market_cap": 121754,
+      "fdv": 121754,
+      "liquidity_usd": 47104.03,
       "change": {
-        "m5": 0.4,
-        "h1": 0.45,
-        "h6": -8.04,
-        "h24": -21.01
+        "m5": -0.73,
+        "h1": 3.12,
+        "h6": -19.28,
+        "h24": -32.56
       },
       "volume": {
-        "m5": 95.91,
-        "h1": 1343.37,
-        "h6": 13293.81,
-        "h24": 74727.06
+        "m5": 108.15,
+        "h1": 3698,
+        "h6": 30555.28,
+        "h24": 66402.28
       },
       "txns": {
         "m5": {
-          "buys": 2,
-          "sells": 4
+          "buys": 1,
+          "sells": 2
         },
         "h1": {
-          "buys": 21,
-          "sells": 25
+          "buys": 33,
+          "sells": 74
         },
         "h6": {
-          "buys": 202,
-          "sells": 217
+          "buys": 473,
+          "sells": 324
         },
         "h24": {
-          "buys": 1312,
-          "sells": 948
+          "buys": 1044,
+          "sells": 847
         }
       },
       "first_qualified_at": "2026-12-02T08:47:13.376Z",
@@ -1850,7 +1901,7 @@
       "pump_stage": "WINNER",
       "pump_origin": "NEW",
       "calls": [],
-      "last_seen_at": "2026-12-09T04:31:53.445Z",
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
       "x_search_url": "https://x.com/search?q=%24Warren%20F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4&src=typed_query&f=live",
       "last_narrative_scan_at": "2026-12-02T08:47:13.376Z",
       "narrative_scan_version": "xmd-v5",
@@ -2272,6 +2323,65 @@
       "last_narrative_scan_at": "2026-11-26T04:25:24.744Z",
       "narrative_scan_version": "xmd-v5",
       "narrative_search_status": "retry"
+    },
+    {
+      "key": "solana:4Sbf8k333496oVVrL152txSpkbFbmCBkz93N8SJSpump",
+      "network": "solana",
+      "token_address": "4Sbf8k333496oVVrL152txSpkbFbmCBkz93N8SJSpump",
+      "pair_address": "GYakh4BviAKaBFWMzKfAgq8uVF3NEYnZmWFYinhBhDEV",
+      "symbol": "SAH",
+      "name": "STOP ASIAN HATE",
+      "source": "dexscreener:profile",
+      "source_url": "https://dexscreener.com/solana/gyakh4bviakabfwmzkfagq8uvf3neynzmwfyinhbhdev",
+      "pair_created_at": "2026-12-09T17:38:25.000Z",
+      "price_usd": 0.00008133,
+      "market_cap": 81330,
+      "fdv": 81330,
+      "liquidity_usd": 19038.02,
+      "change": {
+        "m5": -17.81,
+        "h1": 218,
+        "h6": 218,
+        "h24": 218
+      },
+      "volume": {
+        "m5": 32041.44,
+        "h1": 303495.61,
+        "h6": 303495.61,
+        "h24": 303495.61
+      },
+      "txns": {
+        "m5": {
+          "buys": 522,
+          "sells": 316
+        },
+        "h1": {
+          "buys": 6149,
+          "sells": 3387
+        },
+        "h6": {
+          "buys": 6149,
+          "sells": 3387
+        },
+        "h24": {
+          "buys": 6149,
+          "sells": 3387
+        }
+      },
+      "boosts": 0,
+      "first_qualified_at": "2026-12-09T18:19:16.936Z",
+      "first_seen_mcap": 81330,
+      "estimated_pre_pump_mcap": 25575,
+      "peak_mcap": 81330,
+      "peak_gain_from_detection": 1,
+      "pump_score": 87,
+      "pump_stage": "BREAKOUT",
+      "pump_origin": "NEW",
+      "calls": [],
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
+      "x_search_url": "https://x.com/search?q=%24SAH%204Sbf8k333496oVVrL152txSpkbFbmCBkz93N8SJSpump&src=typed_query&f=live",
+      "narrative_search_status": "retry",
+      "narrative_scan_version": "xmd-v5"
     },
     {
       "key": "robinhood:0x622BaA89260A6C4a76f77a82E33BEa427c3dfE46",
@@ -3047,66 +3157,6 @@
       "last_narrative_scan_at": "2026-11-25T22:42:20.409Z",
       "narrative_scan_version": "xmd-v5",
       "narrative_search_status": "searched_no_match"
-    },
-    {
-      "key": "robinhood:0xcb75e4FD7f23f6863e0efb0950214EC758377b8f",
-      "network": "robinhood",
-      "token_address": "0xcb75e4FD7f23f6863e0efb0950214EC758377b8f",
-      "pair_address": "0x7f3c18E45E5d87a82784d1b62e4BeEA4ee634e86",
-      "symbol": "JIMMY",
-      "name": "Jimmy Rustles",
-      "source": "dexscreener:retained-refresh",
-      "source_url": "https://dexscreener.com/robinhood/0x7f3c18e45e5d87a82784d1b62e4beea4ee634e86",
-      "pair_created_at": "2026-11-25T02:30:48.000Z",
-      "price_usd": 0.0001782,
-      "market_cap": 178216,
-      "fdv": 178216,
-      "liquidity_usd": 68602.45,
-      "change": {
-        "m5": 12.73,
-        "h1": -12.01,
-        "h6": 19.91,
-        "h24": 2052
-      },
-      "volume": {
-        "m5": 7167.9,
-        "h1": 135254.19,
-        "h6": 591101.01,
-        "h24": 1920436.87
-      },
-      "txns": {
-        "m5": {
-          "buys": 17,
-          "sells": 12
-        },
-        "h1": {
-          "buys": 257,
-          "sells": 188
-        },
-        "h6": {
-          "buys": 1190,
-          "sells": 855
-        },
-        "h24": {
-          "buys": 3998,
-          "sells": 2757
-        }
-      },
-      "boosts": 0,
-      "first_qualified_at": "2026-11-25T03:44:12.745Z",
-      "first_seen_mcap": 106392,
-      "estimated_pre_pump_mcap": 8280,
-      "peak_mcap": 178216,
-      "peak_gain_from_detection": 1.6750883525077074,
-      "pump_score": 87,
-      "pump_stage": "WINNER",
-      "pump_origin": "NEW",
-      "calls": [],
-      "last_seen_at": "2026-11-25T13:33:29.914Z",
-      "x_search_url": "https://x.com/search?q=%24JIMMY%200xcb75e4FD7f23f6863e0efb0950214EC758377b8f&src=typed_query&f=live",
-      "narrative_search_status": "searched_no_match",
-      "narrative_scan_version": "xmd-v5",
-      "last_narrative_scan_at": "2026-11-25T13:33:29.914Z"
     },
     {
       "key": "ethereum:0x2ad233FDc949125Ce0BEA2Bc0275aE208Df0763f",
@@ -4536,6 +4586,65 @@
       "narrative_search_status": "searched_no_match"
     },
     {
+      "key": "solana:3spcDfg8zPgWVaZRMdqdzkkvgUsMgpVktFA1vz6Xpump",
+      "network": "solana",
+      "token_address": "3spcDfg8zPgWVaZRMdqdzkkvgUsMgpVktFA1vz6Xpump",
+      "pair_address": "2kcW9kfbtNaetCyjPEARJragDp1zkor7HuweQG9tp9oo",
+      "symbol": "TYRION",
+      "name": "TYRION",
+      "source": "dexscreener:profile",
+      "source_url": "https://dexscreener.com/solana/2kcw9kfbtnaetcyjpearjragdp1zkor7huweqg9tp9oo",
+      "pair_created_at": "2026-12-09T17:54:06.000Z",
+      "price_usd": 0.00005256,
+      "market_cap": 52567,
+      "fdv": 52567,
+      "liquidity_usd": 14463.53,
+      "change": {
+        "m5": 18.76,
+        "h1": 103,
+        "h6": 103,
+        "h24": 103
+      },
+      "volume": {
+        "m5": 15388.64,
+        "h1": 83125.91,
+        "h6": 83125.91,
+        "h24": 83125.91
+      },
+      "txns": {
+        "m5": {
+          "buys": 644,
+          "sells": 394
+        },
+        "h1": {
+          "buys": 3701,
+          "sells": 1960
+        },
+        "h6": {
+          "buys": 3701,
+          "sells": 1960
+        },
+        "h24": {
+          "buys": 3701,
+          "sells": 1960
+        }
+      },
+      "boosts": 0,
+      "first_qualified_at": "2026-12-09T18:19:16.936Z",
+      "first_seen_mcap": 52567,
+      "estimated_pre_pump_mcap": 25895,
+      "peak_mcap": 52567,
+      "peak_gain_from_detection": 1,
+      "pump_score": 84,
+      "pump_stage": "PUMPING",
+      "pump_origin": "NEW",
+      "calls": [],
+      "last_seen_at": "2026-12-09T18:19:16.936Z",
+      "x_search_url": "https://x.com/search?q=%24TYRION%203spcDfg8zPgWVaZRMdqdzkkvgUsMgpVktFA1vz6Xpump&src=typed_query&f=live",
+      "narrative_search_status": "retry",
+      "narrative_scan_version": "xmd-v5"
+    },
+    {
       "key": "elysium:0xAdC16e7276F7592F9D5D8c1F932727883cE42676",
       "network": "elysium",
       "token_address": "0xAdC16e7276F7592F9D5D8c1F932727883cE42676",
@@ -4884,126 +4993,6 @@
       "x_search_url": "https://x.com/search?q=%24QBTC%20HuY8cSA6utZPU3LobnnbHyJFqcRSQpB5nJVoYTyRpump&src=typed_query&f=live",
       "narrative_search_status": "retry",
       "narrative_scan_version": "xmd-v5"
-    },
-    {
-      "key": "solana:CtDJbQNBmw2YkBoeEHqAN8ipSxs3zzQXZbfFA5Eppump",
-      "network": "solana",
-      "token_address": "CtDJbQNBmw2YkBoeEHqAN8ipSxs3zzQXZbfFA5Eppump",
-      "pair_address": "BxtMVnpGxqTbF1GVMsC3B1aUq8YZzo4BC5pqipumgSH9",
-      "symbol": "ELON",
-      "name": "The Orange Bull",
-      "source": "dexscreener:profile",
-      "source_url": "https://dexscreener.com/solana/bxtmvnpgxqtbf1gvmsc3b1auq8yzzo4bc5pqipumgsh9",
-      "pair_created_at": "2026-12-04T05:55:08.000Z",
-      "price_usd": 0.00009702,
-      "market_cap": 97028,
-      "fdv": 97028,
-      "liquidity_usd": 21919.37,
-      "change": {
-        "m5": -13.03,
-        "h1": 11.22,
-        "h6": 242,
-        "h24": 242
-      },
-      "volume": {
-        "m5": 52654.47,
-        "h1": 358837.49,
-        "h6": 533492.33,
-        "h24": 533492.33
-      },
-      "txns": {
-        "m5": {
-          "buys": 977,
-          "sells": 486
-        },
-        "h1": {
-          "buys": 5823,
-          "sells": 3620
-        },
-        "h6": {
-          "buys": 9114,
-          "sells": 5335
-        },
-        "h24": {
-          "buys": 9114,
-          "sells": 5335
-        }
-      },
-      "boosts": 0,
-      "first_qualified_at": "2026-12-04T07:15:55.198Z",
-      "first_seen_mcap": 97028,
-      "estimated_pre_pump_mcap": 28371,
-      "peak_mcap": 97028,
-      "peak_gain_from_detection": 1,
-      "pump_score": 84,
-      "pump_stage": "PUMPING",
-      "pump_origin": "NEW",
-      "calls": [],
-      "last_seen_at": "2026-12-04T07:15:55.198Z",
-      "x_search_url": "https://x.com/search?q=%24ELON%20CtDJbQNBmw2YkBoeEHqAN8ipSxs3zzQXZbfFA5Eppump&src=typed_query&f=live",
-      "last_narrative_scan_at": "2026-12-04T07:15:55.198Z",
-      "narrative_scan_version": "xmd-v5",
-      "narrative_search_status": "searched_no_match"
-    },
-    {
-      "key": "elysium:0xc6f9055c9fD7f36E298bA3BfE13Fc9450C5227B3",
-      "network": "elysium",
-      "token_address": "0xc6f9055c9fD7f36E298bA3BfE13Fc9450C5227B3",
-      "pair_address": "0x8af432942481453d0ec4d0b20ae81e165633d59ee3e5403d0917c1e35c989156",
-      "symbol": "MAX",
-      "name": "Jeff's Dog",
-      "source": "dexscreener:profile",
-      "source_url": "https://dexscreener.com/elysium/0x8af432942481453d0ec4d0b20ae81e165633d59ee3e5403d0917c1e35c989156",
-      "pair_created_at": "2026-12-01T16:44:04.000Z",
-      "price_usd": 0.0001045,
-      "market_cap": 104574,
-      "fdv": 104574,
-      "liquidity_usd": 31597.97,
-      "change": {
-        "m5": 0,
-        "h1": -12.84,
-        "h6": -5.71,
-        "h24": 3438
-      },
-      "volume": {
-        "m5": 0,
-        "h1": 1241.06,
-        "h6": 15250.78,
-        "h24": 175426.29
-      },
-      "txns": {
-        "m5": {
-          "buys": 0,
-          "sells": 0
-        },
-        "h1": {
-          "buys": 7,
-          "sells": 10
-        },
-        "h6": {
-          "buys": 83,
-          "sells": 64
-        },
-        "h24": {
-          "buys": 856,
-          "sells": 616
-        }
-      },
-      "boosts": 0,
-      "first_qualified_at": "2026-12-02T08:47:13.376Z",
-      "first_seen_mcap": 104574,
-      "estimated_pre_pump_mcap": 2956,
-      "peak_mcap": 104574,
-      "peak_gain_from_detection": 1,
-      "pump_score": 84,
-      "pump_stage": "WINNER",
-      "pump_origin": "NEW",
-      "calls": [],
-      "last_seen_at": "2026-12-02T08:47:13.376Z",
-      "x_search_url": "https://x.com/search?q=%24MAX%200xc6f9055c9fD7f36E298bA3BfE13Fc9450C5227B3&src=typed_query&f=live",
-      "last_narrative_scan_at": "2026-12-02T08:47:13.376Z",
-      "narrative_scan_version": "xmd-v5",
-      "narrative_search_status": "searched_no_match"
     }
   ]
 }
