@@ -1,168 +1,27 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T23:42:17.701Z",
+  "generated_at": "2026-12-27T07:29:04.446Z",
   "current": {
-    "display_rows": 4387,
-    "energy_rows": 3551,
-    "exact_unique": 3463,
-    "ambiguous": 29,
-    "display_only": 753
+    "display_rows": 4375,
+    "energy_rows": 4120,
+    "exact_unique": 4008,
+    "ambiguous": 42,
+    "display_only": 246
   },
   "safe_opportunities": {
     "ambiguous_exact_candidates_with_same_displacement": 0,
-    "ambiguous_exact_candidates_with_different_or_missing_displacement": 29,
-    "unique_name_containment_candidates": 5,
-    "ambiguous_name_containment_candidates": 1,
-    "unique_strong_stem_candidates_after_containment": 4,
+    "ambiguous_exact_candidates_with_different_or_missing_displacement": 42,
+    "unique_name_containment_candidates": 0,
+    "ambiguous_name_containment_candidates": 0,
+    "unique_strong_stem_candidates_after_containment": 0,
     "ambiguous_strong_stem_candidates": 0
   },
   "policy": "Diagnostic only. Same-displacement ambiguous exact matches are candidates for cc-only enrichment. Containment/stem matches require validation before changing merge behavior.",
   "samples": {
     "ambiguous_same_cc": [],
-    "containment_unique": [
-      {
-        "display": {
-          "maker": "토요타",
-          "model": "토요타 Camry",
-          "eff": 17.1
-        },
-        "candidate": {
-          "maker": "토요타",
-          "model": "토요타 Camry Hybrid",
-          "cc": 2487,
-          "eff": 17.1,
-          "id": "kea-dfc3b1e5608fea73"
-        }
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
-          "model": "타이칸 터보 GT",
-          "eff": 3.7
-        },
-        "candidate": {
-          "maker": "포르쉐",
-          "model": "타이칸 터보",
-          "cc": null,
-          "eff": 3.7,
-          "id": "kea-bef4924e77989856"
-        }
-      },
-      {
-        "display": {
-          "maker": "아우디",
-          "model": "RS e-tron GT performance",
-          "eff": 3.4
-        },
-        "candidate": {
-          "maker": "아우디",
-          "model": "RS e-tron GT",
-          "cc": null,
-          "eff": 3.4,
-          "id": "kea-d1288942daaccb7a"
-        }
-      },
-      {
-        "display": {
-          "maker": "Lotus",
-          "model": "EMEYA",
-          "eff": 4.1
-        },
-        "candidate": {
-          "maker": "Lotus",
-          "model": "EMEYA S",
-          "cc": null,
-          "eff": 4.1,
-          "id": "kea-056b45bcc42aa163"
-        }
-      },
-      {
-        "display": {
-          "maker": "Lotus",
-          "model": "ELETRE",
-          "eff": 3.5
-        },
-        "candidate": {
-          "maker": "Lotus",
-          "model": "ELETRE S",
-          "cc": null,
-          "eff": 3.5,
-          "id": "kea-acceb84d68bbf922"
-        }
-      }
-    ],
-    "stem_unique": [
-      {
-        "display": {
-          "maker": "토요타",
-          "model": "토요타 RAV4 Hybrid AWD",
-          "eff": 15.6,
-          "stem": "토요타rav4"
-        },
-        "candidate": {
-          "maker": "토요타",
-          "model": "토요타 RAV4 PHEV",
-          "cc": 2487,
-          "eff": 15.6,
-          "id": "kea-6038d10f120de74c"
-        }
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
-          "model": "타이칸 4 (High, 5인승)",
-          "eff": 4.3,
-          "stem": "타이칸high인승"
-        },
-        "candidate": {
-          "maker": "포르쉐",
-          "model": "타이칸 (High, 5인승)",
-          "cc": null,
-          "eff": 4.3,
-          "id": "kea-0bcc979fdd175fd1"
-        }
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
-          "model": "911 카레라 GTS 카브리올레",
-          "eff": 7.9,
-          "stem": "911카레라gts카브리올레"
-        },
-        "candidate": {
-          "maker": "포르쉐",
-          "model": "911 카레라 4 GTS 카브리올레",
-          "cc": 2981,
-          "eff": 7.9,
-          "id": "kea-97f08fc9ca5bf6c9"
-        }
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
-          "model": "911 카레라 GTS",
-          "eff": 7.9,
-          "stem": "911카레라gts"
-        },
-        "candidate": {
-          "maker": "포르쉐",
-          "model": "911 카레라 4 GTS",
-          "cc": 2981,
-          "eff": 7.9,
-          "id": "kea-c93912c0af553fe8"
-        }
-      }
-    ],
+    "containment_unique": [],
+    "stem_unique": [],
     "still_unmatched": [
-      {
-        "display": {
-          "maker": "주식회사 한국쓰리축",
-          "model": "한국쓰리축1톤ST1트럭",
-          "eff": 3.6,
-          "stem": "한국쓰리축톤st1트럭"
-        },
-        "same_maker_eff_candidates": []
-      },
       {
         "display": {
           "maker": "크라이슬러",
@@ -170,7 +29,22 @@
           "eff": 12,
           "stem": "피아트500c"
         },
-        "same_maker_eff_candidates": []
+        "same_maker_eff_candidates": [
+          {
+            "maker": "크라이슬러",
+            "model": "짚 그랜드 체로키 4xe",
+            "cc": 1995,
+            "eff": 12,
+            "id": "kea-eab6835d5ffd59e0"
+          },
+          {
+            "maker": "크라이슬러",
+            "model": "짚 랭글러 사하라 4xe",
+            "cc": 1995,
+            "eff": 12,
+            "id": "kea-5da9806fdab963d5"
+          }
+        ]
       },
       {
         "display": {
@@ -196,46 +70,6 @@
           "model": "피아트 500",
           "eff": 12.4,
           "stem": "피아트500"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "포터(HR) 일렉트릭 (25MY)",
-          "eff": 3.1,
-          "stem": "포터hr일렉트릭25my"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "포터 일렉트릭 22MY",
-            "cc": null,
-            "eff": 3.1,
-            "id": "kea-66d83fe95420eca3"
-          },
-          {
-            "maker": "현대",
-            "model": "포터일렉트릭",
-            "cc": null,
-            "eff": 3.1,
-            "id": "kea-422d6e42badc90d2"
-          },
-          {
-            "maker": "현대",
-            "model": "포터일렉트릭 24MY",
-            "cc": null,
-            "eff": 3.1,
-            "id": "kea-7d83ea36b272dae5"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "페라리",
-          "model": "페라리 아말피",
-          "eff": 8.2,
-          "stem": "페라리아말피"
         },
         "same_maker_eff_candidates": []
       },
@@ -331,2239 +165,6 @@
       },
       {
         "display": {
-          "maker": "페라리",
-          "model": "페라리 12칠린드리 스파이더",
-          "eff": 5.8,
-          "stem": "페라리12칠린드리스파이더"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "페라리",
-          "model": "페라리 12칠린드리",
-          "eff": 5.8,
-          "stem": "페라리12칠린드리"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV AWD 6AT 9인 21인치",
-          "eff": 11.4,
-          "stem": "팰리세이드lx3hev6at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "i30 1.6T-GDI_6MT (N_Line)",
-            "cc": 1591,
-            "eff": 11.4,
-            "id": "kea-939277cd8c0db0eb"
-          },
-          {
-            "maker": "현대",
-            "model": "그랜저(GN7) 2.5 GDI 19인치",
-            "cc": 2497,
-            "eff": 11.4,
-            "id": "kea-f042d8af52b8894c"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드 2.2 디젤 AWD 7인 18인치 (21)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-a6e073a186621a46"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드 2.2 디젤 AWD 8인 18인치 (21)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-d4b2d831e814e0ae"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 7인 20인치",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-126c2cdb41f95955"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 7인 20인치(24MY)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-55f378a6ec702c96"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 8인 20인치",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-13b86acd681be357"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 8인 20인치(24MY)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-d637875b12afdc2d"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV AWD 6AT 9인 20인치",
-          "eff": 11.4,
-          "stem": "팰리세이드lx3hev6at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "i30 1.6T-GDI_6MT (N_Line)",
-            "cc": 1591,
-            "eff": 11.4,
-            "id": "kea-939277cd8c0db0eb"
-          },
-          {
-            "maker": "현대",
-            "model": "그랜저(GN7) 2.5 GDI 19인치",
-            "cc": 2497,
-            "eff": 11.4,
-            "id": "kea-f042d8af52b8894c"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드 2.2 디젤 AWD 7인 18인치 (21)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-a6e073a186621a46"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드 2.2 디젤 AWD 8인 18인치 (21)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-d4b2d831e814e0ae"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 7인 20인치",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-126c2cdb41f95955"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 7인 20인치(24MY)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-55f378a6ec702c96"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 8인 20인치",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-13b86acd681be357"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 8인 20인치(24MY)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-d637875b12afdc2d"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV AWD 6AT 9인 18인치",
-          "eff": 12.5,
-          "stem": "팰리세이드lx3hev6at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "쏘나타(DN8) 2.0CVVL_18인치타이어_22MY",
-            "cc": 1999,
-            "eff": 12.5,
-            "id": "kea-912843845a9555ce"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 1.6T-GDI 2WD 7DCT 17/18인치",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-138dbe454cd480b7"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 1.6T-GDI 2WD 7DCT 17/18인치(23)",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-7ecfe9e4dbce147f"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 1.6T-GDI 7DCT 2WD 17\"",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-3589e313cc404713"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 1.6T-GDI 7DCT 2WD 18\" (nC)",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-3894608d5c643b24"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV AWD 6AT 7인 21인치",
-          "eff": 11.4,
-          "stem": "팰리세이드lx3hev6at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "i30 1.6T-GDI_6MT (N_Line)",
-            "cc": 1591,
-            "eff": 11.4,
-            "id": "kea-939277cd8c0db0eb"
-          },
-          {
-            "maker": "현대",
-            "model": "그랜저(GN7) 2.5 GDI 19인치",
-            "cc": 2497,
-            "eff": 11.4,
-            "id": "kea-f042d8af52b8894c"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드 2.2 디젤 AWD 7인 18인치 (21)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-a6e073a186621a46"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드 2.2 디젤 AWD 8인 18인치 (21)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-d4b2d831e814e0ae"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 7인 20인치",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-126c2cdb41f95955"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 7인 20인치(24MY)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-55f378a6ec702c96"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 8인 20인치",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-13b86acd681be357"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 8인 20인치(24MY)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-d637875b12afdc2d"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV AWD 6AT 7인 20인치",
-          "eff": 11.4,
-          "stem": "팰리세이드lx3hev6at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "i30 1.6T-GDI_6MT (N_Line)",
-            "cc": 1591,
-            "eff": 11.4,
-            "id": "kea-939277cd8c0db0eb"
-          },
-          {
-            "maker": "현대",
-            "model": "그랜저(GN7) 2.5 GDI 19인치",
-            "cc": 2497,
-            "eff": 11.4,
-            "id": "kea-f042d8af52b8894c"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드 2.2 디젤 AWD 7인 18인치 (21)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-a6e073a186621a46"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드 2.2 디젤 AWD 8인 18인치 (21)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-d4b2d831e814e0ae"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 7인 20인치",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-126c2cdb41f95955"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 7인 20인치(24MY)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-55f378a6ec702c96"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 8인 20인치",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-13b86acd681be357"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 2.2 디젤 AWD 8인 20인치(24MY)",
-            "cc": 2199,
-            "eff": 11.4,
-            "id": "kea-d637875b12afdc2d"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV AWD 6AT 7인 18인치",
-          "eff": 12.5,
-          "stem": "팰리세이드lx3hev6at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "쏘나타(DN8) 2.0CVVL_18인치타이어_22MY",
-            "cc": 1999,
-            "eff": 12.5,
-            "id": "kea-912843845a9555ce"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 1.6T-GDI 2WD 7DCT 17/18인치",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-138dbe454cd480b7"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 1.6T-GDI 2WD 7DCT 17/18인치(23)",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-7ecfe9e4dbce147f"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 1.6T-GDI 7DCT 2WD 17\"",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-3589e313cc404713"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 1.6T-GDI 7DCT 2WD 18\" (nC)",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-3894608d5c643b24"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV 2WD 6AT 9인 21인치",
-          "eff": 12.5,
-          "stem": "팰리세이드lx3hev6at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "쏘나타(DN8) 2.0CVVL_18인치타이어_22MY",
-            "cc": 1999,
-            "eff": 12.5,
-            "id": "kea-912843845a9555ce"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 1.6T-GDI 2WD 7DCT 17/18인치",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-138dbe454cd480b7"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 1.6T-GDI 2WD 7DCT 17/18인치(23)",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-7ecfe9e4dbce147f"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 1.6T-GDI 7DCT 2WD 17\"",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-3589e313cc404713"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 1.6T-GDI 7DCT 2WD 18\" (nC)",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-3894608d5c643b24"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV 2WD 6AT 9인 20인치",
-          "eff": 12.7,
-          "stem": "팰리세이드lx3hev6at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80 2.2디젤 AWD 19인치 (SP)",
-            "cc": 2151,
-            "eff": 12.7,
-            "id": "kea-9898126fff87a34a"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 2.2디젤 AWD 19인치타이어",
-            "cc": 2151,
-            "eff": 12.7,
-            "id": "kea-fcc2e4a99863ecaf"
-          },
-          {
-            "maker": "현대",
-            "model": "쏘나타(DN8) 2.0CVVL_17인치타이어_22MY",
-            "cc": 1999,
-            "eff": 12.7,
-            "id": "kea-29518ae0b7932b68"
-          },
-          {
-            "maker": "현대",
-            "model": "코나(PE) 1.6T-GDI 2WD 18인치타이어",
-            "cc": 1598,
-            "eff": 12.7,
-            "id": "kea-14beaebfce42b368"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조차 2.0디젤 AWD (18\"타이어)",
-            "cc": 1995,
-            "eff": 12.7,
-            "id": "kea-79b312e60514d254"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV 2WD 6AT 9인 18인치 빌트인캠 유",
-          "eff": 13.9,
-          "stem": "팰리세이드lx3hev6at인빌트인캠유"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80 2.2디젤 2WD 19인치 (SP)",
-            "cc": 2151,
-            "eff": 13.9,
-            "id": "kea-f3832882357fbee5"
-          },
-          {
-            "maker": "현대",
-            "model": "싼타페 2.2디젤 2WD 5인 18인치타이어(빌트인캠)",
-            "cc": 2151,
-            "eff": 13.9,
-            "id": "kea-d3b86cff7657e422"
-          },
-          {
-            "maker": "현대",
-            "model": "싼타페 2.2디젤 2WD 7인 18인치타이어(빌트인캠)",
-            "cc": 2151,
-            "eff": 13.9,
-            "id": "kea-b2e13bd2f0dd2576"
-          },
-          {
-            "maker": "현대",
-            "model": "코나(PE) 1.6T-GDI 2WD 16인치/17인치타이어",
-            "cc": 1598,
-            "eff": 13.9,
-            "id": "kea-29b1946ebffa0e1c"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 2.0디젤 2WD 8AT 19인치",
-            "cc": 1998,
-            "eff": 13.9,
-            "id": "kea-06be11a302dd3e7e"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 2.0디젤 2WD 8AT 19인치 (빌트인캠)",
-            "cc": 1998,
-            "eff": 13.9,
-            "id": "kea-694b9dd77cbbe66b"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 2.0 디젤 8AT 2WD 19\"",
-            "cc": 1998,
-            "eff": 13.9,
-            "id": "kea-d2465499fd5f2db8"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV 2WD 6AT 9인 18인치 빌트인캠 무",
-          "eff": 14.1,
-          "stem": "팰리세이드lx3hev6at인빌트인캠무"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "싼타페 2.2디젤 2WD 5인 18인치(22)",
-            "cc": 2151,
-            "eff": 14.1,
-            "id": "kea-1cb501dcea54c117"
-          },
-          {
-            "maker": "현대",
-            "model": "싼타페 2.2디젤 2WD 6인 18인치(22)",
-            "cc": 2151,
-            "eff": 14.1,
-            "id": "kea-b1a9048997cf8ac2"
-          },
-          {
-            "maker": "현대",
-            "model": "싼타페 2.2디젤 2WD 7인 18인치(22)",
-            "cc": 2151,
-            "eff": 14.1,
-            "id": "kea-c4af7c310a1ff180"
-          },
-          {
-            "maker": "현대",
-            "model": "아반떼(AD PE) 1.6가솔린 (17'''타이어)",
-            "cc": 1598,
-            "eff": 14.1,
-            "id": "kea-f8ea0d244767755f"
-          },
-          {
-            "maker": "현대",
-            "model": "엑센트 카파 1.4가솔린 (4DR) (15)",
-            "cc": 1368,
-            "eff": 14.1,
-            "id": "kea-359ee10eea45eb57"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 2.0디젤 2WD 8AT 18인치(빌트인캠)(22)",
-            "cc": 1998,
-            "eff": 14.1,
-            "id": "kea-a0a1ed78731dcd91"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 2.0디젤 2WD 8AT 18인치(빌트인캠)(23)",
-            "cc": 1998,
-            "eff": 14.1,
-            "id": "kea-5284a42c0d27cce5"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 2.0 디젤 8AT 2WD 18\" (C)",
-            "cc": 1998,
-            "eff": 14.1,
-            "id": "kea-422990ebb8cbc78a"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV 2WD 6AT 7인 21인치 27MY",
-          "eff": 12.5,
-          "stem": "팰리세이드lx3hev6at인27my"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "쏘나타(DN8) 2.0CVVL_18인치타이어_22MY",
-            "cc": 1999,
-            "eff": 12.5,
-            "id": "kea-912843845a9555ce"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 1.6T-GDI 2WD 7DCT 17/18인치",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-138dbe454cd480b7"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 1.6T-GDI 2WD 7DCT 17/18인치(23)",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-7ecfe9e4dbce147f"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 1.6T-GDI 7DCT 2WD 17\"",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-3589e313cc404713"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 1.6T-GDI 7DCT 2WD 18\" (nC)",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-3894608d5c643b24"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV 2WD 6AT 7인 21인치",
-          "eff": 12.5,
-          "stem": "팰리세이드lx3hev6at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "쏘나타(DN8) 2.0CVVL_18인치타이어_22MY",
-            "cc": 1999,
-            "eff": 12.5,
-            "id": "kea-912843845a9555ce"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 1.6T-GDI 2WD 7DCT 17/18인치",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-138dbe454cd480b7"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 1.6T-GDI 2WD 7DCT 17/18인치(23)",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-7ecfe9e4dbce147f"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 1.6T-GDI 7DCT 2WD 17\"",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-3589e313cc404713"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 1.6T-GDI 7DCT 2WD 18\" (nC)",
-            "cc": 1598,
-            "eff": 12.5,
-            "id": "kea-3894608d5c643b24"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV 2WD 6AT 7인 20인치",
-          "eff": 12.7,
-          "stem": "팰리세이드lx3hev6at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80 2.2디젤 AWD 19인치 (SP)",
-            "cc": 2151,
-            "eff": 12.7,
-            "id": "kea-9898126fff87a34a"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 2.2디젤 AWD 19인치타이어",
-            "cc": 2151,
-            "eff": 12.7,
-            "id": "kea-fcc2e4a99863ecaf"
-          },
-          {
-            "maker": "현대",
-            "model": "쏘나타(DN8) 2.0CVVL_17인치타이어_22MY",
-            "cc": 1999,
-            "eff": 12.7,
-            "id": "kea-29518ae0b7932b68"
-          },
-          {
-            "maker": "현대",
-            "model": "코나(PE) 1.6T-GDI 2WD 18인치타이어",
-            "cc": 1598,
-            "eff": 12.7,
-            "id": "kea-14beaebfce42b368"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조차 2.0디젤 AWD (18\"타이어)",
-            "cc": 1995,
-            "eff": 12.7,
-            "id": "kea-79b312e60514d254"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV 2WD 6AT 7인 18인치 빌트인캠 유",
-          "eff": 13.9,
-          "stem": "팰리세이드lx3hev6at인빌트인캠유"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80 2.2디젤 2WD 19인치 (SP)",
-            "cc": 2151,
-            "eff": 13.9,
-            "id": "kea-f3832882357fbee5"
-          },
-          {
-            "maker": "현대",
-            "model": "싼타페 2.2디젤 2WD 5인 18인치타이어(빌트인캠)",
-            "cc": 2151,
-            "eff": 13.9,
-            "id": "kea-d3b86cff7657e422"
-          },
-          {
-            "maker": "현대",
-            "model": "싼타페 2.2디젤 2WD 7인 18인치타이어(빌트인캠)",
-            "cc": 2151,
-            "eff": 13.9,
-            "id": "kea-b2e13bd2f0dd2576"
-          },
-          {
-            "maker": "현대",
-            "model": "코나(PE) 1.6T-GDI 2WD 16인치/17인치타이어",
-            "cc": 1598,
-            "eff": 13.9,
-            "id": "kea-29b1946ebffa0e1c"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 2.0디젤 2WD 8AT 19인치",
-            "cc": 1998,
-            "eff": 13.9,
-            "id": "kea-06be11a302dd3e7e"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 2.0디젤 2WD 8AT 19인치 (빌트인캠)",
-            "cc": 1998,
-            "eff": 13.9,
-            "id": "kea-694b9dd77cbbe66b"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 2.0 디젤 8AT 2WD 19\"",
-            "cc": 1998,
-            "eff": 13.9,
-            "id": "kea-d2465499fd5f2db8"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI HEV 2WD 6AT 7인 18인치 빌트인캠 무",
-          "eff": 14.1,
-          "stem": "팰리세이드lx3hev6at인빌트인캠무"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "싼타페 2.2디젤 2WD 5인 18인치(22)",
-            "cc": 2151,
-            "eff": 14.1,
-            "id": "kea-1cb501dcea54c117"
-          },
-          {
-            "maker": "현대",
-            "model": "싼타페 2.2디젤 2WD 6인 18인치(22)",
-            "cc": 2151,
-            "eff": 14.1,
-            "id": "kea-b1a9048997cf8ac2"
-          },
-          {
-            "maker": "현대",
-            "model": "싼타페 2.2디젤 2WD 7인 18인치(22)",
-            "cc": 2151,
-            "eff": 14.1,
-            "id": "kea-c4af7c310a1ff180"
-          },
-          {
-            "maker": "현대",
-            "model": "아반떼(AD PE) 1.6가솔린 (17'''타이어)",
-            "cc": 1598,
-            "eff": 14.1,
-            "id": "kea-f8ea0d244767755f"
-          },
-          {
-            "maker": "현대",
-            "model": "엑센트 카파 1.4가솔린 (4DR) (15)",
-            "cc": 1368,
-            "eff": 14.1,
-            "id": "kea-359ee10eea45eb57"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 2.0디젤 2WD 8AT 18인치(빌트인캠)(22)",
-            "cc": 1998,
-            "eff": 14.1,
-            "id": "kea-a0a1ed78731dcd91"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 2.0디젤 2WD 8AT 18인치(빌트인캠)(23)",
-            "cc": 1998,
-            "eff": 14.1,
-            "id": "kea-5284a42c0d27cce5"
-          },
-          {
-            "maker": "현대",
-            "model": "투싼 개조 2.0 디젤 8AT 2WD 18\" (C)",
-            "cc": 1998,
-            "eff": 14.1,
-            "id": "kea-422990ebb8cbc78a"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI AWD 8AT 9인 21인치",
-          "eff": 8.2,
-          "stem": "팰리세이드lx38at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80 3.3GDI AWD 스포츠패키지 19MY (19\"타이어)",
-            "cc": 3342,
-            "eff": 8.2,
-            "id": "kea-e03f0fdd2180953d"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.8GDI AWD (19\"타이어) (15)",
-            "cc": 3778,
-            "eff": 8.2,
-            "id": "kea-8420ed41136c2f68"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 20“(썸머)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-61b2f0df8ee0a36a"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 20“(올시즌)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-24a96759c2e00d45"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI AWD 5인 (18“ 타이어)",
-            "cc": 3778,
-            "eff": 8.2,
-            "id": "kea-f1a4e331e01c22f8"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4/5인 블랙라인",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-add4a0ff29750b28"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4인 20인치(HDP)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-9dd2407c6465b2d0"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4인 21인치(HDP)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-36c8413812e07f69"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI AWD 8AT 9인 20인치 XRT",
-          "eff": 8.3,
-          "stem": "팰리세이드lx38at인xrt"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80 3.3GDI AWD 19MY (19\"타이어)",
-            "cc": 3342,
-            "eff": 8.3,
-            "id": "kea-441016b31fdae09a"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.5T-GDI AWD 20인치 (22MY)",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-92bd05f465287cec"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.5T-GDI AWD 20인치 (SP 다이내믹)",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-7edcb0544460cef6"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.5T-GDI AWD 20인치 (SP)",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-754f46de3756a5f4"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 19\"",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-aea49b55bc212101"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI AWD 4인 20인치",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-cec9c025623d49a8"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI AWD 4인 20인치_24MY",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-e6bbe2089aff4f60"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI AWD 5인 20인치",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-cad757abaf15b82c"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI AWD 8AT 9인 20인치",
-          "eff": 8.2,
-          "stem": "팰리세이드lx38at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80 3.3GDI AWD 스포츠패키지 19MY (19\"타이어)",
-            "cc": 3342,
-            "eff": 8.2,
-            "id": "kea-e03f0fdd2180953d"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.8GDI AWD (19\"타이어) (15)",
-            "cc": 3778,
-            "eff": 8.2,
-            "id": "kea-8420ed41136c2f68"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 20“(썸머)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-61b2f0df8ee0a36a"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 20“(올시즌)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-24a96759c2e00d45"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI AWD 5인 (18“ 타이어)",
-            "cc": 3778,
-            "eff": 8.2,
-            "id": "kea-f1a4e331e01c22f8"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4/5인 블랙라인",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-add4a0ff29750b28"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4인 20인치(HDP)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-9dd2407c6465b2d0"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4인 21인치(HDP)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-36c8413812e07f69"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI AWD 8AT 9인 18인치",
-          "eff": 8.6,
-          "stem": "팰리세이드lx38at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI AWD (19인치 타이어) (15)",
-            "cc": 3342,
-            "eff": 8.6,
-            "id": "kea-7bda9cdf1a1e7582"
-          },
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI AWD_19인치 타이어_20MY",
-            "cc": 3342,
-            "eff": 8.6,
-            "id": "kea-c815d7552bb2566e"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 3.5T-GDI AWD 19인치",
-            "cc": 3470,
-            "eff": 8.6,
-            "id": "kea-35d426132b7164ac"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 3.5T-GDI AWD 19인치(24MY)",
-            "cc": 3470,
-            "eff": 8.6,
-            "id": "kea-2f30965a8c78ed1d"
-          },
-          {
-            "maker": "현대",
-            "model": "GV80 2.5T-GDI AWD 5인 20인치타이어",
-            "cc": 2497,
-            "eff": 8.6,
-            "id": "kea-47b8a1e6907f51f4"
-          },
-          {
-            "maker": "현대",
-            "model": "GV80 2.5T-GDI AWD 5인 22인치타이어",
-            "cc": 2497,
-            "eff": 8.6,
-            "id": "kea-876600f7757be81b"
-          },
-          {
-            "maker": "현대",
-            "model": "GV80 3.5T-GDI 2WD 5인 20인치타이어",
-            "cc": 3470,
-            "eff": 8.6,
-            "id": "kea-1bd29c187605321e"
-          },
-          {
-            "maker": "현대",
-            "model": "GV80 개조 3.5T 2WD 20\" 5인 빌트인캠 미장착",
-            "cc": 3470,
-            "eff": 8.6,
-            "id": "kea-680c481e17592253"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI AWD 8AT 7인 21인치 27MY",
-          "eff": 8.2,
-          "stem": "팰리세이드lx38at인27my"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80 3.3GDI AWD 스포츠패키지 19MY (19\"타이어)",
-            "cc": 3342,
-            "eff": 8.2,
-            "id": "kea-e03f0fdd2180953d"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.8GDI AWD (19\"타이어) (15)",
-            "cc": 3778,
-            "eff": 8.2,
-            "id": "kea-8420ed41136c2f68"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 20“(썸머)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-61b2f0df8ee0a36a"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 20“(올시즌)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-24a96759c2e00d45"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI AWD 5인 (18“ 타이어)",
-            "cc": 3778,
-            "eff": 8.2,
-            "id": "kea-f1a4e331e01c22f8"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4/5인 블랙라인",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-add4a0ff29750b28"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4인 20인치(HDP)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-9dd2407c6465b2d0"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4인 21인치(HDP)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-36c8413812e07f69"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI AWD 8AT 7인 21인치",
-          "eff": 8.2,
-          "stem": "팰리세이드lx38at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80 3.3GDI AWD 스포츠패키지 19MY (19\"타이어)",
-            "cc": 3342,
-            "eff": 8.2,
-            "id": "kea-e03f0fdd2180953d"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.8GDI AWD (19\"타이어) (15)",
-            "cc": 3778,
-            "eff": 8.2,
-            "id": "kea-8420ed41136c2f68"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 20“(썸머)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-61b2f0df8ee0a36a"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 20“(올시즌)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-24a96759c2e00d45"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI AWD 5인 (18“ 타이어)",
-            "cc": 3778,
-            "eff": 8.2,
-            "id": "kea-f1a4e331e01c22f8"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4/5인 블랙라인",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-add4a0ff29750b28"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4인 20인치(HDP)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-9dd2407c6465b2d0"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4인 21인치(HDP)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-36c8413812e07f69"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI AWD 8AT 7인 20인치 XRT",
-          "eff": 8.3,
-          "stem": "팰리세이드lx38at인xrt"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80 3.3GDI AWD 19MY (19\"타이어)",
-            "cc": 3342,
-            "eff": 8.3,
-            "id": "kea-441016b31fdae09a"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.5T-GDI AWD 20인치 (22MY)",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-92bd05f465287cec"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.5T-GDI AWD 20인치 (SP 다이내믹)",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-7edcb0544460cef6"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.5T-GDI AWD 20인치 (SP)",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-754f46de3756a5f4"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 19\"",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-aea49b55bc212101"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI AWD 4인 20인치",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-cec9c025623d49a8"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI AWD 4인 20인치_24MY",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-e6bbe2089aff4f60"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI AWD 5인 20인치",
-            "cc": 3470,
-            "eff": 8.3,
-            "id": "kea-cad757abaf15b82c"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI AWD 8AT 7인 20인치",
-          "eff": 8.2,
-          "stem": "팰리세이드lx38at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80 3.3GDI AWD 스포츠패키지 19MY (19\"타이어)",
-            "cc": 3342,
-            "eff": 8.2,
-            "id": "kea-e03f0fdd2180953d"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.8GDI AWD (19\"타이어) (15)",
-            "cc": 3778,
-            "eff": 8.2,
-            "id": "kea-8420ed41136c2f68"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 20“(썸머)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-61b2f0df8ee0a36a"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI AWD 20“(올시즌)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-24a96759c2e00d45"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI AWD 5인 (18“ 타이어)",
-            "cc": 3778,
-            "eff": 8.2,
-            "id": "kea-f1a4e331e01c22f8"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4/5인 블랙라인",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-add4a0ff29750b28"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4인 20인치(HDP)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-9dd2407c6465b2d0"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 e-S/C 3.5T-GDI AWD 4인 21인치(HDP)",
-            "cc": 3470,
-            "eff": 8.2,
-            "id": "kea-36c8413812e07f69"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI AWD 8AT 7인 18인치",
-          "eff": 8.7,
-          "stem": "팰리세이드lx38at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI AWD (19인치 올시즌타이어)",
-            "cc": 3342,
-            "eff": 8.7,
-            "id": "kea-50a61abb272aa810"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.8GDI 2WD (19\"타이어) (15)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-aed88421aca8dff3"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI RWD 20“(썸머)",
-            "cc": 3470,
-            "eff": 8.7,
-            "id": "kea-f59d19a7fb068e3a"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI 2WD 4인 (19“ 타이어)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-c9879841bba9a633"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI 2WD 5인 (19“ 타이어)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-5c106a4b06a07eee"
-          },
-          {
-            "maker": "현대",
-            "model": "GV80 개조 2.5T AWD 19\" 5인 빌트인캠 장착",
-            "cc": 2497,
-            "eff": 8.7,
-            "id": "kea-01a4c2ea4367f1f2"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 3.8GDI AWD 7인 18인치",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-f9100409b927fed8"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 3.8GDI AWD 8인 18인치",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-e6433751a4e1ddd3"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 9인 21인치",
-          "eff": 8.7,
-          "stem": "팰리세이드lx38at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI AWD (19인치 올시즌타이어)",
-            "cc": 3342,
-            "eff": 8.7,
-            "id": "kea-50a61abb272aa810"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.8GDI 2WD (19\"타이어) (15)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-aed88421aca8dff3"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI RWD 20“(썸머)",
-            "cc": 3470,
-            "eff": 8.7,
-            "id": "kea-f59d19a7fb068e3a"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI 2WD 4인 (19“ 타이어)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-c9879841bba9a633"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI 2WD 5인 (19“ 타이어)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-5c106a4b06a07eee"
-          },
-          {
-            "maker": "현대",
-            "model": "GV80 개조 2.5T AWD 19\" 5인 빌트인캠 장착",
-            "cc": 2497,
-            "eff": 8.7,
-            "id": "kea-01a4c2ea4367f1f2"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 3.8GDI AWD 7인 18인치",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-f9100409b927fed8"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 3.8GDI AWD 8인 18인치",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-e6433751a4e1ddd3"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 9인 20인치 XRT",
-          "eff": 8.9,
-          "stem": "팰리세이드lx38at인xrt"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI 2WD_20MY(19인치 PS4S타이어)",
-            "cc": 3342,
-            "eff": 8.9,
-            "id": "kea-25c012845f1182ff"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE) 3.3T-GDI AWD 19인치(올시즌)_SP",
-            "cc": 3342,
-            "eff": 8.9,
-            "id": "kea-2d6ccb2e23ab5e98"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE)3.3T-GDI AWD 19인치(올시즌)",
-            "cc": 3342,
-            "eff": 8.9,
-            "id": "kea-6ddea696ac0a5e08"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.3GDI 2WD 19MY (19\"타이어)",
-            "cc": 3342,
-            "eff": 8.9,
-            "id": "kea-f4bbf3983317e486"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.5T-GDI 2WD 20인치 (SP)",
-            "cc": 3470,
-            "eff": 8.9,
-            "id": "kea-ffcbcc52f9884e8e"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 4인 20인치",
-            "cc": 3470,
-            "eff": 8.9,
-            "id": "kea-a106d5062ab429e2"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 4인 20인치_24MY",
-            "cc": 3470,
-            "eff": 8.9,
-            "id": "kea-ab64ece3e0859f6a"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 5인 20인치",
-            "cc": 3470,
-            "eff": 8.9,
-            "id": "kea-b83938523c6312fe"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 9인 20인치 27MY",
-          "eff": 9,
-          "stem": "팰리세이드lx38at인27my"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI 2WD (19인치 타이어) (15)",
-            "cc": 3342,
-            "eff": 9,
-            "id": "kea-d4341abb9d30d9c5"
-          },
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI 2WD_19인치 타이어_20MY",
-            "cc": 3342,
-            "eff": 9,
-            "id": "kea-7565d9be7fc6f72b"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.5T-GDI 2WD 20인치 (22MY)",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-78cfb21cb6efb478"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI RWD 19\"",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-040823b7216d8d34"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 4인 19인치",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-1a80f9ef5fd2d71b"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 4인 19인치_24MY",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-c8caa3314b028dd2"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 FL 2.5T-GDI AWD 21\"",
-            "cc": 2497,
-            "eff": 9,
-            "id": "kea-fc52b9c33442589a"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 FL 2.5T-GDI AWD 21\" 스포츠패키지",
-            "cc": 2497,
-            "eff": 9,
-            "id": "kea-358dcacdec8faca3"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 9인 20인치",
-          "eff": 9,
-          "stem": "팰리세이드lx38at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI 2WD (19인치 타이어) (15)",
-            "cc": 3342,
-            "eff": 9,
-            "id": "kea-d4341abb9d30d9c5"
-          },
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI 2WD_19인치 타이어_20MY",
-            "cc": 3342,
-            "eff": 9,
-            "id": "kea-7565d9be7fc6f72b"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.5T-GDI 2WD 20인치 (22MY)",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-78cfb21cb6efb478"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI RWD 19\"",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-040823b7216d8d34"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 4인 19인치",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-1a80f9ef5fd2d71b"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 4인 19인치_24MY",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-c8caa3314b028dd2"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 FL 2.5T-GDI AWD 21\"",
-            "cc": 2497,
-            "eff": 9,
-            "id": "kea-fc52b9c33442589a"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 FL 2.5T-GDI AWD 21\" 스포츠패키지",
-            "cc": 2497,
-            "eff": 9,
-            "id": "kea-358dcacdec8faca3"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 9인 18인치 빌트인캠 유",
-          "eff": 9.4,
-          "stem": "팰리세이드lx38at인빌트인캠유"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 슈팅브레이크 2.0T-GDI AWD 19인치(올시즌)",
-            "cc": 1998,
-            "eff": 9.4,
-            "id": "kea-d5be978146cf9c4c"
-          },
-          {
-            "maker": "현대",
-            "model": "G70 슈팅브레이크 2.0T-GDI AWD 19인치(올시즌)_SP",
-            "cc": 1998,
-            "eff": 9.4,
-            "id": "kea-5a213448af4f15ed"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE) 3.3T-GDI 2WD 19인치(올시즌)",
-            "cc": 3342,
-            "eff": 9.4,
-            "id": "kea-981e9a909959ff6d"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE) 3.3T-GDI 2WD 19인치(올시즌)_SP",
-            "cc": 3342,
-            "eff": 9.4,
-            "id": "kea-b976458a8319b783"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE2) 3.3T-GDI 2WD 19인치(올시즌)",
-            "cc": 3342,
-            "eff": 9.4,
-            "id": "kea-e7013f6816f5bf18"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE2) 3.3T-GDI 2WD 19인치(올시즌)_SP",
-            "cc": 3342,
-            "eff": 9.4,
-            "id": "kea-923ea38823853a8e"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 2.5T-GDI AWD 20\"(썸머)",
-            "cc": 2497,
-            "eff": 9.4,
-            "id": "kea-48f6aba00fe6c4fc"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 FL 2.5T-GDI AWD 19\"",
-            "cc": 2497,
-            "eff": 9.4,
-            "id": "kea-ead3ba3674c5909e"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 9인 18인치 빌트인캠 무",
-          "eff": 9.7,
-          "stem": "팰리세이드lx38at인빌트인캠무"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 슈팅브레이크 2.0T-GDI AWD 18인치타이어",
-            "cc": 1998,
-            "eff": 9.7,
-            "id": "kea-fb36d0fe3ae174d0"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE) 2.0T-GDI AWD 18인치(빌트인캠)",
-            "cc": 1998,
-            "eff": 9.7,
-            "id": "kea-859572699995d836"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE2) 2.5T-GDI S/B AWD 19인치(썸머)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-d86173a251e0f40c"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 2.5T-GDI AWD 20인치 (22MY)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-ade7d4cc493d51f6"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 2.5T-GDI AWD 20인치 (SP)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-b0729a43a7c70125"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 2.5T-GDI AWD 18\" (C)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-f042fed5c79aed04"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 2.5T-GDI AWD 18인치(빌트인캠)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-64a63c8e488c5cc0"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 2.5T-GDI AWD 18인치(빌트인캠)(24MY)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-772aea0dbde4dfd3"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 7인 21인치 27MY",
-          "eff": 8.7,
-          "stem": "팰리세이드lx38at인27my"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI AWD (19인치 올시즌타이어)",
-            "cc": 3342,
-            "eff": 8.7,
-            "id": "kea-50a61abb272aa810"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.8GDI 2WD (19\"타이어) (15)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-aed88421aca8dff3"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI RWD 20“(썸머)",
-            "cc": 3470,
-            "eff": 8.7,
-            "id": "kea-f59d19a7fb068e3a"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI 2WD 4인 (19“ 타이어)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-c9879841bba9a633"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI 2WD 5인 (19“ 타이어)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-5c106a4b06a07eee"
-          },
-          {
-            "maker": "현대",
-            "model": "GV80 개조 2.5T AWD 19\" 5인 빌트인캠 장착",
-            "cc": 2497,
-            "eff": 8.7,
-            "id": "kea-01a4c2ea4367f1f2"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 3.8GDI AWD 7인 18인치",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-f9100409b927fed8"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 3.8GDI AWD 8인 18인치",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-e6433751a4e1ddd3"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 7인 21인치",
-          "eff": 8.7,
-          "stem": "팰리세이드lx38at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI AWD (19인치 올시즌타이어)",
-            "cc": 3342,
-            "eff": 8.7,
-            "id": "kea-50a61abb272aa810"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.8GDI 2WD (19\"타이어) (15)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-aed88421aca8dff3"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI RWD 20“(썸머)",
-            "cc": 3470,
-            "eff": 8.7,
-            "id": "kea-f59d19a7fb068e3a"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI 2WD 4인 (19“ 타이어)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-c9879841bba9a633"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.8GDI 2WD 5인 (19“ 타이어)",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-5c106a4b06a07eee"
-          },
-          {
-            "maker": "현대",
-            "model": "GV80 개조 2.5T AWD 19\" 5인 빌트인캠 장착",
-            "cc": 2497,
-            "eff": 8.7,
-            "id": "kea-01a4c2ea4367f1f2"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 3.8GDI AWD 7인 18인치",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-f9100409b927fed8"
-          },
-          {
-            "maker": "현대",
-            "model": "팰리세이드(PE) 3.8GDI AWD 8인 18인치",
-            "cc": 3778,
-            "eff": 8.7,
-            "id": "kea-e6433751a4e1ddd3"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 7인 20인치 XRT",
-          "eff": 8.9,
-          "stem": "팰리세이드lx38at인xrt"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI 2WD_20MY(19인치 PS4S타이어)",
-            "cc": 3342,
-            "eff": 8.9,
-            "id": "kea-25c012845f1182ff"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE) 3.3T-GDI AWD 19인치(올시즌)_SP",
-            "cc": 3342,
-            "eff": 8.9,
-            "id": "kea-2d6ccb2e23ab5e98"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE)3.3T-GDI AWD 19인치(올시즌)",
-            "cc": 3342,
-            "eff": 8.9,
-            "id": "kea-6ddea696ac0a5e08"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.3GDI 2WD 19MY (19\"타이어)",
-            "cc": 3342,
-            "eff": 8.9,
-            "id": "kea-f4bbf3983317e486"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.5T-GDI 2WD 20인치 (SP)",
-            "cc": 3470,
-            "eff": 8.9,
-            "id": "kea-ffcbcc52f9884e8e"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 4인 20인치",
-            "cc": 3470,
-            "eff": 8.9,
-            "id": "kea-a106d5062ab429e2"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 4인 20인치_24MY",
-            "cc": 3470,
-            "eff": 8.9,
-            "id": "kea-ab64ece3e0859f6a"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 5인 20인치",
-            "cc": 3470,
-            "eff": 8.9,
-            "id": "kea-b83938523c6312fe"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 7인 20인치",
-          "eff": 9,
-          "stem": "팰리세이드lx38at인"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI 2WD (19인치 타이어) (15)",
-            "cc": 3342,
-            "eff": 9,
-            "id": "kea-d4341abb9d30d9c5"
-          },
-          {
-            "maker": "현대",
-            "model": "G70 3.3T-GDI 2WD_19인치 타이어_20MY",
-            "cc": 3342,
-            "eff": 9,
-            "id": "kea-7565d9be7fc6f72b"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 3.5T-GDI 2WD 20인치 (22MY)",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-78cfb21cb6efb478"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 3.5T-GDI RWD 19\"",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-040823b7216d8d34"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 4인 19인치",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-1a80f9ef5fd2d71b"
-          },
-          {
-            "maker": "현대",
-            "model": "G90 3.5T-GDI 2WD 4인 19인치_24MY",
-            "cc": 3470,
-            "eff": 9,
-            "id": "kea-c8caa3314b028dd2"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 FL 2.5T-GDI AWD 21\"",
-            "cc": 2497,
-            "eff": 9,
-            "id": "kea-fc52b9c33442589a"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 FL 2.5T-GDI AWD 21\" 스포츠패키지",
-            "cc": 2497,
-            "eff": 9,
-            "id": "kea-358dcacdec8faca3"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 7인 18인치 빌트인캠 유",
-          "eff": 9.4,
-          "stem": "팰리세이드lx38at인빌트인캠유"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 슈팅브레이크 2.0T-GDI AWD 19인치(올시즌)",
-            "cc": 1998,
-            "eff": 9.4,
-            "id": "kea-d5be978146cf9c4c"
-          },
-          {
-            "maker": "현대",
-            "model": "G70 슈팅브레이크 2.0T-GDI AWD 19인치(올시즌)_SP",
-            "cc": 1998,
-            "eff": 9.4,
-            "id": "kea-5a213448af4f15ed"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE) 3.3T-GDI 2WD 19인치(올시즌)",
-            "cc": 3342,
-            "eff": 9.4,
-            "id": "kea-981e9a909959ff6d"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE) 3.3T-GDI 2WD 19인치(올시즌)_SP",
-            "cc": 3342,
-            "eff": 9.4,
-            "id": "kea-b976458a8319b783"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE2) 3.3T-GDI 2WD 19인치(올시즌)",
-            "cc": 3342,
-            "eff": 9.4,
-            "id": "kea-e7013f6816f5bf18"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE2) 3.3T-GDI 2WD 19인치(올시즌)_SP",
-            "cc": 3342,
-            "eff": 9.4,
-            "id": "kea-923ea38823853a8e"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 2.5T-GDI AWD 20\"(썸머)",
-            "cc": 2497,
-            "eff": 9.4,
-            "id": "kea-48f6aba00fe6c4fc"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 FL 2.5T-GDI AWD 19\"",
-            "cc": 2497,
-            "eff": 9.4,
-            "id": "kea-ead3ba3674c5909e"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "팰리세이드(LX3) 2.5T-GDI 2WD 8AT 7인 18인치 빌트인캠 무",
-          "eff": 9.7,
-          "stem": "팰리세이드lx38at인빌트인캠무"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G70 슈팅브레이크 2.0T-GDI AWD 18인치타이어",
-            "cc": 1998,
-            "eff": 9.7,
-            "id": "kea-fb36d0fe3ae174d0"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE) 2.0T-GDI AWD 18인치(빌트인캠)",
-            "cc": 1998,
-            "eff": 9.7,
-            "id": "kea-859572699995d836"
-          },
-          {
-            "maker": "현대",
-            "model": "G70(IK PE2) 2.5T-GDI S/B AWD 19인치(썸머)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-d86173a251e0f40c"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 2.5T-GDI AWD 20인치 (22MY)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-ade7d4cc493d51f6"
-          },
-          {
-            "maker": "현대",
-            "model": "G80 2.5T-GDI AWD 20인치 (SP)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-b0729a43a7c70125"
-          },
-          {
-            "maker": "현대",
-            "model": "G80(PE) 2.5T-GDI AWD 18\" (C)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-f042fed5c79aed04"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 2.5T-GDI AWD 18인치(빌트인캠)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-64a63c8e488c5cc0"
-          },
-          {
-            "maker": "현대",
-            "model": "GV70 2.5T-GDI AWD 18인치(빌트인캠)(24MY)",
-            "cc": 2497,
-            "eff": 9.7,
-            "id": "kea-772aea0dbde4dfd3"
-          }
-        ]
-      },
-      {
-        "display": {
           "maker": "미쓰비시",
           "model": "파제로",
           "eff": 9.4,
@@ -2590,6 +191,27 @@
         "same_maker_eff_candidates": [
           {
             "maker": "포르쉐",
+            "model": "911 터보 S",
+            "cc": 3591,
+            "eff": 7,
+            "id": "kea-445ccf7ec1e82b6d"
+          },
+          {
+            "maker": "포르쉐",
+            "model": "911 터보 S 카브리올레",
+            "cc": 3591,
+            "eff": 7,
+            "id": "kea-da74869419a700f4"
+          },
+          {
+            "maker": "포르쉐",
+            "model": "카이엔 GTS",
+            "cc": 3996,
+            "eff": 7,
+            "id": "kea-49f4af55f1521f7f"
+          },
+          {
+            "maker": "포르쉐",
             "model": "카이엔 GTS",
             "cc": 3996,
             "eff": 7,
@@ -2600,7 +222,21 @@
             "model": "카이엔 GTS Coupe",
             "cc": 3996,
             "eff": 7,
+            "id": "kea-b6247cd3ebf3d61a"
+          },
+          {
+            "maker": "포르쉐",
+            "model": "카이엔 GTS Coupe",
+            "cc": 3996,
+            "eff": 7,
             "id": "kea-d763857e240204b2"
+          },
+          {
+            "maker": "포르쉐",
+            "model": "카이엔 GTS Coupe (5인승)",
+            "cc": 3996,
+            "eff": 7,
+            "id": "kea-8a881be7493fa592"
           },
           {
             "maker": "포르쉐",
@@ -2639,6 +275,27 @@
         "same_maker_eff_candidates": [
           {
             "maker": "포르쉐",
+            "model": "911 터보 S",
+            "cc": 3591,
+            "eff": 7,
+            "id": "kea-445ccf7ec1e82b6d"
+          },
+          {
+            "maker": "포르쉐",
+            "model": "911 터보 S 카브리올레",
+            "cc": 3591,
+            "eff": 7,
+            "id": "kea-da74869419a700f4"
+          },
+          {
+            "maker": "포르쉐",
+            "model": "카이엔 GTS",
+            "cc": 3996,
+            "eff": 7,
+            "id": "kea-49f4af55f1521f7f"
+          },
+          {
+            "maker": "포르쉐",
             "model": "카이엔 GTS",
             "cc": 3996,
             "eff": 7,
@@ -2649,7 +306,21 @@
             "model": "카이엔 GTS Coupe",
             "cc": 3996,
             "eff": 7,
+            "id": "kea-b6247cd3ebf3d61a"
+          },
+          {
+            "maker": "포르쉐",
+            "model": "카이엔 GTS Coupe",
+            "cc": 3996,
+            "eff": 7,
             "id": "kea-d763857e240204b2"
+          },
+          {
+            "maker": "포르쉐",
+            "model": "카이엔 GTS Coupe (5인승)",
+            "cc": 3996,
+            "eff": 7,
+            "id": "kea-8a881be7493fa592"
           },
           {
             "maker": "포르쉐",
@@ -2748,29 +419,7 @@
           "eff": 8.2,
           "stem": "파나메라s"
         },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 4",
-            "cc": 2981,
-            "eff": 8.2,
-            "id": "kea-6ef21db86b4a5401"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 4 카브리올레",
-            "cc": 2981,
-            "eff": 8.2,
-            "id": "kea-cd0ac2eb4b69b325"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 타르가 4",
-            "cc": 2981,
-            "eff": 8.2,
-            "id": "kea-babc090fa1a3c023"
-          }
-        ]
+        "same_maker_eff_candidates": []
       },
       {
         "display": {
@@ -2800,82 +449,6 @@
             "cc": 2995,
             "eff": 7.5,
             "id": "kea-34ee82254d756e63"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "파나메라 터보 S E-하이브리드",
-            "cc": 3996,
-            "eff": 7.5,
-            "id": "kea-e619dc2a00517da7"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "파나메라 터보 S E-하이브리드 (5인승)",
-            "cc": 3996,
-            "eff": 7.5,
-            "id": "kea-5cbfd4642ec2b41a"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
-          "model": "파나메라 GTS (5인승)",
-          "eff": 7.2,
-          "stem": "파나메라gts인승"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "카이엔",
-            "cc": 2995,
-            "eff": 7.2,
-            "id": "kea-c6b8ce8e80c0658c"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 COUPE",
-            "cc": 2995,
-            "eff": 7.2,
-            "id": "kea-1b9ec37b459734c8"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 COUPE (5인승)",
-            "cc": 2995,
-            "eff": 7.2,
-            "id": "kea-ac98c448d4196ac3"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
-          "model": "파나메라 GTS",
-          "eff": 7.2,
-          "stem": "파나메라gts"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "카이엔",
-            "cc": 2995,
-            "eff": 7.2,
-            "id": "kea-c6b8ce8e80c0658c"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 COUPE",
-            "cc": 2995,
-            "eff": 7.2,
-            "id": "kea-1b9ec37b459734c8"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 COUPE (5인승)",
-            "cc": 2995,
-            "eff": 7.2,
-            "id": "kea-ac98c448d4196ac3"
           }
         ]
       },
@@ -2891,78 +464,11 @@
       {
         "display": {
           "maker": "포르쉐",
-          "model": "파나메라 GTS",
-          "eff": 7.2,
-          "stem": "파나메라gts"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "카이엔",
-            "cc": 2995,
-            "eff": 7.2,
-            "id": "kea-c6b8ce8e80c0658c"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 COUPE",
-            "cc": 2995,
-            "eff": 7.2,
-            "id": "kea-1b9ec37b459734c8"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 COUPE (5인승)",
-            "cc": 2995,
-            "eff": 7.2,
-            "id": "kea-ac98c448d4196ac3"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
           "model": "파나메라 4S 이그제큐티브",
           "eff": 8.1,
           "stem": "파나메라4s이그제큐티브"
         },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 4S",
-            "cc": 2981,
-            "eff": 8.1,
-            "id": "kea-6452725c5de1f16c"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 4S 카브리올레",
-            "cc": 2981,
-            "eff": 8.1,
-            "id": "kea-ff68059f44b6df55"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 GTS",
-            "cc": 2981,
-            "eff": 8.1,
-            "id": "kea-585ddc8a22c0c041"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 GTS 카브리올레",
-            "cc": 2981,
-            "eff": 8.1,
-            "id": "kea-37ff787a66a43809"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 타르가 4S",
-            "cc": 2981,
-            "eff": 8.1,
-            "id": "kea-34b6efc937165855"
-          }
-        ]
+        "same_maker_eff_candidates": []
       },
       {
         "display": {
@@ -2971,43 +477,7 @@
           "eff": 8.1,
           "stem": "파나메라4s"
         },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 4S",
-            "cc": 2981,
-            "eff": 8.1,
-            "id": "kea-6452725c5de1f16c"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 4S 카브리올레",
-            "cc": 2981,
-            "eff": 8.1,
-            "id": "kea-ff68059f44b6df55"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 GTS",
-            "cc": 2981,
-            "eff": 8.1,
-            "id": "kea-585ddc8a22c0c041"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 GTS 카브리올레",
-            "cc": 2981,
-            "eff": 8.1,
-            "id": "kea-37ff787a66a43809"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 타르가 4S",
-            "cc": 2981,
-            "eff": 8.1,
-            "id": "kea-34b6efc937165855"
-          }
-        ]
+        "same_maker_eff_candidates": []
       },
       {
         "display": {
@@ -3019,24 +489,17 @@
         "same_maker_eff_candidates": [
           {
             "maker": "포르쉐",
-            "model": "카이엔",
-            "cc": 2995,
+            "model": "파나메라 GTS",
+            "cc": 3996,
             "eff": 7.2,
-            "id": "kea-c6b8ce8e80c0658c"
+            "id": "kea-197461a6c38a9e72"
           },
           {
             "maker": "포르쉐",
-            "model": "카이엔 COUPE",
-            "cc": 2995,
+            "model": "파나메라 GTS (5인승)",
+            "cc": 3996,
             "eff": 7.2,
-            "id": "kea-1b9ec37b459734c8"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 COUPE (5인승)",
-            "cc": 2995,
-            "eff": 7.2,
-            "id": "kea-ac98c448d4196ac3"
+            "id": "kea-1b97d543b1ee6aee"
           }
         ]
       },
@@ -3065,22 +528,7 @@
           "eff": 8.3,
           "stem": "파나메라"
         },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 S",
-            "cc": 2981,
-            "eff": 8.3,
-            "id": "kea-2b4903d6c8629aac"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 S 카브리올레",
-            "cc": 2981,
-            "eff": 8.3,
-            "id": "kea-c06211497c47c20b"
-          }
-        ]
+        "same_maker_eff_candidates": []
       },
       {
         "display": {
@@ -3089,29 +537,7 @@
           "eff": 8.2,
           "stem": "파나메라"
         },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 4",
-            "cc": 2981,
-            "eff": 8.2,
-            "id": "kea-6ef21db86b4a5401"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 4 카브리올레",
-            "cc": 2981,
-            "eff": 8.2,
-            "id": "kea-cd0ac2eb4b69b325"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 타르가 4",
-            "cc": 2981,
-            "eff": 8.2,
-            "id": "kea-babc090fa1a3c023"
-          }
-        ]
+        "same_maker_eff_candidates": []
       },
       {
         "display": {
@@ -3120,22 +546,7 @@
           "eff": 8.6,
           "stem": "파나메라"
         },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "파나메라 4 E-하이브리드",
-            "cc": 2894,
-            "eff": 8.6,
-            "id": "kea-249738643f4ea4c6"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "파나메라 4 E-하이브리드 (5인승)",
-            "cc": 2894,
-            "eff": 8.6,
-            "id": "kea-7ddcbc0f6f3d19be"
-          }
-        ]
+        "same_maker_eff_candidates": []
       },
       {
         "display": {
@@ -3144,22 +555,7 @@
           "eff": 8.3,
           "stem": "파나메라"
         },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 S",
-            "cc": 2981,
-            "eff": 8.3,
-            "id": "kea-2b4903d6c8629aac"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "911 카레라 S 카브리올레",
-            "cc": 2981,
-            "eff": 8.3,
-            "id": "kea-c06211497c47c20b"
-          }
-        ]
+        "same_maker_eff_candidates": []
       },
       {
         "display": {
@@ -3169,41 +565,6 @@
           "stem": "토요타rav4"
         },
         "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "토요타",
-          "model": "토요타 RAV4 Hybrid AWD",
-          "eff": 14.1,
-          "stem": "토요타rav4"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "토요타",
-          "model": "토요타 RAV4 Hybrid 2WD",
-          "eff": 19,
-          "stem": "토요타rav4"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "토요타",
-          "model": "토요타 RAV4 Hybrid 2WD",
-          "eff": 14.5,
-          "stem": "토요타rav4"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "토요타",
-            "model": "토요타 Sienna Hybrid 2WD",
-            "cc": 2487,
-            "eff": 14.5,
-            "id": "kea-7a669ef3f512782c"
-          }
-        ]
       },
       {
         "display": {
@@ -3225,894 +586,6 @@
       },
       {
         "display": {
-          "maker": "토요타",
-          "model": "토요타 Prius AWD",
-          "eff": 20,
-          "stem": "토요타prius"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "케이지모빌리티",
-          "model": "토레스 하이브리드 20인치",
-          "eff": 15.2,
-          "stem": "토레스"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "케이지모빌리티",
-            "model": "코란도 1.6 디젤 6MT 2WD SCR ISG",
-            "cc": 1597,
-            "eff": 15.2,
-            "id": "kea-eb253e13384e0404"
-          },
-          {
-            "maker": "케이지모빌리티",
-            "model": "티볼리 1.6 디젤 2WD 6AT SCR 16인치 타이어",
-            "cc": 1597,
-            "eff": 15.2,
-            "id": "kea-26e37b7d34d8505f"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "케이지모빌리티",
-          "model": "토레스 하이브리드 18인치",
-          "eff": 15.7,
-          "stem": "토레스"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "케이지모빌리티",
-          "model": "토레스 하이브리드 17인치",
-          "eff": 15.3,
-          "stem": "토레스"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "케이지모빌리티",
-          "model": "토레스 EVX 밴 20인치타이어",
-          "eff": 4.5,
-          "stem": "토레스evx밴타이어"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "케이지모빌리티",
-          "model": "토레스 EVX 밴 18인치타이어",
-          "eff": 4.6,
-          "stem": "토레스evx밴타이어"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "케이지모빌리티",
-          "model": "토레스 EVX 밴 18인치타이어",
-          "eff": 4.6,
-          "stem": "토레스evx밴타이어"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "케이지모빌리티",
-          "model": "토레스 EVX 20인치",
-          "eff": 4.6,
-          "stem": "토레스evx"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "케이지모빌리티",
-          "model": "토레스 EVX 20인치",
-          "eff": 4.7,
-          "stem": "토레스evx"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "케이지모빌리티",
-          "model": "토레스 EVX 18인치",
-          "eff": 4.7,
-          "stem": "토레스evx"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "케이지모빌리티",
-          "model": "토레스 EVX 18인치",
-          "eff": 4.8,
-          "stem": "토레스evx"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "케이지모빌리티",
-            "model": "코란도 EV 2WD",
-            "cc": null,
-            "eff": 4.8,
-            "id": "kea-fdd733e20cf5ead5"
-          },
-          {
-            "maker": "케이지모빌리티",
-            "model": "코란도 e-motion 2WD Heat Pump",
-            "cc": null,
-            "eff": 4.8,
-            "id": "kea-81e77f9f91ef01b1"
-          },
-          {
-            "maker": "케이지모빌리티",
-            "model": "토레스 EVX 2WD 20인치타이어",
-            "cc": null,
-            "eff": 4.8,
-            "id": "kea-ad5188e3f9d2c4a5"
-          },
-          {
-            "maker": "케이지모빌리티",
-            "model": "토레스 EVX VAN 20인치타이어",
-            "cc": null,
-            "eff": 4.8,
-            "id": "kea-482ab51a09763e8f"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
-          "model": "타이칸 GTS (5인승)",
-          "eff": 3.7,
-          "stem": "타이칸gts인승"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "타이칸 터보",
-            "cc": null,
-            "eff": 3.7,
-            "id": "kea-bef4924e77989856"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "타이칸 터보 (5인승)",
-            "cc": null,
-            "eff": 3.7,
-            "id": "kea-ea48379adb74ef4e"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "타이칸 터보 S",
-            "cc": null,
-            "eff": 3.7,
-            "id": "kea-3dc6e510fefa409f"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "타이칸 터보 S (5인승)",
-            "cc": null,
-            "eff": 3.7,
-            "id": "kea-d5f853f55222adf8"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
-          "model": "타이칸 4S (High, 5인승)",
-          "eff": 4.3,
-          "stem": "타이칸4shigh인승"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "타이칸 (High)",
-            "cc": null,
-            "eff": 4.3,
-            "id": "kea-b0fd1b9084146ce8"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "타이칸 (High, 5인승)",
-            "cc": null,
-            "eff": 4.3,
-            "id": "kea-0bcc979fdd175fd1"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
-          "model": "타이칸 4 (High, 5인승)",
-          "eff": 4.1,
-          "stem": "타이칸high인승"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "타이칸 4S (High)",
-            "cc": null,
-            "eff": 4.1,
-            "id": "kea-84120c7ea9fbd21a"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "타이칸 4S (High, 5인승)",
-            "cc": null,
-            "eff": 4.1,
-            "id": "kea-f5684212d2de1fea"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
-          "model": "타이칸 4 (5인승)",
-          "eff": 4.2,
-          "stem": "타이칸인승"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) X-PRO 2.5T-GDI 4WD 8AT 5인 17인치 커스터마이징 패키지 (빌트인캠 통합)",
-          "eff": 7.4,
-          "stem": "타스만tk1xpro8at인커스터마이징패키지빌트인캠통합"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) X-PRO 2.5T-GDI 4WD 8AT 5인 17인치 (빌트인캠 유)",
-          "eff": 7.6,
-          "stem": "타스만tk1xpro8at인빌트인캠유"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K7 3.0 LPI (PE/17\"타이어)",
-            "cc": 2999,
-            "eff": 7.6,
-            "id": "kea-c5c84cf2bbc790c9"
-          },
-          {
-            "maker": "기아",
-            "model": "카니발 3.3GDI 하이리무진 9인",
-            "cc": 3342,
-            "eff": 7.6,
-            "id": "kea-0c8c5f5c837b6775"
-          },
-          {
-            "maker": "기아",
-            "model": "카니발(PE 20MY) 3.3GDI 하이리무진 9인",
-            "cc": 3342,
-            "eff": 7.6,
-            "id": "kea-3a6e1621cd4a6398"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) X-PRO 2.5T-GDI 4WD 8AT 5인 17인치 (빌트인캠 무)",
-          "eff": 7.7,
-          "stem": "타스만tk1xpro8at인빌트인캠무"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K8 3.5 LPI 18인치",
-            "cc": 3470,
-            "eff": 7.7,
-            "id": "kea-3a0d456c48cdacf7"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 4WD 8AT 5인 18인치 커스터마이징 패키지 (빌트인캠 통합)",
-          "eff": 7.4,
-          "stem": "타스만tk18at인커스터마이징패키지빌트인캠통합"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 4WD 8AT 5인 18인치 (빌트인캠 유)",
-          "eff": 8,
-          "stem": "타스만tk18at인빌트인캠유"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K8 3.5 LPI 17인치",
-            "cc": 3470,
-            "eff": 8,
-            "id": "kea-9a8c87e2f57bcf75"
-          },
-          {
-            "maker": "기아",
-            "model": "K8(GL3 PE) 3.5 LPI 17인치(nC)",
-            "cc": 3470,
-            "eff": 8,
-            "id": "kea-900b051f03559158"
-          },
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3T-GDI AWD 19인치(빌트인캠)",
-            "cc": 3342,
-            "eff": 8,
-            "id": "kea-e8ef548386457f5e"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 4WD 8AT 5인 18인치 (빌트인캠 무)",
-          "eff": 8.1,
-          "stem": "타스만tk18at인빌트인캠무"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3T-GDI AWD 19인치",
-            "cc": 3342,
-            "eff": 8.1,
-            "id": "kea-1222e1888e0e47a2"
-          },
-          {
-            "maker": "기아",
-            "model": "K9(RJ) 3.3T-GDI AWD 19인치 타이어",
-            "cc": 3342,
-            "eff": 8.1,
-            "id": "kea-5317bfce19a76e19"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 4WD 8AT 5인 17인치 커스터마이징 패키지 (빌트인캠 통합)",
-          "eff": 7.4,
-          "stem": "타스만tk18at인커스터마이징패키지빌트인캠통합"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 4WD 8AT 5인 17인치 (빌트인캠 유)",
-          "eff": 8,
-          "stem": "타스만tk18at인빌트인캠유"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K8 3.5 LPI 17인치",
-            "cc": 3470,
-            "eff": 8,
-            "id": "kea-9a8c87e2f57bcf75"
-          },
-          {
-            "maker": "기아",
-            "model": "K8(GL3 PE) 3.5 LPI 17인치(nC)",
-            "cc": 3470,
-            "eff": 8,
-            "id": "kea-900b051f03559158"
-          },
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3T-GDI AWD 19인치(빌트인캠)",
-            "cc": 3342,
-            "eff": 8,
-            "id": "kea-e8ef548386457f5e"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 4WD 8AT 5인 17인치 (빌트인캠 무)",
-          "eff": 8.1,
-          "stem": "타스만tk18at인빌트인캠무"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3T-GDI AWD 19인치",
-            "cc": 3342,
-            "eff": 8.1,
-            "id": "kea-1222e1888e0e47a2"
-          },
-          {
-            "maker": "기아",
-            "model": "K9(RJ) 3.3T-GDI AWD 19인치 타이어",
-            "cc": 3342,
-            "eff": 8.1,
-            "id": "kea-5317bfce19a76e19"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 2WD 8AT 5인 18인치 커스터마이징 패키지 (빌트인캠 통합)",
-          "eff": 8,
-          "stem": "타스만tk18at인커스터마이징패키지빌트인캠통합"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K8 3.5 LPI 17인치",
-            "cc": 3470,
-            "eff": 8,
-            "id": "kea-9a8c87e2f57bcf75"
-          },
-          {
-            "maker": "기아",
-            "model": "K8(GL3 PE) 3.5 LPI 17인치(nC)",
-            "cc": 3470,
-            "eff": 8,
-            "id": "kea-900b051f03559158"
-          },
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3T-GDI AWD 19인치(빌트인캠)",
-            "cc": 3342,
-            "eff": 8,
-            "id": "kea-e8ef548386457f5e"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 2WD 8AT 5인 18인치 (빌트인캠 유)",
-          "eff": 8.5,
-          "stem": "타스만tk18at인빌트인캠유"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3GDI AWD 18인치",
-            "cc": 3342,
-            "eff": 8.5,
-            "id": "kea-4519f43f0d5102cb"
-          },
-          {
-            "maker": "기아",
-            "model": "K9(RJ) 3.3GDI AWD 18인치 타이어",
-            "cc": 3342,
-            "eff": 8.5,
-            "id": "kea-d8775930cd378ded"
-          },
-          {
-            "maker": "기아",
-            "model": "봉고 덤프 4WD 슈퍼캡(유로6) (15)",
-            "cc": 2497,
-            "eff": 8.5,
-            "id": "kea-cf4ffa4290d70a2a"
-          },
-          {
-            "maker": "기아",
-            "model": "봉고 덤프 4WD 표준캡(유로6) (15)",
-            "cc": 2497,
-            "eff": 8.5,
-            "id": "kea-6d514477ee84b768"
-          },
-          {
-            "maker": "기아",
-            "model": "스팅어 3.3T-GDI AWD_19인치타이어(올시즌)",
-            "cc": 3342,
-            "eff": 8.5,
-            "id": "kea-655aaae7fa337a47"
-          },
-          {
-            "maker": "기아",
-            "model": "스팅어(CK PE) 3.3T-GDI AWD_19인치(올시즌)",
-            "cc": 3342,
-            "eff": 8.5,
-            "id": "kea-52091668b9be3c70"
-          },
-          {
-            "maker": "기아",
-            "model": "카니발(KA4 PE) 3.5GDI 하이리무진 4인 19\"",
-            "cc": 3470,
-            "eff": 8.5,
-            "id": "kea-67e1227abe5886bf"
-          },
-          {
-            "maker": "기아",
-            "model": "카니발(PE 20MY) 3.3GDI 11인승 (18\" 타이어)",
-            "cc": 3342,
-            "eff": 8.5,
-            "id": "kea-6ef0a82eb17ab037"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 2WD 8AT 5인 18인치 (빌트인캠 무)",
-          "eff": 8.6,
-          "stem": "타스만tk18at인빌트인캠무"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3GDI 2WD 19인치(빌트인캠)",
-            "cc": 3342,
-            "eff": 8.6,
-            "id": "kea-b78cb995b4bb8d9e"
-          },
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3T-GDI 2WD 19인치(빌트인캠)",
-            "cc": 3342,
-            "eff": 8.6,
-            "id": "kea-46615f219fb66eea"
-          },
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.8GDI 2WD 19인치(빌트인캠)",
-            "cc": 3778,
-            "eff": 8.6,
-            "id": "kea-75abad08241a6fa1"
-          },
-          {
-            "maker": "기아",
-            "model": "봉고 1t 장축 더블캡(유로6) (15)",
-            "cc": 2497,
-            "eff": 8.6,
-            "id": "kea-37677a25aa9fac84"
-          },
-          {
-            "maker": "기아",
-            "model": "봉고 1t 초장축 더블캡(유로6) (15)",
-            "cc": 2497,
-            "eff": 8.6,
-            "id": "kea-42ba7d8dfd09f816"
-          },
-          {
-            "maker": "기아",
-            "model": "봉고 1톤 4X4장축 더블캡(22)",
-            "cc": 2497,
-            "eff": 8.6,
-            "id": "kea-a759fa0b5fc8d5e6"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 2WD 8AT 5인 17인치 커스터마이징 패키지 (빌트인캠 통합)",
-          "eff": 8,
-          "stem": "타스만tk18at인커스터마이징패키지빌트인캠통합"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K8 3.5 LPI 17인치",
-            "cc": 3470,
-            "eff": 8,
-            "id": "kea-9a8c87e2f57bcf75"
-          },
-          {
-            "maker": "기아",
-            "model": "K8(GL3 PE) 3.5 LPI 17인치(nC)",
-            "cc": 3470,
-            "eff": 8,
-            "id": "kea-900b051f03559158"
-          },
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3T-GDI AWD 19인치(빌트인캠)",
-            "cc": 3342,
-            "eff": 8,
-            "id": "kea-e8ef548386457f5e"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 2WD 8AT 5인 17인치 (빌트인캠 유)",
-          "eff": 8.5,
-          "stem": "타스만tk18at인빌트인캠유"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3GDI AWD 18인치",
-            "cc": 3342,
-            "eff": 8.5,
-            "id": "kea-4519f43f0d5102cb"
-          },
-          {
-            "maker": "기아",
-            "model": "K9(RJ) 3.3GDI AWD 18인치 타이어",
-            "cc": 3342,
-            "eff": 8.5,
-            "id": "kea-d8775930cd378ded"
-          },
-          {
-            "maker": "기아",
-            "model": "봉고 덤프 4WD 슈퍼캡(유로6) (15)",
-            "cc": 2497,
-            "eff": 8.5,
-            "id": "kea-cf4ffa4290d70a2a"
-          },
-          {
-            "maker": "기아",
-            "model": "봉고 덤프 4WD 표준캡(유로6) (15)",
-            "cc": 2497,
-            "eff": 8.5,
-            "id": "kea-6d514477ee84b768"
-          },
-          {
-            "maker": "기아",
-            "model": "스팅어 3.3T-GDI AWD_19인치타이어(올시즌)",
-            "cc": 3342,
-            "eff": 8.5,
-            "id": "kea-655aaae7fa337a47"
-          },
-          {
-            "maker": "기아",
-            "model": "스팅어(CK PE) 3.3T-GDI AWD_19인치(올시즌)",
-            "cc": 3342,
-            "eff": 8.5,
-            "id": "kea-52091668b9be3c70"
-          },
-          {
-            "maker": "기아",
-            "model": "카니발(KA4 PE) 3.5GDI 하이리무진 4인 19\"",
-            "cc": 3470,
-            "eff": 8.5,
-            "id": "kea-67e1227abe5886bf"
-          },
-          {
-            "maker": "기아",
-            "model": "카니발(PE 20MY) 3.3GDI 11인승 (18\" 타이어)",
-            "cc": 3342,
-            "eff": 8.5,
-            "id": "kea-6ef0a82eb17ab037"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "기아",
-          "model": "타스만 (TK1) 2.5T-GDI 2WD 8AT 5인 17인치 (빌트인캠 무)",
-          "eff": 8.6,
-          "stem": "타스만tk18at인빌트인캠무"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3GDI 2WD 19인치(빌트인캠)",
-            "cc": 3342,
-            "eff": 8.6,
-            "id": "kea-b78cb995b4bb8d9e"
-          },
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.3T-GDI 2WD 19인치(빌트인캠)",
-            "cc": 3342,
-            "eff": 8.6,
-            "id": "kea-46615f219fb66eea"
-          },
-          {
-            "maker": "기아",
-            "model": "K9 PE 3.8GDI 2WD 19인치(빌트인캠)",
-            "cc": 3778,
-            "eff": 8.6,
-            "id": "kea-75abad08241a6fa1"
-          },
-          {
-            "maker": "기아",
-            "model": "봉고 1t 장축 더블캡(유로6) (15)",
-            "cc": 2497,
-            "eff": 8.6,
-            "id": "kea-37677a25aa9fac84"
-          },
-          {
-            "maker": "기아",
-            "model": "봉고 1t 초장축 더블캡(유로6) (15)",
-            "cc": 2497,
-            "eff": 8.6,
-            "id": "kea-42ba7d8dfd09f816"
-          },
-          {
-            "maker": "기아",
-            "model": "봉고 1톤 4X4장축 더블캡(22)",
-            "cc": 2497,
-            "eff": 8.6,
-            "id": "kea-a759fa0b5fc8d5e6"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "르노코리아 주식회사",
-          "model": "콜레오스 4WD_EA4_19”",
-          "eff": 9.8,
-          "stem": "콜레오스4wdea419"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "르노코리아 주식회사",
-            "model": "콜레오스 4WD_EAL_20”",
-            "cc": 1969,
-            "eff": 9.8,
-            "id": "kea-2dc2cb6676fd52be"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "캐스퍼(AX1) EV CROSS 바스켓 루프랙 17인치",
-          "eff": 4.4,
-          "stem": "캐스퍼ax1evcross바스켓루프랙"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "G80(RG3) Electrified 개조",
-            "cc": null,
-            "eff": 4.4,
-            "id": "kea-7ce96da40a3830b2"
-          },
-          {
-            "maker": "현대",
-            "model": "아이오닉5 N-line AWD",
-            "cc": null,
-            "eff": 4.4,
-            "id": "kea-e44a689251c7b039"
-          },
-          {
-            "maker": "현대",
-            "model": "아이오닉5 항속형 4WD 20인치 (77.4kWh)",
-            "cc": null,
-            "eff": 4.4,
-            "id": "kea-cde3c34f7f84f855"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "현대",
-          "model": "캐스퍼(AX1) EV CROSS 17인치",
-          "eff": 5.1,
-          "stem": "캐스퍼ax1evcross"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "현대",
-            "model": "GV60 RWD 19인치",
-            "cc": null,
-            "eff": 5.1,
-            "id": "kea-e342edd6562ec8e4"
-          },
-          {
-            "maker": "현대",
-            "model": "아이오닉5 개조 기본형 RWD",
-            "cc": null,
-            "eff": 5.1,
-            "id": "kea-5c58a108d4dab146"
-          },
-          {
-            "maker": "현대",
-            "model": "아이오닉5 개조 항속형 RWD 19인치(C)",
-            "cc": null,
-            "eff": 5.1,
-            "id": "kea-f45c8f76efa11a78"
-          },
-          {
-            "maker": "현대",
-            "model": "아이오닉5 기본형 RWD 19인치",
-            "cc": null,
-            "eff": 5.1,
-            "id": "kea-688c74d9f53c7891"
-          },
-          {
-            "maker": "현대",
-            "model": "아이오닉5 항속형 RWD 19인치",
-            "cc": null,
-            "eff": 5.1,
-            "id": "kea-d97412a011e3442a"
-          },
-          {
-            "maker": "현대",
-            "model": "아이오닉5 항속형 RWD 19인치 빌트인캠",
-            "cc": null,
-            "eff": 5.1,
-            "id": "kea-41b68e6f5f2aa8fd"
-          },
-          {
-            "maker": "현대",
-            "model": "아이오닉5 항속형 RWD 19인치 빌트인캠 (77.4kWh)",
-            "cc": null,
-            "eff": 5.1,
-            "id": "kea-04ec457fe65e2b7b"
-          },
-          {
-            "maker": "현대",
-            "model": "아이오닉6 항속형 RWD 20인치",
-            "cc": null,
-            "eff": 5.1,
-            "id": "kea-049fd8ea13c9e2d2"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "GM",
-          "model": "캐딜락 비스틱",
-          "eff": 3.6,
-          "stem": "캐딜락비스틱"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "GM",
-          "model": "캐딜락 리릭 V",
-          "eff": 3.5,
-          "stem": "캐딜락리릭v"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "GM",
-          "model": "캐딜락 리릭",
-          "eff": 3.8,
-          "stem": "캐딜락리릭"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "GM",
-          "model": "캐딜락 Escalade ESV",
-          "eff": 5.9,
-          "stem": "캐딜락escaladeesv"
-        },
-        "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "GM",
-          "model": "캐딜락 Escalade",
-          "eff": 6.4,
-          "stem": "캐딜락escalade"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "GM",
-            "model": "CHEVROLET TAHOE AWD",
-            "cc": 6162,
-            "eff": 6.4,
-            "id": "kea-d743156ec6797127"
-          }
-        ]
-      },
-      {
-        "display": {
           "maker": "포르쉐",
           "model": "카이엔 플래티늄에디션",
           "eff": 7.4,
@@ -4123,80 +596,11 @@
       {
         "display": {
           "maker": "포르쉐",
-          "model": "카이엔 터보 일렉트릭",
-          "eff": 3.8,
-          "stem": "카이엔터보일렉트릭"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "타이칸 크로스 투리스모 (5인승)",
-            "cc": null,
-            "eff": 3.8,
-            "id": "kea-fd9d114f35b2a8d3"
-          }
-        ]
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
           "model": "카이엔 터보 S",
           "eff": 6.6,
           "stem": "카이엔터보s"
         },
         "same_maker_eff_candidates": []
-      },
-      {
-        "display": {
-          "maker": "포르쉐",
-          "model": "카이엔 터보 GT (5인승)",
-          "eff": 6.5,
-          "stem": "카이엔터보gt인승"
-        },
-        "same_maker_eff_candidates": [
-          {
-            "maker": "포르쉐",
-            "model": "911 GT3",
-            "cc": 3996,
-            "eff": 6.5,
-            "id": "kea-0dc4626196703f12"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 터보",
-            "cc": 3996,
-            "eff": 6.5,
-            "id": "kea-8eedafd5f5ec9392"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 터보 COUPE",
-            "cc": 3996,
-            "eff": 6.5,
-            "id": "kea-dabcacbea69f75da"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 터보 COUPE (5인승)",
-            "cc": 3996,
-            "eff": 6.5,
-            "id": "kea-7243f3da4c4aa716"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 터보 GT",
-            "cc": 3996,
-            "eff": 6.5,
-            "id": "kea-61f9cb67bdb06b1f"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 터보 GT",
-            "cc": 3996,
-            "eff": 6.5,
-            "id": "kea-41973dcb9a3b0ad4"
-          }
-        ]
       },
       {
         "display": {
@@ -4325,20 +729,6 @@
             "cc": 2995,
             "eff": 7.5,
             "id": "kea-34ee82254d756e63"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "파나메라 터보 S E-하이브리드",
-            "cc": 3996,
-            "eff": 7.5,
-            "id": "kea-e619dc2a00517da7"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "파나메라 터보 S E-하이브리드 (5인승)",
-            "cc": 3996,
-            "eff": 7.5,
-            "id": "kea-5cbfd4642ec2b41a"
           }
         ]
       },
@@ -4352,24 +742,17 @@
         "same_maker_eff_candidates": [
           {
             "maker": "포르쉐",
-            "model": "카이엔",
-            "cc": 2995,
+            "model": "파나메라 GTS",
+            "cc": 3996,
             "eff": 7.2,
-            "id": "kea-c6b8ce8e80c0658c"
+            "id": "kea-197461a6c38a9e72"
           },
           {
             "maker": "포르쉐",
-            "model": "카이엔 COUPE",
-            "cc": 2995,
+            "model": "파나메라 GTS (5인승)",
+            "cc": 3996,
             "eff": 7.2,
-            "id": "kea-1b9ec37b459734c8"
-          },
-          {
-            "maker": "포르쉐",
-            "model": "카이엔 COUPE (5인승)",
-            "cc": 2995,
-            "eff": 7.2,
-            "id": "kea-ac98c448d4196ac3"
+            "id": "kea-1b97d543b1ee6aee"
           }
         ]
       },
@@ -4406,6 +789,1592 @@
           "model": "카이엔",
           "eff": 7.4,
           "stem": "카이엔"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "포르쉐",
+          "model": "카이맨 S",
+          "eff": 9.5,
+          "stem": "카이맨s"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "포르쉐",
+          "model": "카이맨 S",
+          "eff": 10.1,
+          "stem": "카이맨s"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "포르쉐",
+          "model": "카이맨",
+          "eff": 10.7,
+          "stem": "카이맨"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "포르쉐",
+          "model": "카이맨",
+          "eff": 10,
+          "stem": "카이맨"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚랭글러 3.6",
+          "eff": 7.6,
+          "stem": "짚랭글러"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "크라이슬러",
+            "model": "짚 랭글러 루비콘",
+            "cc": 1995,
+            "eff": 7.6,
+            "id": "kea-ac2b7db2b6948c48"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚랭글러 3.6",
+          "eff": 7.4,
+          "stem": "짚랭글러"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "크라이슬러",
+            "model": "짚 그랜드 체로키",
+            "cc": 3604,
+            "eff": 7.4,
+            "id": "kea-1533cb5989cdd289"
+          },
+          {
+            "maker": "크라이슬러",
+            "model": "짚 랭글러 루비콘",
+            "cc": 1995,
+            "eff": 7.4,
+            "id": "kea-a20fa1423d898fea"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚랭글러 2.8",
+          "eff": 9.5,
+          "stem": "짚랭글러"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚랭글러 2.8",
+          "eff": 9.2,
+          "stem": "짚랭글러"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚그랜드체로키",
+          "eff": 7.8,
+          "stem": "짚그랜드체로키"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚그랜드체로키",
+          "eff": 11.7,
+          "stem": "짚그랜드체로키"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚 컴패스",
+          "eff": 9.3,
+          "stem": "짚컴패스"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "크라이슬러",
+            "model": "짚 레니게이드 1.3 AWD",
+            "cc": 1332,
+            "eff": 9.3,
+            "id": "kea-0fe9bc45afc44a30"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚 컴패스",
+          "eff": 10,
+          "stem": "짚컴패스"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "크라이슬러",
+            "model": "짚 레니게이드 2.4",
+            "cc": 2360,
+            "eff": 10,
+            "id": "kea-92cd6919c2f82bdd"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚 체로키 2.4",
+          "eff": 10.1,
+          "stem": "짚체로키"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚 체로키",
+          "eff": 14,
+          "stem": "짚체로키"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚 랭글러 사하라 4xe",
+          "eff": 2.3,
+          "stem": "짚랭글러사하라4xe"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚 랭글러 사하라 4xe",
+          "eff": 2.4,
+          "stem": "짚랭글러사하라4xe"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚 랭글러",
+          "eff": 9.2,
+          "stem": "짚랭글러"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚 랭글러",
+          "eff": 9.4,
+          "stem": "짚랭글러"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "짚 그랜드 체로키 4xe",
+          "eff": 2.3,
+          "stem": "짚그랜드체로키4xe"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "현대",
+          "model": "아이오닉6(CE1) 기본형 RWD 18인치 25MY",
+          "eff": 6.2,
+          "stem": "아이오닉ce1기본형25my"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 라운지 모빌리티 PE 3.5LPI 8AT 7인 18인치 빌트인캠 On",
+            "cc": 3470,
+            "eff": 6.2,
+            "id": "kea-000c27035cdc5b9d"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 어린 이통학차 PE 3.5LPI 8AT 11인 17/18인 치 빌트인캠 없음",
+            "cc": 3470,
+            "eff": 6.2,
+            "id": "kea-a3e7dbc4543f6a3d"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 어린이통학차 PE 3.5LPI 8AT 15인 17/18인치 빌트인캠 없음_",
+            "cc": 3470,
+            "eff": 6.2,
+            "id": "kea-cfe49b5c2ffd62a9"
+          },
+          {
+            "maker": "현대",
+            "model": "아이오닉6 기본형 RWD 18인치",
+            "cc": null,
+            "eff": 6.2,
+            "id": "kea-83a8a436209f8a18"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "현대",
+          "model": "아이오닉 1.6GDI 플러그인하이브리드_6DCT (15)",
+          "eff": 5.5,
+          "stem": "아이오닉6gdi6dct15"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "현대",
+            "model": "아이오닉6 항속형 AWD 18인치",
+            "cc": null,
+            "eff": 5.5,
+            "id": "kea-5e98b8838f2c730d"
+          },
+          {
+            "maker": "현대",
+            "model": "코나(SX2) 일렉트릭(기본형) 17인치",
+            "cc": null,
+            "eff": 5.5,
+            "id": "kea-dc3321e80970e7b0"
+          },
+          {
+            "maker": "현대",
+            "model": "코나(SX2) 일렉트릭(항속형) 17인치",
+            "cc": null,
+            "eff": 5.5,
+            "id": "kea-f71b7219b52fa43c"
+          },
+          {
+            "maker": "현대",
+            "model": "코나(SX2) 일렉트릭(항속형) 17인치(빌트인캠)",
+            "cc": null,
+            "eff": 5.5,
+            "id": "kea-cec7f93db7c32ed9"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "현대",
+          "model": "아이오닉 1.6GDI 플러그인하이브리드 개조차_6DCT",
+          "eff": 5.5,
+          "stem": "아이오닉6gdi개조차6dct"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "현대",
+            "model": "아이오닉6 항속형 AWD 18인치",
+            "cc": null,
+            "eff": 5.5,
+            "id": "kea-5e98b8838f2c730d"
+          },
+          {
+            "maker": "현대",
+            "model": "코나(SX2) 일렉트릭(기본형) 17인치",
+            "cc": null,
+            "eff": 5.5,
+            "id": "kea-dc3321e80970e7b0"
+          },
+          {
+            "maker": "현대",
+            "model": "코나(SX2) 일렉트릭(항속형) 17인치",
+            "cc": null,
+            "eff": 5.5,
+            "id": "kea-f71b7219b52fa43c"
+          },
+          {
+            "maker": "현대",
+            "model": "코나(SX2) 일렉트릭(항속형) 17인치(빌트인캠)",
+            "cc": null,
+            "eff": 5.5,
+            "id": "kea-cec7f93db7c32ed9"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "아웃랜더 2.4",
+          "eff": 9.9,
+          "stem": "아웃랜더"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "아웃랜더 2.4",
+          "eff": 11.8,
+          "stem": "아웃랜더"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "아웃랜더 2.4",
+          "eff": 10.7,
+          "stem": "아웃랜더"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "아웃랜더",
+          "eff": 8.8,
+          "stem": "아웃랜더"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "아웃랜더",
+          "eff": 9.5,
+          "stem": "아웃랜더"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "현대",
+          "model": "싼타페 R2.2",
+          "eff": 15.1,
+          "stem": "싼타페r2"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "현대",
+            "model": "투싼 1.6T-GDI HEV 6AT 4WD 19인치",
+            "cc": 1598,
+            "eff": 15.1,
+            "id": "kea-e2d01b132be24555"
+          },
+          {
+            "maker": "현대",
+            "model": "투싼 1.6T-GDI HEV 6AT 4WD 19인치 (23)",
+            "cc": 1598,
+            "eff": 15.1,
+            "id": "kea-b3671e20dd2b84ff"
+          },
+          {
+            "maker": "현대",
+            "model": "투싼 개조차 2.0디젤 2WD 6MT (17\"타이어)",
+            "cc": 1995,
+            "eff": 15.1,
+            "id": "kea-c1e2970c7b5e0596"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "어울림",
+          "model": "스피라",
+          "eff": 8.3,
+          "stem": "스피라"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "어울림",
+          "model": "스피라",
+          "eff": 9.4,
+          "stem": "스피라"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "기아",
+          "model": "스팅어 3.3T-GDI AWD_19인치타이어(올시즌)",
+          "eff": 8.5,
+          "stem": "스팅어awd타이어올시즌"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "기아",
+            "model": "K9 PE 3.3GDI AWD 18인치",
+            "cc": 3342,
+            "eff": 8.5,
+            "id": "kea-4519f43f0d5102cb"
+          },
+          {
+            "maker": "기아",
+            "model": "K9(RJ) 3.3GDI AWD 18인치 타이어",
+            "cc": 3342,
+            "eff": 8.5,
+            "id": "kea-d8775930cd378ded"
+          },
+          {
+            "maker": "기아",
+            "model": "봉고 덤프 4WD 슈퍼캡(유로6) (15)",
+            "cc": 2497,
+            "eff": 8.5,
+            "id": "kea-cf4ffa4290d70a2a"
+          },
+          {
+            "maker": "기아",
+            "model": "봉고 덤프 4WD 표준캡(유로6) (15)",
+            "cc": 2497,
+            "eff": 8.5,
+            "id": "kea-6d514477ee84b768"
+          },
+          {
+            "maker": "기아",
+            "model": "스팅어(CK PE) 3.3T-GDI AWD_19인치(올시즌)",
+            "cc": 3342,
+            "eff": 8.5,
+            "id": "kea-52091668b9be3c70"
+          },
+          {
+            "maker": "기아",
+            "model": "카니발(KA4 PE) 3.5GDI 하이리무진 4인 19\"",
+            "cc": 3470,
+            "eff": 8.5,
+            "id": "kea-67e1227abe5886bf"
+          },
+          {
+            "maker": "기아",
+            "model": "카니발(PE 20MY) 3.3GDI 11인승 (18\" 타이어)",
+            "cc": 3342,
+            "eff": 8.5,
+            "id": "kea-6ef0a82eb17ab037"
+          },
+          {
+            "maker": "기아",
+            "model": "타스만 (TK1) 2.5T-GDI 2WD 8AT 5인 17인치 (빌트인캠 유)",
+            "cc": 2497,
+            "eff": 8.5,
+            "id": "kea-9d0e448a1026d3ba"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "기아",
+          "model": "스팅어 3.3T-GDI 2WD_19인치타이어(올시즌)",
+          "eff": 9,
+          "stem": "스팅어2wd타이어올시즌"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "기아",
+            "model": "K8(GL3 PE) 3.5 GDI AWD 19인치",
+            "cc": 3470,
+            "eff": 9,
+            "id": "kea-ec9e19188a98ff27"
+          },
+          {
+            "maker": "기아",
+            "model": "K8(GL3 PE) 3.5 GDI AWD 20인치",
+            "cc": 3470,
+            "eff": 9,
+            "id": "kea-3f73250aeb966dcf"
+          },
+          {
+            "maker": "기아",
+            "model": "K9 PE 3.3GDI 2WD 18인치(빌트인캠)",
+            "cc": 3342,
+            "eff": 9,
+            "id": "kea-9e7b330d17b8f1f7"
+          },
+          {
+            "maker": "기아",
+            "model": "K9 PE 3.8GDI 2WD 18인치",
+            "cc": 3778,
+            "eff": 9,
+            "id": "kea-ac1533a935bf632f"
+          },
+          {
+            "maker": "기아",
+            "model": "K9(RJ) 3.8GDI 2WD 18인치 타이어",
+            "cc": 3778,
+            "eff": 9,
+            "id": "kea-25092c9e74aac578"
+          },
+          {
+            "maker": "기아",
+            "model": "봉고 1톤 4X4장축 슈퍼캡(22)",
+            "cc": 2497,
+            "eff": 9,
+            "id": "kea-3fb90023fb96f2cb"
+          },
+          {
+            "maker": "기아",
+            "model": "봉고 1톤 4X4장축 표준캡(22)",
+            "cc": 2497,
+            "eff": 9,
+            "id": "kea-b100340bc87bc32f"
+          },
+          {
+            "maker": "기아",
+            "model": "봉고 1톤 초장축 슈퍼캡 AT (강화유로6)",
+            "cc": 2497,
+            "eff": 9,
+            "id": "kea-db98eb7ad6c07599"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "기아",
+          "model": "스팅어 2.0T-GDI AWD_19인치타이어(올시즌)",
+          "eff": 9.5,
+          "stem": "스팅어awd타이어올시즌"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "기아",
+            "model": "K5 PE 2.0LPI 18인치(빌트인캠)",
+            "cc": 1999,
+            "eff": 9.5,
+            "id": "kea-9ae0e6861adf9926"
+          },
+          {
+            "maker": "기아",
+            "model": "K5(DL3) PE 2.0LPI 6AT 18인치 (25MY)",
+            "cc": 1999,
+            "eff": 9.5,
+            "id": "kea-90dec88f7974382e"
+          },
+          {
+            "maker": "기아",
+            "model": "K8 3.5 GDI AWD 18인치 (빌트인캠)",
+            "cc": 3470,
+            "eff": 9.5,
+            "id": "kea-0188476f996c0468"
+          },
+          {
+            "maker": "기아",
+            "model": "봉고 1톤 초장축 슈퍼캡 MT(22)",
+            "cc": 2497,
+            "eff": 9.5,
+            "id": "kea-31c31f992f1af3ec"
+          },
+          {
+            "maker": "기아",
+            "model": "봉고 1톤 초장축 표준캡 MT(22)",
+            "cc": 2497,
+            "eff": 9.5,
+            "id": "kea-790f24c56cb2d0f7"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "기아",
+          "model": "스팅어 2.0T-GDI 2WD_19인치타이어(올시즌)",
+          "eff": 10.3,
+          "stem": "스팅어2wd타이어올시즌"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "기아",
+            "model": "K8 3.5 GDI 19인치",
+            "cc": 3470,
+            "eff": 10.3,
+            "id": "kea-813d1c432a23c8c9"
+          },
+          {
+            "maker": "기아",
+            "model": "쏘렌토(MQ4) 2.5T-GDI 2WD 5인 20인치타이어",
+            "cc": 2497,
+            "eff": 10.3,
+            "id": "kea-fc1c07e1de919ee9"
+          },
+          {
+            "maker": "기아",
+            "model": "쏘렌토(MQ4) 2.5T-GDI 2WD 6인 20인치타이어",
+            "cc": 2497,
+            "eff": 10.3,
+            "id": "kea-8cac3195616dd637"
+          },
+          {
+            "maker": "기아",
+            "model": "쏘렌토(MQ4) 2.5T-GDI 2WD 7인 20인치타이어",
+            "cc": 2497,
+            "eff": 10.3,
+            "id": "kea-31ee8f359b16bd1d"
+          },
+          {
+            "maker": "기아",
+            "model": "카니발 2.2디젤 아웃도어 9인(19\" 타이어)",
+            "cc": 2199,
+            "eff": 10.3,
+            "id": "kea-9ea462635317418d"
+          },
+          {
+            "maker": "기아",
+            "model": "카니발 2.2디젤 하이리무진 11인(18\" 타이어)",
+            "cc": 2199,
+            "eff": 10.3,
+            "id": "kea-92c45c0d2283036d"
+          },
+          {
+            "maker": "기아",
+            "model": "카니발 2.2디젤 하이리무진 7인(19\" 타이어)",
+            "cc": 2199,
+            "eff": 10.3,
+            "id": "kea-3cf3852ad31d060d"
+          },
+          {
+            "maker": "기아",
+            "model": "카니발 2.2디젤 하이리무진 9인(18\" 타이어)",
+            "cc": 2199,
+            "eff": 10.3,
+            "id": "kea-54f91e63b83566ef"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "볼보",
+          "model": "볼보 XC90T8 AWD",
+          "eff": 3.2,
+          "stem": "볼보xc90t8"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "볼보",
+          "model": "볼보 XC60T8 AWD",
+          "eff": 3.5,
+          "stem": "볼보xc60t8"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "볼보",
+          "model": "볼보 S90T8 AWD",
+          "eff": 3.6,
+          "stem": "볼보s90t8"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "현대",
+          "model": "벨로스터 1.6T-GDI 7DCT (SUMMMER TIRE)",
+          "eff": 12.4,
+          "stem": "벨로스터7dctsummmertire"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 AWD 19인치",
+            "cc": 2151,
+            "eff": 12.4,
+            "id": "kea-36f501a0501988a2"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 AWD 19인치 (스포츠패키지)",
+            "cc": 2151,
+            "eff": 12.4,
+            "id": "kea-859e56fb0f992eb1"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 하이브리드 1.6T-GDI 9인 17\" (C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-34f041b05debdce0"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 하이브리드 1.6T-GDI 9인 18\" (C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-d41eb31cfefc9f0c"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4)라운지 하이브리드 1.6T-GDI 모빌리티 7인 18인치(C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-c2bfc5c407790c98"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4)라운지 하이브리드 1.6T-GDI 모빌리티 9인 18인치(C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-8a58344947cbd3a1"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4)라운지 하이브리드1.6T-GDI 7인 18\"(C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-34ab67b9feb874b6"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4)라운지 하이브리드1.6T-GDI 9인 18\"(C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-654fc2cfcf1044d9"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "현대",
+          "model": "벨로스터 1.6T-GDI 7DCT (ALL SEASON TIRE)",
+          "eff": 12.6,
+          "stem": "벨로스터7dctallseasontire"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-9a20256e4469b69f"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치 (스포츠패키지)",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-130c1320276f9542"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치 (스포츠패키지)(22)",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-75db538999f5a4c8"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치 (스포츠패키지)(24MY)",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-36dd4374160e1d19"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치(22)",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-746054cf0d14227b"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치(24MY)",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-d4428b7acbfd5a68"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 하이브리드 1.6T-GDI 11인 17\"",
+            "cc": 1598,
+            "eff": 12.6,
+            "id": "kea-16e8dcf56a316108"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 하이브리드 1.6T-GDI 11인 18\"",
+            "cc": 1598,
+            "eff": 12.6,
+            "id": "kea-29faf19ce4d80afe"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "현대",
+          "model": "벨로스터 1.6T-GDI 6MT (SUMMER TIRE)",
+          "eff": 12.4,
+          "stem": "벨로스터6mtsummertire"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 AWD 19인치",
+            "cc": 2151,
+            "eff": 12.4,
+            "id": "kea-36f501a0501988a2"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 AWD 19인치 (스포츠패키지)",
+            "cc": 2151,
+            "eff": 12.4,
+            "id": "kea-859e56fb0f992eb1"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 하이브리드 1.6T-GDI 9인 17\" (C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-34f041b05debdce0"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 하이브리드 1.6T-GDI 9인 18\" (C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-d41eb31cfefc9f0c"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4)라운지 하이브리드 1.6T-GDI 모빌리티 7인 18인치(C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-c2bfc5c407790c98"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4)라운지 하이브리드 1.6T-GDI 모빌리티 9인 18인치(C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-8a58344947cbd3a1"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4)라운지 하이브리드1.6T-GDI 7인 18\"(C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-34ab67b9feb874b6"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4)라운지 하이브리드1.6T-GDI 9인 18\"(C)",
+            "cc": 1598,
+            "eff": 12.4,
+            "id": "kea-654fc2cfcf1044d9"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "현대",
+          "model": "벨로스터 1.6T-GDI 6MT (ALL SEASON TIRE)",
+          "eff": 12.6,
+          "stem": "벨로스터6mtallseasontire"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-9a20256e4469b69f"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치 (스포츠패키지)",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-130c1320276f9542"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치 (스포츠패키지)(22)",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-75db538999f5a4c8"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치 (스포츠패키지)(24MY)",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-36dd4374160e1d19"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치(22)",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-746054cf0d14227b"
+          },
+          {
+            "maker": "현대",
+            "model": "GV70 2.2디젤 2WD 21인치(24MY)",
+            "cc": 2151,
+            "eff": 12.6,
+            "id": "kea-d4428b7acbfd5a68"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 하이브리드 1.6T-GDI 11인 17\"",
+            "cc": 1598,
+            "eff": 12.6,
+            "id": "kea-16e8dcf56a316108"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 하이브리드 1.6T-GDI 11인 18\"",
+            "cc": 1598,
+            "eff": 12.6,
+            "id": "kea-29faf19ce4d80afe"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "현대",
+          "model": "벨로스터 1.4T-GDI 7DCT",
+          "eff": 13.1,
+          "stem": "벨로스터7dct"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "현대",
+            "model": "G70(IK PE)  2.2디젤 AWD_18/19인치타이어",
+            "cc": 2199,
+            "eff": 13.1,
+            "id": "kea-11ba4e07e6164137"
+          },
+          {
+            "maker": "현대",
+            "model": "G80 2.2디젤 2WD (19\"타이어) (15)",
+            "cc": 2199,
+            "eff": 13.1,
+            "id": "kea-b7af17b95a8e2dd0"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 밴 PE 1.6T-GDI HEV 6AT 2인 17인치 빌트인캠 통합",
+            "cc": 1598,
+            "eff": 13.1,
+            "id": "kea-b2e61254f0b5be59"
+          },
+          {
+            "maker": "현대",
+            "model": "스타리아(US4) 밴 PE 1.6T-GDI HEV 6AT 5인 17인치 빌트인캠 통합",
+            "cc": 1598,
+            "eff": 13.1,
+            "id": "kea-81e2b6a9d0e7aace"
+          },
+          {
+            "maker": "현대",
+            "model": "싼타페 1.6T-GDI HEV AWD 5인 19\"타이어(22MY)",
+            "cc": 1598,
+            "eff": 13.1,
+            "id": "kea-77a0133f17b143a6"
+          },
+          {
+            "maker": "현대",
+            "model": "싼타페 1.6T-GDI HEV AWD 6인 19\"타이어(22MY)",
+            "cc": 1598,
+            "eff": 13.1,
+            "id": "kea-c624488a260acdd2"
+          },
+          {
+            "maker": "현대",
+            "model": "싼타페 1.6T-GDI HEV AWD 7인 19\"타이어(22MY)",
+            "cc": 1598,
+            "eff": 13.1,
+            "id": "kea-11bb34b06c0a56f3"
+          },
+          {
+            "maker": "현대",
+            "model": "싼타페 1.6T-GDI 하이브리드 AWD 5인 19\"타이어",
+            "cc": 1598,
+            "eff": 13.1,
+            "id": "kea-299f9ce5acf2e388"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "포르쉐",
+          "model": "박스터 S",
+          "eff": 9.5,
+          "stem": "박스터s"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "포르쉐",
+          "model": "박스터 S",
+          "eff": 10.1,
+          "stem": "박스터s"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "포르쉐",
+          "model": "박스터",
+          "eff": 10,
+          "stem": "박스터"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "포르쉐",
+          "model": "박스터",
+          "eff": 10.7,
+          "stem": "박스터"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "포르쉐",
+          "model": "마칸 터보",
+          "eff": 7.2,
+          "stem": "마칸터보"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "포르쉐",
+            "model": "파나메라 GTS",
+            "cc": 3996,
+            "eff": 7.2,
+            "id": "kea-197461a6c38a9e72"
+          },
+          {
+            "maker": "포르쉐",
+            "model": "파나메라 GTS (5인승)",
+            "cc": 3996,
+            "eff": 7.2,
+            "id": "kea-1b97d543b1ee6aee"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "포르쉐",
+          "model": "마칸 S",
+          "eff": 7.3,
+          "stem": "마칸s"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "렌서 에볼루션",
+          "eff": 8.1,
+          "stem": "렌서에볼루션"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "토요타",
+          "model": "렉서스 RX450h+",
+          "eff": 3.8,
+          "stem": "렉서스rx450h"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "토요타",
+          "model": "렉서스 NX450h+",
+          "eff": 3.8,
+          "stem": "렉서스nx450h"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "랜드로버",
+          "model": "레인지로버 벨라 P400e",
+          "eff": 2.5,
+          "stem": "레인지로버벨라p400e"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "랜서 에볼루션",
+          "eff": 7.6,
+          "stem": "랜서에볼루션"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "랜서",
+          "eff": 11.1,
+          "stem": "랜서"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "랜서",
+          "eff": 12.6,
+          "stem": "랜서"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "랜드로버",
+          "model": "더 뉴 레인지로버 스포츠 P550e",
+          "eff": 2.4,
+          "stem": "더뉴레인지로버스포츠p550e"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "랜드로버",
+          "model": "더 뉴 레인지로버 P550e SWB",
+          "eff": 2.4,
+          "stem": "더뉴레인지로버p550eswb"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "기아",
+          "model": "니로(DE) 1.6GDI 플러그인 하이브리드_6DCT (15)",
+          "eff": 5.1,
+          "stem": "니로de6gdi6dct15"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "기아",
+            "model": "EV3 항속형 2WD 19인치",
+            "cc": null,
+            "eff": 5.1,
+            "id": "kea-83a8415cec0c8f13"
+          },
+          {
+            "maker": "기아",
+            "model": "EV4(CT1) 항속형 4WD 19인치 빌트인캠 통합",
+            "cc": null,
+            "eff": 5.1,
+            "id": "kea-ad1d0e83fda557e8"
+          },
+          {
+            "maker": "기아",
+            "model": "EV5(OV1) 기본형 2WD 5인 18인치 빌트인캠 통합",
+            "cc": null,
+            "eff": 5.1,
+            "id": "kea-43e6ec5668a1da6f"
+          },
+          {
+            "maker": "기아",
+            "model": "레이 EV",
+            "cc": null,
+            "eff": 5.1,
+            "id": "kea-44e821b73808eabf"
+          },
+          {
+            "maker": "기아",
+            "model": "레이 EV 밴 1인승",
+            "cc": null,
+            "eff": 5.1,
+            "id": "kea-a3c7e216e91f1c85"
+          },
+          {
+            "maker": "기아",
+            "model": "레이 EV 밴 2인승",
+            "cc": null,
+            "eff": 5.1,
+            "id": "kea-ac7f3ebe8d72e2eb"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "크라이슬러",
+          "model": "그랜드보이저",
+          "eff": 7.9,
+          "stem": "그랜드보이저"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "크라이슬러",
+            "model": "짚 그랜드 체로키",
+            "cc": 3604,
+            "eff": 7.9,
+            "id": "kea-9375ce8eb6fda998"
+          },
+          {
+            "maker": "크라이슬러",
+            "model": "짚 그랜드 체로키 L",
+            "cc": 1995,
+            "eff": 7.9,
+            "id": "kea-72e89bebb3337e3c"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "람보르기니",
+          "model": "URUS SE",
+          "eff": 2.1,
+          "stem": "urusse"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "람보르기니",
+          "model": "Temerario",
+          "eff": 1.9,
+          "stem": "temerario"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "RVR(4WD)",
+          "eff": 12.4,
+          "stem": "rvr"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "RVR(2WD)",
+          "eff": 12.8,
+          "stem": "rvr"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "RVR 4WD",
+          "eff": 10.7,
+          "stem": "rvr"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "미쓰비시",
+          "model": "RVR 2WD",
+          "eff": 11,
+          "stem": "rvr"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "람보르기니",
+          "model": "Revuelto",
+          "eff": 2.2,
+          "stem": "revuelto"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "폴스타",
+          "model": "Polestar 4 Long Range Single Motor",
+          "eff": 4.6,
+          "stem": "polestarlongrangesingle"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "폴스타",
+            "model": "Polestar 4 Coupe Rear Motor",
+            "cc": null,
+            "eff": 4.6,
+            "id": "kea-5265ca29be4f5352"
+          },
+          {
+            "maker": "폴스타",
+            "model": "Polestar 4 Coupe Rear Motor",
+            "cc": null,
+            "eff": 4.6,
+            "id": "kea-8c40c9e0ed1c80f1"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "폴스타",
+          "model": "Polestar 4 Long Range Dual Motor 20 21인치",
+          "eff": 4.2,
+          "stem": "polestarlongrangedual20"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "폴스타",
+            "model": "Polestar 4 Coupe Dual Motor",
+            "cc": null,
+            "eff": 4.2,
+            "id": "kea-46e7f3d8ec408932"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "폴스타",
+          "model": "Polestar 4 Long Range Dual Motor",
+          "eff": 3.7,
+          "stem": "polestarlongrangedual"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "폴스타",
+            "model": "Polestar 3 Performance",
+            "cc": null,
+            "eff": 3.7,
+            "id": "kea-abcd7c8975a38fca"
+          },
+          {
+            "maker": "폴스타",
+            "model": "Polestar 4 Coupe Performance",
+            "cc": null,
+            "eff": 3.7,
+            "id": "kea-6e91d9a40b34be91"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "스바루",
+          "model": "Outback 2.5",
+          "eff": 10.9,
+          "stem": "outback"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "테슬라코리아 유한회사",
+          "model": "Model Y RWD",
+          "eff": 5.9,
+          "stem": "modely"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "테슬라코리아 유한회사",
+          "model": "Model Y Premium Long Range RWD",
+          "eff": 5.8,
+          "stem": "modelypremiumlongrange"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "테슬라코리아 유한회사",
+            "model": "Model 3 Premium Long Range RWD",
+            "cc": null,
+            "eff": 5.8,
+            "id": "kea-ddda37f0f070a0de"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz S580 e 4MATIC",
+          "eff": 2.7,
+          "stem": "mercedesbenzs580e4matic"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz S 580 e 4MATIC",
+          "eff": 2.6,
+          "stem": "mercedesbenzs580e4matic"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz S 560 e",
+          "eff": 2.6,
+          "stem": "mercedesbenzs560e"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz GLE350 e 4MATIC",
+          "eff": 2.5,
+          "stem": "mercedesbenzgle350e4matic"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz GLE350 e 4MATIC Coupe",
+          "eff": 2.5,
+          "stem": "mercedesbenzgle350e4maticcoupe"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz GLE350 e 4MATIC Coupe",
+          "eff": 2.5,
+          "stem": "mercedesbenzgle350e4maticcoupe"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz GLE 450 4MATIC",
+          "eff": 8.7,
+          "stem": "mercedesbenzgle4504matic"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "벤츠",
+            "model": "Mercedes-AMG C 43 4MATIC",
+            "cc": 2996,
+            "eff": 8.7,
+            "id": "kea-178f94aed452e479"
+          },
+          {
+            "maker": "벤츠",
+            "model": "Mercedes-AMG C 43 4MATIC Coupe",
+            "cc": 2996,
+            "eff": 8.7,
+            "id": "kea-07d92fa64c91ec5b"
+          },
+          {
+            "maker": "벤츠",
+            "model": "Mercedes-AMG GLC 43 4MATIC Coupe",
+            "cc": 1991,
+            "eff": 8.7,
+            "id": "kea-c829bea2dd477137"
+          },
+          {
+            "maker": "벤츠",
+            "model": "Mercedes-Benz GLE 350 4MATIC",
+            "cc": 1999,
+            "eff": 8.7,
+            "id": "kea-f874942a3a2b3204"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz GLE 400 e 4MATIC Coupe",
+          "eff": 2.2,
+          "stem": "mercedesbenzgle400e4maticcoupe"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz GLC300 e 4MATIC",
+          "eff": 2.5,
+          "stem": "mercedesbenzglc300e4matic"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz GLC300 e 4MATIC Coupe",
+          "eff": 2.7,
+          "stem": "mercedesbenzglc300e4maticcoupe"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz GLC300 e 4MATIC Coupe",
+          "eff": 2.3,
+          "stem": "mercedesbenzglc300e4maticcoupe"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz GLC300 e 4MATIC",
+          "eff": 2.3,
+          "stem": "mercedesbenzglc300e4matic"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz E300 e 4MATIC",
+          "eff": 2.9,
+          "stem": "mercedesbenze300e4matic"
+        },
+        "same_maker_eff_candidates": []
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz E 350 e 4MATIC",
+          "eff": 3.1,
+          "stem": "mercedesbenze350e4matic"
+        },
+        "same_maker_eff_candidates": [
+          {
+            "maker": "벤츠",
+            "model": "Mercedes-AMG EQS53 4MATIC +",
+            "cc": null,
+            "eff": 3.1,
+            "id": "kea-b7cb40853867896c"
+          },
+          {
+            "maker": "벤츠",
+            "model": "Mercedes-Benz EQC400 4MATIC",
+            "cc": null,
+            "eff": 3.1,
+            "id": "kea-6a98e67c956b94c6"
+          }
+        ]
+      },
+      {
+        "display": {
+          "maker": "벤츠",
+          "model": "Mercedes-Benz E 300 e 4MATIC FL",
+          "eff": 2.5,
+          "stem": "mercedesbenze300e4maticfl"
         },
         "same_maker_eff_candidates": []
       }
