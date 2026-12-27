@@ -104,7 +104,9 @@ jobs:
       - name: Validate manufacturer specs used by UI QA
         run: node docs/car-data-preview/scripts/validate-manufacturer-specs.mjs
       - name: Build 100 percent family detail coverage and compact index
-        run: node docs/car-data-preview/scripts/build-family-detail-coverage.mjs
+        run: |
+          node --test docs/car-data-preview/scripts/family-detail-coverage.test.mjs
+          node docs/car-data-preview/scripts/build-family-detail-coverage.mjs
       - name: Rebuild reviewed photo index and coverage audit
         run: |
           node docs/car-data-preview/scripts/build-photo-credits.mjs
