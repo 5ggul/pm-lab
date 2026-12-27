@@ -16,8 +16,10 @@ assert.doesNotMatch(kia,/플러그인 하이브리드<\/small><b>5\.1<\/b> km\/L
 assert.doesNotMatch(kia,/플러그인 하이브리드[^<]*<\/small><b>5\.1(?:–| ~ )18\.6<\/b> km\/kWh/);
 const graph=JSON.parse(kia.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1]||'{}')['@graph'];
 const list=graph.find(item=>item['@type']==='ItemList');
-assert.equal(list.numberOfItems,24);
-assert.equal(list.itemListElement.length,24);
+const kiaFamilies=data('data/generated/service-hierarchy.json').families.filter(f=>f.maker==='기아'&&f.active_record_count>0);
+const kiaById=new Map(kiaFamilies.map(f=>[f.family_id,f]));
+assert(kiaById.size>0,'Kia must have active source families to review');
+assert.equal(list.numberOfItems,kiaFamilies.length,'Kia structured count must follow active registrations');
 const ion=read('cars/hyundai/ioniq-6-ce1/index.html');
 assert.match(ion,/항속형[^<]*2WD[^<]*18인치[^<]*<\/th><td>전기<\/td><td>6 km\/kWh/);
 assert.match(ion,/562km/);
@@ -34,6 +36,15 @@ assert.match(evComparison,/300원\/kWh는 비교용 초기값/);
 const browser=await chromium.launch(process.env.CAR_PREVIEW_CHROME_PATH?{executablePath:process.env.CAR_PREVIEW_CHROME_PATH}:{});
 try{
  const page=await newQaPage(browser,{viewport:{width:375,height:812}});
+ await page.goto(base+'/cars/kia/',{waitUntil:'domcontentloaded'});
+ const cards=await page.locator('.maker-model').evaluateAll(nodes=>nodes.map(card=>({
+  id:card.dataset.familyId,
+  name:card.querySelector('h2 a')?.textContent.trim()
+ })));
+ assert.deepEqual(cards.map(card=>card.id).sort(),[...kiaById.keys()].sort(),'the hub must display each active Kia family exactly once');
+ for(const card of cards)assert.equal(card.name,kiaById.get(card.id).family_name);
+ assert.deepEqual(list.itemListElement.map(({name,position})=>({name,position})),
+  cards.map((card,index)=>({name:'기아 '+card.name,position:index+1})),'structured entries must match the visible card order and names');
  await page.goto(base+'/cars/kia/ev6/',{waitUntil:'networkidle'});
  await page.locator('#variantButtons [data-variant-index="4"]').click();
  assert.match(await page.locator('#effValue').textContent(),/4\.5 km\/kWh/);
