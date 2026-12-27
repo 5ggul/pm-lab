@@ -17,6 +17,23 @@ const sampleCount=Math.min(12,families.length);
 const sample=[];
 for(let i=0;i<sampleCount;i++)sample.push(families[Math.floor(i*(families.length-1)/Math.max(1,sampleCount-1))]);
 const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}:{headless:true});
+const archived=(hierarchy.families||[]).filter(f=>f.active_record_count===0);
+if(archived.length){
+  const page=await newQaPage(browser,{viewport:{width:390,height:844}});
+  for(const family of archived){
+    await page.goto(base+'/cars/family/?id='+encodeURIComponent(family.family_id));
+    await page.waitForSelector('#app .family-head');
+    const body=page.locator('#app');
+    const recordIds=await body.locator('a[href*="../record/?id="]').evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get('id')));
+    const expectedIds=[...new Set((family.generations||[]).flatMap(g=>g.raw_group_ids||[]))];
+    const tools=await body.locator('a[href*="/annual-cost/"],a[href*="/compare/"]').count();
+    const history=await body.getByRole('heading',{name:'이전 신고 사양'}).isVisible();
+    history&&!tools&&expectedIds.length>0&&recordIds.length===expectedIds.length&&expectedIds.every(id=>recordIds.includes(id))
+      ?pass(family.family_id+': archived records remain accessible without active tool actions')
+      :fail(family.family_id+': incorrect archived family links');
+  }
+  await page.close();
+}
 // A partially rendered family must not expose navigation that is pushed away
 // when the async detail arrives. Keep the same CLS release threshold in a
 // deliberately delayed load, including any header or footer shifts.

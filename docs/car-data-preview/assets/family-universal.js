@@ -73,8 +73,8 @@
     if(!window.__carFamilyId)return;
     id=window.__carFamilyId;
     injectStyle();
-    const anchor=await waitFor('.calc-strip');
-    const family=window.__carFamilyDetail;if(!family)return;addMobileCta(family);
+    const family=window.__carFamilyDetail;if(!family)return;
+    const anchor=await waitFor('.calc-strip');addMobileCta(family);
     compactTopSummary(family);
     // Reserve the photo area before the optional manifest request completes.
     const photos=await import('./vehicle-photos.js?v=expanded-20260908');photos.installPhotoStyles();
