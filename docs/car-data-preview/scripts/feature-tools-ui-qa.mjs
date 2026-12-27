@@ -131,6 +131,7 @@ async function geometry(page, route, viewport) {
   check(metrics.labels.every(item=>item.wrapper&&Math.abs(item.wrapper.left-item.control.left)<=2&&item.control.right<=item.wrapper.right+1), label + ' label and input share their left axis', metrics.labels);
   check(metrics.collisions.length === 0, label + ' controls never overlap', metrics.collisions);
   if(route===routes[1]) {
+    check(await page.locator('#charge_duration_result').isVisible() && (await page.locator('#charge_duration').innerText()).includes('30분'),label+' shows the half-hour estimate at this width');
     check(metrics.labels.every(item=>item.labelGap!==null&&item.labelGap>=5.5),label+' EV field labels retain a visible gap above their inputs',metrics.labels);
     const alignment=await page.evaluate(()=>{
       const top=id=>document.getElementById(id).getBoundingClientRect().top;
@@ -162,7 +163,7 @@ async function loanValues(page, values = {}) {
 }
 async function seedGeometry(page, route) {
   if(route===routes[0])await measuredValues(page);
-  if(route===routes[1])await fill(page,{charge_kwh:40,charge_price:300,charge_monthly_km:1000,charge_efficiency:5,charge_slow_price:200,charge_fast_price:400,charge_fast_share:25});
+  if(route===routes[1])await fill(page,{charge_kwh:40,charge_price:300,charge_avg_kw:80,charge_monthly_km:1000,charge_efficiency:5,charge_slow_price:200,charge_fast_price:400,charge_fast_share:25});
   if(route===routes[2]){
     await loanValues(page);
     await page.locator('#carInstallmentForm button[type="submit"]').click();
@@ -175,8 +176,8 @@ async function seedGeometry(page, route) {
     check(await page.locator('#inspectionResult').isVisible(), 'inspection dates are visible for geometry checks');
   }
   if (route === fuelTripRoute) {
-    await page.locator('#tripMode').selectOption('roundtrip');
-    await fill(page, {distance:100, efficiency:12, unitPrice:1800, tripPeople:3});
+    await page.locator('#tripMode').selectOption('commute');
+    await fill(page, {distance:20, commuteDays:20, efficiency:10, unitPrice:1800, tripPeople:2});
   }
 }
 async function saveAndReopen(page, label, verify) {
@@ -236,6 +237,64 @@ try {
     check(await page.locator('#fuelTripDetails').isHidden(), 'invalid efficiency clears prior detail results');
   });
 
+  await scenario('monthly commute cost, shared conditions and invalid workdays', async () => {
+    const source = '?distance=20&efficiency=10&unitPrice=1800&fuel=diesel&tripPeople=2';
+    await open(page, fuelTripRoute + source);
+    check(await page.locator('#commuteDays').isHidden(), 'ordinary trips omit the workdays field');
+    await page.locator('#tripMode').selectOption('commute');
+    check(await page.locator('#fuelResultTitle').innerText() === '월 출퇴근 기름값', 'commute amount has a monthly label');
+    await equals(page, '#costResult', 144000, 'twenty return commutes cost 144000 won');
+    await equals(page, '#fuelTripDistance', 800, 'monthly volume uses 800 km');
+    await equals(page, '#fuelTripLiters', 80, 'monthly fuel use is 80 liters');
+    await equals(page, '#fuelTripPerPerson', 72000, 'monthly carpool cost is split');
+    await page.locator('#commuteDays').fill('31');
+    await saveAndReopen(page, 'QA 월 출퇴근', async () => {
+      check(await page.locator('#fuel').inputValue() === 'diesel' && await page.locator('#commuteDays').inputValue() === '31', 'saved monthly plan restores fuel and nondefault workdays');
+      await equals(page, '#costResult', 223200, 'restored month uses all 31 workdays');
+    });
+    for (const days of ['1.5', '0', '32', '']) {
+      await page.locator('#commuteDays').fill(days);
+      check(await page.locator('#fuelTripDetails').isHidden() && (await page.locator('#costResult').textContent()).includes('출근일'), 'invalid workdays clear previous monthly costs: ' + days);
+    }
+    await page.reload({waitUntil:'load'});
+    check(await page.locator('#commuteDays').inputValue() === '' && await page.locator('#fuelTripDetails').isHidden(), 'a shared empty input stays empty');
+    await open(page, fuelTripRoute + source + '&tripMode=commute&commuteDays=abc');
+    check(await page.locator('#fuelTripDetails').isHidden(), 'malformed shared workdays cannot produce a quote');
+    await page.locator('#commuteDays').fill('1');
+    await equals(page, '#costResult', 7200, 'one workday is valid');
+    await page.locator('#tripMode').selectOption('total');
+    check(await page.locator('#commuteDays').isHidden() && !new URL(page.url()).searchParams.has('commuteDays'), 'leaving commute mode drops the monthly parameter');
+    await equals(page, '#costResult', 3600, 'legacy direct distance is restored');
+  });
+
+  await scenario('fuel answers lead to a receipt measurement and preserve it in the fuel budget', async () => {
+    await open(page, '/cars/kia/ray-tam-pe2/');
+    await page.getByRole('link', {name:'주유 기록으로 내 차 연비 계산하기'}).click();
+    await page.locator('#measuredMode').selectOption('receipt');
+    await fill(page, {measuredDistance:600, measuredReceiptAmount:72000, measuredPrice:1800});
+    check(await page.locator('#measuredEfficiencyValue').innerText() === '15 km/L', 'receipt example yields 15 km/L');
+    await page.reload({waitUntil:'load'});
+    check(await page.locator('#measuredReceiptAmount').inputValue() === '72000', 'receipt amount survives reload');
+    await page.locator('#measuredCostLink').click();
+    await page.waitForURL(url => url.pathname === fuelTripRoute && url.searchParams.get('efficiency') === '15');
+    await page.waitForLoadState('load');
+    await equals(page, '#costResult', 72000, 'receipt budget uses the measurement and the receipt price');
+    await page.getByRole('link', {name:'주유 영수증으로 내 연비 계산'}).click();
+    check(await page.locator('h1').innerText() === '연비 계산기', 'fuel budget links back to the measurement tool');
+  });
+
+  await scenario('new car tax table leads to a matching editable estimate', async () => {
+    await open(page, '/tools/car-tax/');
+    await page.getByRole('link', {name:'배기량별 세액 보기'}).click();
+    const example = page.getByRole('row').filter({has:page.getByRole('link', {name:'2,497cc 자동차세 계산'})});
+    const expected = number(await example.locator('td').first().innerText());
+    await example.getByRole('link').click();
+    await page.waitForURL(url => url.searchParams.get('cc') === '2497' && url.hash === '#simpleCostForm');
+    await page.waitForLoadState('load');
+    check(await page.locator('#cc').inputValue() === '2497', 'tax table restores the selected displacement');
+    await equals(page, '#costResult', expected, 'table annual total agrees with editable new-car results');
+  });
+
   await scenario('tax payment dates are usable without scripts', async () => {
     const staticPage = await qaPage({javaScriptEnabled:false});
     try {
@@ -245,6 +304,41 @@ try {
       const dates = await schedule.locator('..').textContent();
       check(['6월 16일','6월 30일','12월 16일','12월 31일'].every(date => dates.includes(date)), 'both statutory payment windows are visible');
       check(await staticPage.getByRole('link',{name:'위택스에서 지방세 조회·납부'}).getAttribute('href') === 'https://www.wetax.go.kr/', 'tax schedule links to official payment lookup');
+    } finally {
+      await staticPage.context().close();
+    }
+  });
+
+  await scenario('the tax guide leads to refund guidance that works with scripts disabled', async () => {
+    const staticPage = await qaPage({javaScriptEnabled:false, viewport:{width:375,height:812}});
+    try {
+      await open(staticPage, '/guide/car-tax-basics/');
+      await staticPage.getByRole('link', {name:'연납 자동차세 환급 확인 방법'}).click();
+      await staticPage.waitForURL(url => url.pathname === '/tools/car-tax/' && url.hash === '#car-tax-refund');
+      const guide = staticPage.locator('.tax-refund');
+      const disclosures = guide.locator('details');
+      check(await disclosures.count() === 3, 'there is one disclosure for each refund situation');
+      for (const details of await disclosures.all()) {
+        const summary = details.locator('summary');
+        await summary.focus();
+        await summary.press('Enter');
+        check(await details.evaluate(node => node.open), 'keyboard opens the refund instructions');
+        check((await summary.boundingBox()).height >= 44, 'refund summary has a mobile touch target');
+        await summary.press('Enter');
+        check(await details.evaluate(node => !node.open), 'keyboard closes the refund instructions');
+      }
+      check(await guide.locator('a[href="https://www.wetax.go.kr/"]').isVisible(), 'official refund portal is available with the details closed');
+      await disclosures.first().locator('summary').press('Enter');
+      for (const viewport of viewports) {
+        await staticPage.setViewportSize(viewport);
+        check(await staticPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'expanded refund section fits at ' + viewport.width + 'px');
+      }
+      await staticPage.setViewportSize({width:390,height:844});
+      await staticPage.locator('#car-tax-refund').evaluate(heading => {
+        document.activeElement.blur();
+        heading.scrollIntoView({block:'start',behavior:'instant'});
+      });
+      await staticPage.screenshot({path:path.join(output,'car-tax-refund-390.png')});
     } finally {
       await staticPage.context().close();
     }
@@ -422,6 +516,51 @@ try {
     check(await page.locator('#charge_price').inputValue()==='300'&&await page.locator('#charge_fast_share').inputValue()==='25','planner restores its own namespaced query');
     await equals(page,'#charge_session_cost',12000,'session survives reload');
     await equals(page,'#charge_annual_cost',600000,'mixed estimate survives reload');
+  });
+
+  await scenario('one charge can report a cost, a duration, or both, and restore a duration-only link', async () => {
+    const sessionPage = await qaPage();
+    try {
+      // Capture this page's clipboard write without changing the operating system clipboard.
+      await sessionPage.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+        configurable: true, value: {async writeText(text) { window.testChargeLink = text; }}
+      }));
+      await open(sessionPage, routes[1] + '?charge_kwh=42&charge_price=300');
+      const duration = sessionPage.locator('#charge_duration');
+      const durationResult = sessionPage.locator('#charge_duration_result');
+      const avgPower = sessionPage.locator('#charge_session_form #charge_avg_kw');
+      check(await avgPower.inputValue() === '' && await durationResult.isHidden(), 'old EV URLs restore a cost without assuming charger power');
+      await equals(sessionPage, '#charge_session_cost', 12600, 'old EV URL still yields the same session cost');
+      await avgPower.fill('7');
+      check(await durationResult.isVisible() && (await duration.innerText()).includes('6시간'), '42 kWh delivered at an average 7 kW takes six hours');
+      await avgPower.fill('0');
+      check(await durationResult.isHidden() && !(await duration.textContent()).trim(), 'zero power clears the stale duration');
+      await equals(sessionPage, '#charge_session_cost', 12600, 'invalid power does not suppress a valid session cost');
+      await avgPower.fill('28');
+      await sessionPage.locator('#charge_price').fill('0');
+      await equals(sessionPage, '#charge_session_cost', 0, 'a free charge still has an independent duration');
+      check((await duration.innerText()).includes('1시간 30분'), '42 kWh at 28 kW yields one hour and thirty minutes');
+      await sessionPage.locator('#charge_price').fill('');
+      check(await sessionPage.locator('#charge_session_result').isHidden() && await durationResult.isVisible(), 'a missing tariff leaves only the duration visible');
+      await sessionPage.locator('#charge_copy_link').click();
+      await sessionPage.waitForFunction(() => Boolean(window.testChargeLink));
+      const copied = new URL(await sessionPage.evaluate(() => window.testChargeLink));
+      check(copied.origin === base && copied.pathname === routes[1] && copied.searchParams.get('charge_kwh') === '42'
+        && copied.searchParams.get('charge_avg_kw') === '28' && !copied.searchParams.has('charge_price'), 'copied duration-only URL contains power and energy without a fabricated tariff');
+      await open(sessionPage, copied.pathname + copied.search);
+      check((await duration.innerText()).includes('1시간 30분') && await sessionPage.locator('#charge_session_result').isHidden(), 'opening the copied URL reproduces the time-only estimate');
+      await saveAndReopen(sessionPage, 'QA 충전시간만', async () => {
+        await sessionPage.waitForFunction(() => document.querySelector('[data-ev-charge-planner]')?.dataset.chargePlannerReady === 'true');
+        check(await avgPower.inputValue() === '28' && (await duration.innerText()).includes('1시간 30분'), 'saved session restores the selected average power and duration');
+        check(await sessionPage.locator('#charge_price').inputValue() === '' && await sessionPage.locator('#charge_session_result').isHidden(), 'reopening the saved time-only case preserves the empty tariff');
+      });
+      await sessionPage.locator('#charge_kwh').fill('0');
+      check(await durationResult.isVisible() && (await duration.innerText()).includes('0분'), 'zero requested energy yields zero time with a valid power');
+      await avgPower.fill('');
+      check(await durationResult.isHidden() && await sessionPage.locator('#charge_copy_link').isDisabled(), 'clearing power and tariff leaves no stale result to copy');
+    } finally {
+      await sessionPage.context().close();
+    }
   });
 
   await scenario('EV calculator navigation leads to contiguous usable calculators before explanatory content',async()=>{

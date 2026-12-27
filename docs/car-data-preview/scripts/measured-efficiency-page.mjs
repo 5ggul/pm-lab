@@ -3,14 +3,15 @@ import {MEASURED_LIMITS} from '../assets/measured-efficiency.js';
 export function renderMeasuredEfficiencyPage() {
   return {
     schemaType: 'WebPage',
-    title: '실연비 계산기',
-    description: '실제 주행거리와 주유량으로 내 차의 연비를 계산하세요. 전기차는 같은 구간의 사용 전력량으로 전비를 구할 수 있습니다.',
+    title: '연비 계산기',
+    description: '주행거리와 주유량, 또는 영수증의 주유금액과 단가로 실제 연비(km/L)를 계산하세요. 전기차는 사용 전력량으로 전비(km/kWh)를 계산합니다.',
     content: `<section class="db-section"><div class="db-shell"><div class="utility-grid">
 <form id="measuredEfficiencyForm" class="tool-panel" novalidate><h2>측정 기록</h2><div class="utility-fields">
-<label for="measuredMode">기록 종류<select id="measuredMode" name="measured_mode"><option value="fuel">주유 기록 · 연비</option><option value="electric">전기 사용 기록 · 전비</option></select></label>
+<label for="measuredMode">입력 방식<select id="measuredMode" name="measured_mode"><option value="fuel">주유량으로 계산 (L)</option><option value="receipt">영수증 금액으로 계산 (원)</option><option value="electric">사용 전력량으로 계산 (kWh)</option></select></label>
 <label id="measuredFuelField" for="measuredFuel">연료<select id="measuredFuel" name="measured_fuel"><option value="gasoline">휘발유</option><option value="diesel">경유</option><option value="lpg">LPG</option></select></label>
 <label for="measuredDistance">주행거리 (km)<input id="measuredDistance" name="measured_distance" type="number" min="0.000001" max="${MEASURED_LIMITS.distance}" step="any" inputmode="decimal" required></label>
-<label for="measuredQuantity"><span id="measuredQuantityLabel">같은 구간의 주유량 (L)</span><input id="measuredQuantity" name="measured_quantity" type="number" min="0.000001" max="${MEASURED_LIMITS.quantity}" step="any" inputmode="decimal" aria-describedby="measuredRecordHint" required></label>
+<label id="measuredQuantityField" for="measuredQuantity"><span id="measuredQuantityLabel">같은 구간의 주유량 (L)</span><input id="measuredQuantity" name="measured_quantity" type="number" min="0.000001" max="${MEASURED_LIMITS.quantity}" step="any" inputmode="decimal" aria-describedby="measuredRecordHint" required></label>
+<label id="measuredReceiptField" for="measuredReceiptAmount" hidden>영수증의 주유금액 (원)<input id="measuredReceiptAmount" name="measured_receipt_amount" type="number" min="0.000001" max="${MEASURED_LIMITS.receiptAmount}" step="any" inputmode="decimal" aria-describedby="measuredRecordHint" required disabled></label>
 <label for="measuredPrice"><span id="measuredPriceLabel">실제 주유단가 (원/L, 선택)</span><input id="measuredPrice" name="measured_price" type="number" min="0" max="${MEASURED_LIMITS.price}" step="any" inputmode="decimal"></label>
 <p id="measuredRecordHint" class="notice">가득 주유 후 다음 가득 주유까지의 거리와, 두 번째 주유량을 입력하세요.</p>
 </div><button type="submit" class="utility-button">계산하기</button></form>
@@ -22,6 +23,7 @@ export function renderMeasuredEfficiencyPage() {
 </div></div></div></section><section class="db-section" data-reviewed-tool="fuel-efficiency"><div class="db-shell"><div class="utility-reading"><h2>계산식과 예시</h2>
 <p data-calculation-formula="measured">실연비 = 주행거리(km) ÷ 주유량(L). 실전비 = 주행거리(km) ÷ 사용 전력량(kWh)입니다.</p>
 <p data-calculation-example="fuel">600km를 주행하고 40L를 주유했다면 <strong>15 km/L</strong>입니다. 주유단가가 1,800원/L라면 100km당 <strong>12,000원</strong>입니다.</p>
+<p>영수증에 주유량이 없으면 주유금액을 단가로 나눕니다. 예를 들어 72,000원 ÷ 1,800원/L = 40L입니다. 카드 할인 후 청구액과 할인 전 단가를 섞으면 연비가 높게 계산됩니다.</p>
 <p data-calculation-example="electric">600km에 120kWh를 사용했다면 <strong>5 km/kWh</strong>입니다. 단가가 300원/kWh라면 기록 구간의 전력요금은 <strong>36,000원</strong>입니다.</p>
 <p class="notice" data-calculation-limits="measured">같은 구간의 거리와 사용량을 비교한 예시입니다. 배터리 잔량·충전 손실이 섞인 기록은 계기판 전비와 다를 수 있습니다. 공인연비·전비나 차량의 전체 유지비를 뜻하지 않습니다.</p>
 <nav class="utility-links" aria-label="관련 계산과 기준"><a href="../fuel-cost/">유류비 계산</a><a href="../ev-charge-cost/">충전비 계산</a><a href="../../guide/official-efficiency/">공인연비와 측정 조건</a></nav>

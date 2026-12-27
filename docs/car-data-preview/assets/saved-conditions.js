@@ -13,8 +13,10 @@ export function conditionUrl(href, origin, basePath = '/') {
     if (!allowedPath(relative)) return null;
     const clean = new URL(url.pathname, origin);
     for (const [key, value] of url.searchParams) {
-      const tripKey = relative === 'tools/fuel-cost/' && (key === 'tripMode' || key === 'tripPeople');
-      if ((keys.has(key) || tripKey) && value.length <= 160 && !/[\u0000-\u001f\u007f]/.test(value)) clean.searchParams.set(key, value);
+      const tripKey = relative === 'tools/fuel-cost/' && ['tripMode', 'tripPeople', 'commuteDays'].includes(key);
+      const receiptKey = relative === 'tools/fuel-efficiency/' && key === 'measured_receipt_amount';
+      const powerKey = relative === 'tools/ev-charge-cost/' && key === 'charge_avg_kw';
+      if ((keys.has(key) || tripKey || receiptKey || powerKey) && value.length <= 160 && !/[\u0000-\u001f\u007f]/.test(value)) clean.searchParams.set(key, value);
     }
     return clean.pathname + clean.search;
   } catch { return null; }
