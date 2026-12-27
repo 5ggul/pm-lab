@@ -12,6 +12,31 @@ assert(!/갈립니다|두 차이를 봅니다|가운데 막대/.test(crossing));
 assert(crossing.includes('연료·충전비 50원 차이 · 자동차세 100원 차이')&&crossing.includes('<strong>A → B</strong><span>연료·충전비 +50원</span><span>자동차세 −100원</span>'));
 fs.mkdirSync('output/review/metric-visuals',{recursive:true});
 const browser=await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH}:{});
+async function checkPartialTaxComparison(page){
+ // Real KEA snapshots can legitimately have no energy-only gasoline row.
+ // Supply only this scenario's inputs; the loader, selection and charts stay live.
+ const family={family_id:'qa-tax-gap',maker:'QA',family_name:'비교 검증 차량',record_count:2,full_ready_count:1};
+ const row={family_id:family.family_id,family_name:family.family_name,maker:family.maker,
+  catalog_id:'qa-gasoline',generation_label:'QA',powertrain:'gasoline',efficiency_unit:'km/L',energy_cost_ready:true};
+ const partial={...row,calc_id:'qa-tax-unknown',raw_model:'배기량 미확인 사양',combined_efficiency:15,
+  displacement_cc:null,tax_ready:false,full_cost_ready:false,tax_unavailable_reason:'배기량 미확인'};
+ const complete={...row,calc_id:'qa-tax-known',raw_model:'배기량 확인 사양',combined_efficiency:12,
+  displacement_cc:1600,tax_ready:true,full_cost_ready:true};
+ const bootstrap={families:[family],rows:[],family_shards:{[family.family_id]:'qa'},fuel_price:{price_as_of:'2026-01-01',source:'QA'}};
+ await page.route('**/all-car-calc-bootstrap.json',route=>route.fulfill({json:bootstrap}));
+ await page.route('**/all-car-calc-shards/qa.json',route=>route.fulfill({json:{rows:[partial,complete]}}));
+ const params=new URLSearchParams({fa:family.family_id,ra:partial.calc_id,fb:family.family_id,rb:complete.calc_id,km:'20000',gas:'1800'});
+ await page.goto(base+'/compare/?'+params);
+ await page.locator('.compare-efficiency-row').first().waitFor();
+ assert.equal(await page.locator('#rowA').inputValue(),partial.calc_id);
+ assert.equal(await page.locator('#rowB').inputValue(),complete.calc_id);
+ assert.match(await page.locator('#compareWarning').innerText(),/배기량 미확인/);
+ assert.equal(await page.locator('.compare-empty').isVisible(),true);
+ assert.equal(await page.locator('.compare-graphic').count(),1,'missing tax must retain only the efficiency graph');
+ assert.deepEqual(await page.locator('.compare-efficiency-row strong').allTextContents(),['15 km/L','12 km/L']);
+ await page.locator('#rowA').selectOption(complete.calc_id);
+ assert.equal(await page.locator('.compare-graphic').count(),3,'restoring tax data brings back the cost charts');
+}
 async function geometry(page){
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow');
   for(const chart of await page.locator('.metric-chart').all()){
@@ -73,9 +98,7 @@ try{
   await page.locator('#km').fill('20000');await page.locator('#carB').selectOption('ioniq5-ne');assert.equal(await page.locator('.compare-graphic').count(),1);assert.equal(await page.locator('.compare-efficiency').count(),1);
   await page.locator('#elec').fill('300');assert.equal(await page.locator('.compare-graphic').count(),3);
   assert.match(await page.locator('.compare-components .compare-chart-note').innerText(),/원\/kWh/,'mixed energy must show both price units');
-  const partial=calc.find(r=>r.family_id==='kia-morning'&&r.energy_cost_ready&&!r.tax_ready&&r.powertrain==='gasoline');
-  await page.goto(`${base}/compare/?fa=${partial.family_id}&fb=${partial.family_id}&ra=${encodeURIComponent(partial.calc_id)}&rb=${encodeURIComponent(partial.calc_id)}&km=20000&gas=1800`);
-  await page.locator('.compare-empty').waitFor();assert.equal(await page.locator('.compare-graphic').count(),1,'missing tax must retain only the efficiency graph');assert.equal(await page.locator('.compare-efficiency').count(),1);
+  await checkPartialTaxComparison(page);
   assert.deepEqual(errors,[]);await page.close();
  }
  const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
