@@ -47,7 +47,24 @@
 .utility-result dd{margin:0;text-align:right;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .utility-result a,.measured-efficiency a,.ev-charge-planner button{min-height:44px;display:inline-flex;align-items:center}
 .fuel-cost-guides a {display:inline-flex;align-items:center;min-height:44px}
-#car-tax-payment-schedule {scroll-margin-top:88px}
+#car-tax-payment-schedule,#car-tax-by-capacity,#car-tax-refund,#simpleCostForm[data-kind="car-tax"]{scroll-margin-top:88px}
+.tax-refund details{border-bottom:1px solid var(--line)}
+.tax-refund summary{display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;min-height:44px;padding:12px 8px;font-weight:600;line-height:1.55;cursor:pointer}
+.tax-refund summary::after{content:"";width:8px;height:8px;flex:none;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.tax-refund details[open]>summary::after{transform:rotate(225deg)}
+.tax-refund details p{margin:4px 8px 16px}
+.tax-refund details+p{margin-top:20px}
+.tax-refund summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.tax-capacity-scroll{max-width:100%;overflow-x:auto}
+.tax-capacity table{width:100%;max-width:48rem;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tax-capacity caption{padding:8px 0;text-align:left;font-size:14px;color:var(--muted)}
+.tax-capacity th,.tax-capacity td{padding:4px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tax-capacity thead th{padding-block:12px}
+.tax-capacity th:first-child{text-align:left}
+.tax-capacity a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+  .tax-capacity th,.tax-capacity td{padding-inline:4px;font-size:13px}
+}
 @media (min-width:375px) and (max-width:700px), (min-width:1000px) {
   [data-kind="fuel-cost"] .utility-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
   [data-kind="fuel-cost"] .utility-fields label {grid-column:auto;grid-template-rows:1fr auto}

@@ -18,7 +18,14 @@ const compare=fs.readFileSync(path.join(root,'compare/index.html'),'utf8');
 assert.equal((compare.match(/comparison-directory/g)||[]).length,1,'comparison preset directory duplicated');
 const list=JSON.parse(fs.readFileSync(path.join(root,'data/generated/catalog-list-index.json'),'utf8'));
 assert(list.families.every(row=>Number(row.record_count)>0),'catalog family record count missing');
-assert.equal(list.families.find(row=>row.family_id==='kia-sorento')?.record_count,182,'Sorento record count');
+const hierarchy=JSON.parse(fs.readFileSync(path.join(root,'data/generated/service-hierarchy.json'),'utf8'));
+const activeCounts=new Map(hierarchy.families.filter(f=>f.active_record_count>0).map(f=>[f.family_id,f.active_record_count]));
+assert.equal(list.families.length,activeCounts.size,'catalog covers all active families');
+for(const family of list.families){
+  assert.equal(family.record_count,activeCounts.get(family.family_id),family.family_id+' current catalog record count');
+  activeCounts.delete(family.family_id);
+}
+assert.equal(activeCounts.size,0,'no active family missing from catalog');
 const root404=fs.readFileSync(path.join(root,'../404.html'),'utf8');
 assert.match(root404,/noindex,nofollow/);assert.doesNotMatch(root404,/href="\.\//,'root 404 has nested relative link');
 

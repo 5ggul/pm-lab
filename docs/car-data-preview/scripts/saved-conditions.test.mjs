@@ -36,6 +36,16 @@ test('the shared allowlist preserves the existing comparison and tool condition 
 test('rejects external, protocol-relative, auth and non-tool paths', () => {
   for (const href of ['https://evil.test/compare/','//evil.test/compare/','javascript:alert(1)',origin+'/community/',origin+'/auth/callback/',origin+'/cars/',origin+'/cars/kia/',origin+'/cars/%2e%2e/compare/',origin+'/tools/../community/']) assert.equal(conditionUrl(href,origin),null,href);
 });
+test('average charging power survives local saves only for the EV charging calculator', () => {
+  const route = '/tools/ev-charge-cost/';
+  const onlyTime = route + '?charge_kwh=42&charge_avg_kw=28';
+  assert.equal(conditionUrl(onlyTime, origin), onlyTime);
+  const saved = readConditions(JSON.stringify({version:1, items:[{id:'charging-time', label:'충전시간', url:onlyTime, createdAt:1}]}), origin);
+  assert.equal(saved[0].url, onlyTime);
+  for (const other of ['/tools/car-tax/', '/tools/fuel-cost/', '/compare/']) {
+    assert.equal(conditionUrl(other + '?charge_avg_kw=28', origin), other);
+  }
+});
 test('supports preview prefix without leaking it across origins', () => {
   assert.equal(conditionUrl(origin+'/docs/car-data-preview/cars/family/?id=kia-sorento',origin,'/docs/car-data-preview/'),'/docs/car-data-preview/cars/family/?id=kia-sorento');
   assert.equal(conditionUrl(origin+'/compare/',origin,'/docs/car-data-preview/'),null);

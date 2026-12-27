@@ -35,10 +35,12 @@ function measure(efficiency) {
   return `<strong>${efficiency.toFixed(1)} km/L</strong> · 약 <strong>${number.format(liters)} L</strong>`;
 }
 
+const measuredEfficiencyLink = '<a href="../../../tools/fuel-efficiency/">주유 기록으로 내 차 연비 계산하기</a>';
+
 function renderAnswer({heading, conditions, readings}, heroClass) {
   const summary = `${conditions} · 공식 복합연비로 계산한 연 20,000 km 예상 사용량입니다.`;
   const items = readings.map(([label, efficiency]) => `<li>${label} ${measure(efficiency)}</li>`).join('');
-  const content = `<h2 id="model-fuel-answer-title">${heading}</h2><p>${summary}</p><ul>${items}</ul>`;
+  const content = `<h2 id="model-fuel-answer-title">${heading}</h2><p>${summary}</p><ul>${items}</ul><div class="search-editorial-links">${measuredEfficiencyLink}</div>`;
   const isPopular = heroClass === 'pm-hero';
   const sectionClass = isPopular ? 'pm-panel' : 'dossier-section';
   const inner = isPopular ? content : `<div class="dossier-shell">${content}</div>`;
@@ -47,7 +49,7 @@ function renderAnswer({heading, conditions, readings}, heroClass) {
 
 function renderSorento({conditions, readings}) {
   const values = readings.map(([label, efficiency]) => `${label} ${measure(efficiency)}`).join(' / ');
-  return `<p id="model-fuel-answer"><strong>인승별 연간 휘발유 사용량</strong><br>${conditions} · 공식 복합연비로 계산한 연 20,000 km 예상 사용량입니다.<br>${values}</p>`;
+  return `<div class="search-editorial-context" id="model-fuel-answer"><p><strong>인승별 연간 휘발유 사용량</strong><br>${conditions} · 공식 복합연비로 계산한 연 20,000 km 예상 사용량입니다.<br>${values}</p><div class="search-editorial-links">${measuredEfficiencyLink}</div></div>`;
 }
 
 const answers = {

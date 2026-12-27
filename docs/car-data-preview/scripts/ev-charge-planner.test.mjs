@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CHARGE_PLANNER_FIELDS, CHARGE_PLANNER_LIMITS, chargeNumber, calculateChargeSession, calculateMixedCharge,
+import {CHARGE_PLANNER_FIELDS, CHARGE_PLANNER_LIMITS, chargeNumber, calculateChargeSession, calculateChargeDuration, calculateMixedCharge,
   readChargePlannerQuery, chargePlannerUrl, initEvChargePlanner} from '../assets/ev-charge-planner.js';
 import {renderEvChargePlanner, renderEvChargeMethod} from './ev-charge-planner.mjs';
 
@@ -13,6 +13,28 @@ test('single-session cost uses metered kWh and the exact entered price without a
   assert.equal(result.energyKwh, 42.6);
   assert.equal(result.unitPrice, 347.2);
   assert.equal(calculateChargeSession({energyKwh: 0, unitPrice: 347.2}).cost, 0);
+});
+
+test('charging duration uses metered kWh and average kW without a tariff', () => {
+  assert.deepEqual(calculateChargeDuration({energyKwh:'40', averageKw:'50'}), {energyKwh:40, averageKw:50, minutes:48});
+  assert.equal(calculateChargeDuration({energyKwh:40, averageKw:7}).minutes, 343);
+  assert.equal(calculateChargeDuration({energyKwh:0.14, averageKw:1.4}).minutes, 6);
+  assert.equal(calculateChargeDuration({energyKwh:0.1400001, averageKw:1.4}).minutes, 7);
+  assert.equal(calculateChargeDuration({energyKwh:0.001, averageKw:100}).minutes, 1);
+  assert.equal(calculateChargeDuration({energyKwh:0, averageKw:7}).minutes, 0);
+  assert.equal(calculateChargeDuration({energyKwh:CHARGE_PLANNER_LIMITS.energy, averageKw:CHARGE_PLANNER_LIMITS.power}).minutes, 6000);
+});
+
+test('charging duration rejects missing, incompatible and unrepresentable inputs', () => {
+  for (const value of ['', '  ', null, undefined, false, [], Infinity, '0x10', '-1', '1e-999']) {
+    assert.equal(calculateChargeDuration({energyKwh:value, averageKw:7}), null);
+    assert.equal(calculateChargeDuration({energyKwh:40, averageKw:value}), null);
+  }
+  for (const input of [null, {}, {energyKwh:40, averageKw:0}, {energyKwh:0, averageKw:0},
+    {energyKwh:1, averageKw:1e-300}, {energyKwh:10, averageKw:CHARGE_PLANNER_LIMITS.power + 1},
+    {energyKwh:CHARGE_PLANNER_LIMITS.energy + 1, averageKw:10}]) {
+    assert.equal(calculateChargeDuration(input), null);
+  }
 });
 
 test('an explicit zero price is free charging while empty or nonnumeric values never become zero', () => {
@@ -122,7 +144,7 @@ test('increasing energy share interpolates prices while scaling distance scales 
 
 test('shared planner inputs use only charge-prefixed parameters and preserve legacy inputs and fragments', () => {
   const original = 'https://peekmycar.com/tools/ev-charge-cost/?distance=20000&efficiency=5&unitPrice=300&charge_price=400#result';
-  const values = {sessionKwh: '0', sessionPrice: '0', monthlyKm: '1000', efficiency: '5.1', slowPrice: '200', fastPrice: '400', fastShare: '25'};
+  const values = {sessionKwh: '0', sessionPrice: '0', sessionAverageKw:'7', monthlyKm: '1000', efficiency: '5.1', slowPrice: '200', fastPrice: '400', fastShare: '25'};
   const shared = new URL(chargePlannerUrl(original, values));
   assert.equal(shared.searchParams.get('distance'), '20000');
   assert.equal(shared.searchParams.get('efficiency'), '5');
@@ -136,11 +158,11 @@ test('shared planner inputs use only charge-prefixed parameters and preserve leg
 
 test('the fragment has no invented price defaults or legacy IDs and explicitly describes energy-based shares', () => {
   const html = renderEvChargePlanner();
-  for (const {id} of Object.values(CHARGE_PLANNER_FIELDS)) {
+  for (const {id, optional} of Object.values(CHARGE_PLANNER_FIELDS)) {
     const input = html.match(new RegExp('<input\\b[^>]*id="' + id + '"[^>]*>'))?.[0];
     assert(input, id);
     assert.doesNotMatch(input, /\bvalue=/);
-    assert.match(input, /required/);
+    assert.equal(/\brequired\b/.test(input), !optional);
   }
   assert.doesNotMatch(html, /id="(?:simpleCostForm|distance|efficiency|unitPrice|costResult|costBreakdown)"/);
   assert.match(html, /충전 횟수나 충전 시간이 아닌 kWh 기준/);

@@ -63,6 +63,9 @@ for (const [route, html, conditions, measures] of pages) {
     const [, block] = blocks[0];
     assert.ok(block.includes(conditions));
     assert.ok(block.includes('연 20,000 km'));
+    const link = block.match(/<a href="([^"]+)">주유 기록으로 내 차 연비 계산하기<\/a>/);
+    assert.ok(link, 'the measurement tool is reachable from the static specification answer');
+    assert.equal(new URL(link[1], 'https://peekmycar.com/' + route).pathname, '/tools/fuel-efficiency/');
     for (const [efficiency, liters] of measures) {
       assert.ok(block.includes(`<strong>${efficiency} km/L</strong> · 약 <strong>${liters} L</strong>`));
     }

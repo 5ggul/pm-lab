@@ -19,7 +19,12 @@ assert(nexoGroup?.records.length,'Nexo raw records must exist');assert(nexoGroup
 const electricRecords=allCarCatalog.groups.flatMap(group=>group.records).filter(row=>row.family_id!=='hyundai-nexo'&&row.displacement_cc==null&&Number(row.range_km)>0&&Number(row.combined_efficiency)>0);
 assert(electricRecords.length,'electric raw records must exist');assert(electricRecords.every(row=>row.efficiency_unit==='km/kWh'),'range-bearing electric records must use km/kWh');
 assert.match(fs.readFileSync(path.join(root,'cars/record/index.html'),'utf8'),/eff\(r\.combined_efficiency,r\.efficiency_unit\)/,'raw records must render an efficiency unit in every efficiency cell');
-const hyundaiHub=fs.readFileSync(path.join(root,'cars/hyundai/index.html'),'utf8');assert.match(hyundaiHub,/href="\.\.\/family\/\?id=hyundai-nexo"[^>]*>신고 사양 7개/,'Nexo must be reachable from the Hyundai hub');
+const hyundaiHub=fs.readFileSync(path.join(root,'cars/hyundai/index.html'),'utf8');
+const nexoCount=allCarCatalog.groups.filter(group=>group.source_status==='active').flatMap(group=>group.records).filter(row=>row.family_id==='hyundai-nexo').length;
+assert(nexoCount>0,'Nexo must have active source records');
+const nexoLink=hyundaiHub.match(/href="\.\.\/family\/\?id=hyundai-nexo"[^>]*>신고 사양 ([\d,]+)개/);
+assert(nexoLink,'Nexo must be reachable from the Hyundai hub');
+assert.equal(Number(nexoLink[1].replaceAll(',','')),nexoCount,'Nexo hub link must show the current active source record count');
 const familyHtml=fs.readFileSync(path.join(root,'cars/family/index.html'),'utf8');assert.doesNotMatch(familyHtml,/아직 이 없는 상태/);assert.match(familyHtml,/아직 세대를 확정하지 못한 상태/);
 assert.doesNotMatch(familyHtml,/(?:Ford Explorer|Lincoln Aviator)<\/strong> · 2\.4 km\/L/);
 const calcIndex=JSON.parse(fs.readFileSync(path.join(root,'data/generated/all-car-calc-index.json'),'utf8'));assert.equal(calcIndex.fuel_price.price_as_of,fuelSnapshot.price_as_of,'calculator index fuel date must match the current fuel snapshot');for(const key of ['gasoline','diesel','lpg'])assert.equal(calcIndex.fuel_price.prices[key],fuelSnapshot.prices[key],`calculator index ${key} price must match the current fuel snapshot`);

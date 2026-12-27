@@ -64,7 +64,7 @@ jobs:
           node --test docs/car-data-preview/scripts/search-editorial-context.test.mjs docs/car-data-preview/scripts/search-vehicle-fuel-answers.test.mjs
       - name: Verify new calculator arithmetic and official snapshot semantics
         run: |
-          node --test docs/car-data-preview/scripts/annual-mileage.test.mjs docs/car-data-preview/scripts/annual-mileage-page.test.mjs docs/car-data-preview/scripts/car-inspection.test.mjs
+          node --test docs/car-data-preview/scripts/annual-mileage.test.mjs docs/car-data-preview/scripts/annual-mileage-page.test.mjs docs/car-data-preview/scripts/car-inspection.test.mjs docs/car-data-preview/scripts/car-tax-payment-content.test.mjs
           node --test docs/car-data-preview/scripts/measured-efficiency.test.mjs docs/car-data-preview/scripts/car-installment.test.mjs docs/car-data-preview/scripts/ev-charge-planner.test.mjs docs/car-data-preview/scripts/saved-conditions.test.mjs docs/car-data-preview/scripts/cost-context-initialization.test.mjs docs/car-data-preview/scripts/reviewed-tool-index-quality.test.mjs docs/car-data-preview/scripts/reference-family-navigation.test.mjs
           node --test docs/car-data-preview/scripts/official-issues-data.test.mjs docs/car-data-preview/scripts/official-issues-links.test.mjs docs/car-data-preview/scripts/official-issues-refresh-plan.test.mjs docs/car-data-preview/scripts/official-issues-workflow.test.mjs
       - name: Install and verify community dependencies
@@ -104,7 +104,9 @@ jobs:
       - name: Validate manufacturer specs used by UI QA
         run: node docs/car-data-preview/scripts/validate-manufacturer-specs.mjs
       - name: Build 100 percent family detail coverage and compact index
-        run: node docs/car-data-preview/scripts/build-family-detail-coverage.mjs
+        run: |
+          node --test docs/car-data-preview/scripts/family-detail-coverage.test.mjs
+          node docs/car-data-preview/scripts/build-family-detail-coverage.mjs
       - name: Rebuild reviewed photo index and coverage audit
         run: |
           node docs/car-data-preview/scripts/build-photo-credits.mjs

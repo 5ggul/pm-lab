@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {calculateMeasuredEfficiency, measuredCostHref, parseMeasuredEfficiencyParams, initMeasuredEfficiency, MEASURED_LIMITS} from '../assets/measured-efficiency.js';
 import {renderMeasuredEfficiencyPage} from './measured-efficiency-page.mjs';
+import {conditionUrl} from '../assets/saved-conditions.js';
 
 test('fill-to-fill fuel records produce measured km/L and cost for the same interval', () => {
   const result = calculateMeasuredEfficiency({distance: 600, quantity: 40, unitPrice: 1800});
@@ -29,6 +30,70 @@ test('electric records retain kWh units and never become a fuel-cost link', () =
   assert.equal(target.pathname, '/tools/ev-charge-cost/');
   assert.equal(target.searchParams.get('unitPrice'), '300');
   assert(!target.searchParams.has('fuel'));
+});
+
+test('receipt mode derives litres from the gross receipt and ignores an inactive quantity', () => {
+  const record = {mode: 'receipt', fuel: 'diesel', distance: 600, receiptAmount: 72000, unitPrice: 1800, quantity: 1};
+  const result = calculateMeasuredEfficiency(record);
+  assert.deepEqual(result, calculateMeasuredEfficiency({...record, mode: 'fuel', quantity: 40}));
+  assert.equal(measuredCostHref(record), measuredCostHref({...record, mode: 'fuel', quantity: 40}));
+  const fractional = calculateMeasuredEfficiency({...record, receiptAmount: 61234, unitPrice: 1754.12});
+  assert.equal(fractional.quantity, 61234 / 1754.12);
+  assert.equal(fractional.recordCost, 61234);
+  for (const field of ['receiptAmount', 'unitPrice']) {
+    for (const value of [undefined, null, '', 0, -1, Infinity, 'invalid', '1e-500']) {
+      assert.equal(calculateMeasuredEfficiency({...record, [field]: value}), null);
+    }
+  }
+  assert.equal(calculateMeasuredEfficiency({...record, unitPrice: 0.00001}), null, 'derived litres exceed the supported range');
+});
+
+test('receipt mode survives saving and reload and clears its fields when switching units', t => {
+  const location = new URL('https://peekmycar.com/tools/fuel-efficiency/?utm_source=example');
+  const prior = Object.fromEntries(['location', 'history'].map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
+  Object.defineProperty(globalThis, 'location', {value: location, configurable: true});
+  Object.defineProperty(globalThis, 'history', {value: {replaceState(_state, _title, next) {location.href = String(next);}}, configurable: true});
+  t.after(() => {
+    for (const [key, descriptor] of Object.entries(prior)) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor); else delete globalThis[key];
+    }
+  });
+  const page = fakePage();
+  initMeasuredEfficiency(page.document);
+  const e = page.elements;
+  e.Mode.value = 'receipt';
+  e.Mode.listeners.change();
+  assert(e.Quantity.disabled && e.QuantityField.hidden && e.Price.required);
+  assert(!e.ReceiptAmount.disabled && !e.ReceiptField.hidden);
+  e.Distance.value = '600'; e.ReceiptAmount.value = '72000'; e.Price.value = '1800';
+  page.form.listeners.input({target: e.Price});
+  assert.equal(e.EfficiencyValue.textContent, '15 km/L');
+  assert.equal(e.RecordCost.textContent, '72,000원');
+  assert.equal(location.searchParams.get('utm_source'), 'example');
+  assert(!location.searchParams.has('measured_quantity'));
+  const saved = conditionUrl(location.href, location.origin);
+  assert.equal(conditionUrl('/tools/fuel-cost/?measured_receipt_amount=72000', location.origin), '/tools/fuel-cost/');
+  location.href = new URL(saved, location.origin).href;
+  const next = fakePage();
+  initMeasuredEfficiency(next.document);
+  assert.equal(next.elements.ReceiptAmount.value, '72000');
+  assert.equal(next.elements.EfficiencyValue.textContent, '15 km/L');
+  assert(!next.elements.ReceiptField.hidden);
+  e.Price.value = '0';
+  page.form.listeners.input({target: e.Price});
+  assert.equal(e.EfficiencyValue.textContent, '—');
+  assert(e.CostLink.hidden);
+  e.Mode.value = 'electric';
+  e.Mode.listeners.change();
+  assert.equal(e.Distance.value, '600');
+  assert.equal(e.ReceiptAmount.value, '');
+  assert.equal(e.Price.value, '');
+  assert(e.ReceiptField.hidden && e.ReceiptAmount.disabled);
+  assert(!e.QuantityField.hidden && !e.Quantity.disabled && !e.Price.required);
+  assert(!location.searchParams.has('measured_receipt_amount'));
+  assert.equal(e.EfficiencyValue.textContent, '—');
+  const invalid = parseMeasuredEfficiencyParams('?measured_mode=receipt&measured_receipt_amount=72000&measured_price=0');
+  assert.deepEqual(invalid.invalidFields, ['unitPrice']);
 });
 
 test('doubling a complete record preserves efficiency and per-100km cost, but doubles interval cost', () => {
@@ -67,7 +132,8 @@ test('invalid required values, invalid supplied prices and unsupported units can
 test('limits and floating-point overflow are guarded without rounding valid inputs early', () => {
   for (const [field, limit] of Object.entries(MEASURED_LIMITS)) {
     const key = field === 'price' ? 'unitPrice' : field;
-    assert.equal(calculateMeasuredEfficiency({distance: 600, quantity: 40, unitPrice: 1800, [key]: limit * 2}), null);
+    const mode = field === 'receiptAmount' ? 'receipt' : 'fuel';
+    assert.equal(calculateMeasuredEfficiency({mode, distance: 600, quantity: 40, unitPrice: 1800, [key]: limit * 2}), null);
   }
   assert.equal(calculateMeasuredEfficiency({distance: 1, quantity: '1e-324'}), null);
   assert.equal(calculateMeasuredEfficiency({distance: 1000000, quantity: '1e-310'}), null);
@@ -88,7 +154,7 @@ test('fuel and price context reach the existing fuel calculator with full-precis
 
 test('direct query input uses namespaced parameters and rejects invalid or ambiguous units', () => {
   const state = parseMeasuredEfficiencyParams('?measured_mode=electric&measured_distance=360&measured_quantity=60&measured_price=300&distance=999');
-  assert.deepEqual(state, {mode: 'electric', fuel: 'gasoline', distance: '360', quantity: '60', unitPrice: '300', invalidFields: []});
+  assert.deepEqual(state, {mode: 'electric', fuel: 'gasoline', distance: '360', quantity: '60', receiptAmount: '', unitPrice: '300', invalidFields: []});
   const invalid = parseMeasuredEfficiencyParams('?measured_mode=unknown&measured_distance=600&measured_quantity=40&measured_price=1800');
   assert.deepEqual(invalid.invalidFields, ['mode']);
   assert.equal(invalid.quantity, '');
@@ -101,7 +167,7 @@ test('direct query input uses namespaced parameters and rejects invalid or ambig
 });
 
 function fakePage() {
-  const names = ['Mode', 'Fuel', 'FuelField', 'Distance', 'Quantity', 'Price', 'QuantityLabel', 'PriceLabel', 'RecordHint', 'ResultHeading', 'EfficiencyValue', 'Breakdown', 'Status', 'CostRows', 'CostPer100', 'RecordCost', 'CostLink'];
+  const names = ['Mode', 'Fuel', 'FuelField', 'Distance', 'Quantity', 'QuantityField', 'ReceiptField', 'ReceiptAmount', 'Price', 'QuantityLabel', 'PriceLabel', 'RecordHint', 'ResultHeading', 'EfficiencyValue', 'Breakdown', 'Status', 'CostRows', 'CostPer100', 'RecordCost', 'CostLink'];
   const element = () => ({value: '', textContent: '', hidden: false, dataset: {}, listeners: {}, addEventListener(name, run) {this.listeners[name] = run;}, removeAttribute(name) {delete this[name];}});
   const elements = Object.fromEntries(names.map(name => [name, element()])), form = element();
   return {elements, form, document: {querySelector: () => form, getElementById: id => elements[id.slice('measured'.length)]}};
@@ -148,10 +214,10 @@ test('switching between litres and kWh clears quantity and price before recalcul
 test('page renderer supplies isolated markup and a module script while importing safely in Node', () => {
   assert.equal(initMeasuredEfficiency(), null);
   const page = renderMeasuredEfficiencyPage();
-  assert.equal(page.title, '실연비 계산기');
+  assert.equal(page.title, '연비 계산기');
   assert.deepEqual(page.scripts, [{src: 'measured-efficiency.js', type: 'module'}]);
   assert(page.faqs.every(row => row.length === 2 && row.every(value => typeof value === 'string' && value.length > 0)));
-  for (const name of ['measured_mode', 'measured_fuel', 'measured_distance', 'measured_quantity', 'measured_price']) assert(page.content.includes(`name="${name}"`));
+  for (const name of ['measured_mode', 'measured_fuel', 'measured_distance', 'measured_quantity', 'measured_receipt_amount', 'measured_price']) assert(page.content.includes(`name="${name}"`));
   assert.match(page.content, /form id="measuredEfficiencyForm" class="tool-panel"/);
   assert.match(page.content, /class="tool-panel utility-result"/);
   assert.match(page.content, /공인연비·전비가 아닙니다/);

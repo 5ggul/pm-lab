@@ -1,8 +1,9 @@
-export const CHARGE_PLANNER_LIMITS = Object.freeze({distance: 10000000, energy: 1000000, price: 10000000, efficiency: 10000, amount: Number.MAX_SAFE_INTEGER});
+export const CHARGE_PLANNER_LIMITS = Object.freeze({distance: 10000000, energy: 1000000, power: 10000, price: 10000000, efficiency: 10000, amount: Number.MAX_SAFE_INTEGER});
 
 export const CHARGE_PLANNER_FIELDS = Object.freeze({
   sessionKwh: {id: 'charge_kwh', query: 'charge_kwh', max: CHARGE_PLANNER_LIMITS.energy},
-  sessionPrice: {id: 'charge_price', query: 'charge_price', max: CHARGE_PLANNER_LIMITS.price},
+  sessionPrice: {id: 'charge_price', query: 'charge_price', max: CHARGE_PLANNER_LIMITS.price, optional: true},
+  sessionAverageKw: {id: 'charge_avg_kw', query: 'charge_avg_kw', positive: true, max: CHARGE_PLANNER_LIMITS.power, optional: true},
   monthlyKm: {id: 'charge_monthly_km', query: 'charge_monthly_km', max: CHARGE_PLANNER_LIMITS.distance},
   efficiency: {id: 'charge_efficiency', query: 'charge_efficiency', positive: true, max: CHARGE_PLANNER_LIMITS.efficiency},
   slowPrice: {id: 'charge_slow_price', query: 'charge_slow_price', max: CHARGE_PLANNER_LIMITS.price},
@@ -34,6 +35,22 @@ export function calculateChargeSession(input = {}) {
   return Number.isFinite(cost) && cost <= CHARGE_PLANNER_LIMITS.amount ? {energyKwh: kwh, unitPrice: price, cost} : null;
 }
 
+// Both inputs are measured on the charger side of the same session.
+export function calculateChargeDuration(input = {}) {
+  const energyKwh = chargeNumber(input?.energyKwh);
+  const averageKw = chargeNumber(input?.averageKw);
+  if (energyKwh === null || energyKwh > CHARGE_PLANNER_LIMITS.energy
+    || averageKw === null || averageKw <= 0 || averageKw > CHARGE_PLANNER_LIMITS.power) return null;
+
+  const exactMinutes = energyKwh * 60 / averageKw;
+  if (!Number.isFinite(exactMinutes) || exactMinutes > Number.MAX_SAFE_INTEGER) return null;
+  const whole = Math.round(exactMinutes);
+  // Decimal inputs like 0.14 kWh at 1.4 kW can land just above a whole minute.
+  const tolerance = Math.min(1e-9, 2 * Number.EPSILON * exactMinutes);
+  const minutes = whole > 0 && Math.abs(exactMinutes - whole) <= tolerance ? whole : Math.ceil(exactMinutes);
+  return {energyKwh, averageKw, minutes: energyKwh > 0 ? Math.max(1, minutes) : 0};
+}
+
 export function calculateMixedCharge(input = {}) {
   const {monthlyKm, efficiency, slowPrice, fastPrice, fastShare} = input ?? {};
   const [distance, kmPerKwh, share] = [monthlyKm, efficiency, fastShare].map(chargeNumber);
@@ -63,6 +80,13 @@ function queryValue(value, field) {
   return String(number);
 }
 
+function displayedDuration(totalMinutes) {
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (!hours) return `${minutes}분`;
+  return minutes ? `${hours.toLocaleString('ko-KR')}시간 ${minutes}분` : `${hours.toLocaleString('ko-KR')}시간`;
+}
+
 export function readChargePlannerQuery(search) {
   const params = new URLSearchParams(search);
   return Object.fromEntries(Object.entries(CHARGE_PLANNER_FIELDS).map(([key, field]) =>
@@ -85,7 +109,7 @@ export function initEvChargePlanner(documentRoot = globalThis.document, browserW
   const field = id => root.querySelector('#' + id);
   const controls = Object.fromEntries(Object.entries(CHARGE_PLANNER_FIELDS).map(([key, definition]) => [key, field(definition.id)]));
   const ids = ['charge_session_form', 'charge_mixed_form', 'charge_session_result', 'charge_mixed_result',
-    'charge_session_cost', 'charge_session_breakdown', 'charge_weighted_price', 'charge_monthly_cost', 'charge_annual_cost',
+    'charge_session_cost', 'charge_session_breakdown', 'charge_duration_result', 'charge_duration', 'charge_power_error', 'charge_weighted_price', 'charge_monthly_cost', 'charge_annual_cost',
     'charge_mixed_breakdown', 'charge_session_status', 'charge_mixed_status', 'charge_copy_link', 'charge_share_status'];
   const ui = Object.fromEntries(ids.map(id => [id, field(id)]));
   if ([...Object.values(controls), ...Object.values(ui)].some(element => !element)) return null;
@@ -111,17 +135,23 @@ export function initEvChargePlanner(documentRoot = globalThis.document, browserW
     controls.slowPrice.required = !controls.slowPrice.disabled;
     controls.fastPrice.required = !controls.fastPrice.disabled;
     const session = calculateChargeSession({energyKwh: inputs.sessionKwh, unitPrice: inputs.sessionPrice});
+    const duration = calculateChargeDuration({energyKwh: inputs.sessionKwh, averageKw: inputs.sessionAverageKw});
     const mixed = calculateMixedCharge(inputs);
-    validResult = Boolean(session || mixed);
+    validResult = Boolean(session || duration || mixed);
+    const durationText = duration ? displayedDuration(duration.minutes) : '';
+    ui.charge_duration_result.hidden = !duration;
+    ui.charge_duration.textContent = durationText;
+    ui.charge_power_error.hidden = !(inputs.sessionAverageKw && !queryValue(inputs.sessionAverageKw, CHARGE_PLANNER_FIELDS.sessionAverageKw));
     ui.charge_session_result.hidden = !session;
     ui.charge_mixed_result.hidden = !mixed;
     ui.charge_copy_link.disabled = !validResult;
     ui.charge_share_status.textContent = '';
     ui.charge_session_cost.textContent = session ? money(session.cost) : '';
     ui.charge_session_breakdown.textContent = session ? `${number(session.energyKwh)} kWh × ${number(session.unitPrice)}원/kWh` : '';
-    status(ui.charge_session_status, session
-      ? `${number(session.energyKwh)}kWh × ${number(session.unitPrice)}원/kWh 기준, 1회 충전비 ${money(session.cost)}입니다.`
-      : '계산 결과가 없습니다. 충전량과 단가를 입력 범위 안의 숫자로 입력하세요. 무료 충전은 단가에 0을 직접 입력하세요.', session);
+    const sessionSummary = [];
+    if (session) sessionSummary.push(`${number(session.energyKwh)}kWh × ${number(session.unitPrice)}원/kWh 기준, 1회 충전비 ${money(session.cost)}입니다.`);
+    if (duration) sessionSummary.push(`평균 ${number(duration.averageKw)} kW에서 예상 충전시간은 ${durationText}입니다.`);
+    status(ui.charge_session_status, sessionSummary.join(' ') || '계산 결과가 없습니다. 충전량과 함께 요금은 단가를, 시간은 평균 출력을 입력하세요. 무료 충전은 단가에 0을 직접 입력하세요.', session || duration);
     ui.charge_weighted_price.textContent = mixed ? `${number(mixed.weightedPrice)}원/kWh` : '';
     ui.charge_monthly_cost.textContent = mixed ? money(mixed.monthlyCost) : '';
     ui.charge_annual_cost.textContent = mixed ? money(mixed.annualCost) : '';
@@ -136,7 +166,7 @@ export function initEvChargePlanner(documentRoot = globalThis.document, browserW
         if (url !== browserWindow.location.href) browserWindow.history.replaceState(browserWindow.history.state, '', url);
       } catch (_) { /* A restricted history API must not prevent local calculation. */ }
     }
-    return {session, mixed};
+    return {session, duration, mixed};
   }
   for (const id of ['charge_session_form', 'charge_mixed_form']) {
     ui[id].addEventListener('input', () => render());

@@ -2,9 +2,14 @@
   const form=document.querySelector('#simpleCostForm');if(!form)return;
   const field=id=>document.getElementById(id),kind=form.dataset.kind,math=CAR_COST_MATH;
   const fuelTrip = kind === 'fuel-cost' && field('tripMode') && field('tripPeople');
+  const commuteDays = fuelTrip && field('commuteDays');
   const format = value => value.toLocaleString('ko-KR', {maximumFractionDigits: 6});
   const money=n=>Math.round(n).toLocaleString('ko-KR')+'원';
   const number=id=>{const raw=String(field(id).value).trim();return /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(raw)?Number(raw):NaN;};
+  function workdays(raw) {
+    const days = Number(raw);
+    return /^\d+(?:\.0+)?$/.test(raw) && days >= 1 && days <= 31 ? days : null;
+  }
   const query=new URLSearchParams(location.search);
   const restoreNumber=(id,min,max)=>{
     if(!query.has(id))return false;
@@ -23,6 +28,13 @@
     restoreNumber('distance',0,10000000);restoreNumber('efficiency',0.000001,10000);
     if (fuelTrip) {
       if (query.get('tripMode') === 'roundtrip') field('tripMode').value = 'roundtrip';
+      if (commuteDays && query.get('tripMode') === 'commute') {
+        field('tripMode').value = 'commute';
+        if (query.has('commuteDays')) {
+          const days = workdays(query.get('commuteDays').trim());
+          commuteDays.value = days === null ? '' : String(days);
+        }
+      }
       restoreNumber('tripPeople', 1, 100);
     }
   }
@@ -32,6 +44,10 @@
     try{
       const url=new URL(location.href),ids=kind==='car-tax'?['taxFuel','cc','registration']:kind==='fuel-cost'?['distance','efficiency','unitPrice','fuel']:['distance','efficiency','unitPrice'];
       if (fuelTrip) ids.push('tripMode', 'tripPeople');
+      if (commuteDays) {
+        if (field('tripMode').value === 'commute') url.searchParams.set('commuteDays', commuteDays.value);
+        else url.searchParams.delete('commuteDays');
+      }
       for(const id of ids){const value=field(id).value.trim();if(value)url.searchParams.set(id,value);else url.searchParams.delete(id);}
       history.replaceState(history.state,'',url);
     }catch{/* Calculation remains usable when history is unavailable. */}
@@ -45,14 +61,31 @@
       output.textContent=tax?money(tax.total):'입력값을 확인하세요';
       note.textContent=tax?`자동차세 ${money(tax.auto)} + 지방교육세 ${money(tax.education)} · 차령 경감 ${(tax.discount*100).toLocaleString('ko-KR',{maximumFractionDigits:1})}%`:'배기량과 차령기산 참고월을 입력하세요.';
     }else{
-      const roundTrip = fuelTrip && field('tripMode').value === 'roundtrip';
+      const tripMode = fuelTrip && field('tripMode').value;
+      const monthly = commuteDays && tripMode === 'commute';
       if (fuelTrip) {
         field('fuelTripDetails').hidden = true;
-        field('fuelTripDistanceLabel').textContent = roundTrip ? '편도 주행거리 (km)' : '전체 주행거리 (km)';
+        field('fuelTripDistanceLabel').textContent = monthly ? '편도 출근 거리 (km)' : tripMode === 'roundtrip' ? '편도 주행거리 (km)' : '전체 주행거리 (km)';
+        if (commuteDays) {
+          commuteDays.disabled = !monthly;
+          field('commuteDaysField').hidden = !monthly;
+          field('fuelResultTitle').textContent = monthly ? '월 출퇴근 기름값' : '예상 유류비';
+        }
       }
       if(kind==='fuel-cost'&&!['gasoline','diesel','lpg'].includes(field('fuel').value)){output.textContent='연료 종류를 선택하세요';note.textContent='휘발유·경유·LPG 중 계산할 연료를 다시 선택하세요.';return;}
       const enteredDistance = number('distance');
-      const distance = roundTrip ? enteredDistance * 2 : enteredDistance;
+      let distance = enteredDistance;
+      if (monthly) {
+        const days = workdays(commuteDays.value);
+        if (days === null) {
+          output.textContent = '월 출근일을 확인하세요';
+          note.textContent = '출근한 날을 1일부터 31일 사이의 정수로 입력하세요.';
+          return;
+        }
+        distance = enteredDistance * 2 * days;
+      } else if (tripMode === 'roundtrip') {
+        distance = enteredDistance * 2;
+      }
       const efficiency = number('efficiency'), price = number('unitPrice');
       const explicitZero=price===0&&!/[1-9]/.test(String(field('unitPrice').value).split(/[eE]/)[0]);
       const valid=[enteredDistance,efficiency,price].every(Number.isFinite)&&enteredDistance>=0&&enteredDistance<=10000000&&efficiency>=0.000001&&efficiency<=10000&&(price===0||price>=0.000001)&&price<=10000000;
@@ -68,6 +101,7 @@
         field('fuelTripDetails').hidden = false;
       }
       note.textContent=cost==null?'거리는 0 이상, 연비·전비는 0 초과, 단가는 0 이상인 값을 입력 범위 안에서 입력하세요.':`${format(distance)} km ÷ ${format(efficiency)} ${kind==='fuel-cost'?'km/L':'km/kWh'} × ${format(price)} ${kind==='fuel-cost'?'원/L':'원/kWh'}`;
+      if (monthly && cost !== null) note.textContent = `편도 ${format(enteredDistance)} km × 2 × ${commuteDays.value}일 = 월 ${format(distance)} km. ${note.textContent}`;
     }
   }
   form.addEventListener('submit',e=>{e.preventDefault();render();syncUrl();});form.addEventListener('input',()=>{render();syncUrl();});form.addEventListener('change',()=>{render();syncUrl();});

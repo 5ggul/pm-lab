@@ -55,7 +55,10 @@ function summarizePowertrains(rows){
 
 const missing=[];let officialDetail=0,manufacturerDetail=0,dimensionDetail=0;
 const details=[];
-for(const family of hierarchy.families||[]){
+// Archived KEA groups remain addressable in the family shards below.
+// The calculation index and the public list cover current source records only.
+const activeFamilies=hierarchy.families.filter(family=>family.active_record_count>0);
+for(const family of activeFamilies){
   const rows=rowsByFamily.get(family.family_id)||[];
   if(!rows.length){missing.push(family.family_id);continue}
   officialDetail++;
@@ -87,7 +90,7 @@ const generatedAt=new Date().toISOString();
 const status={
   ok:missing.length===0,
   generated_at:generatedAt,
-  families:(hierarchy.families||[]).length,
+  families:activeFamilies.length,
   official_kea_detail_families:officialDetail,
   manufacturer_detail_families:manufacturerDetail,
   physical_dimension_families:dimensionDetail,
