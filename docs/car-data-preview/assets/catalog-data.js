@@ -1,16 +1,16 @@
 /* GENERATED FILE. Source: data/vehicles/*.json + data/fuel-price.json */
 window.CAR_CATALOG={
   "generatedFrom": "data/vehicles/manifest.json",
-  "dataAsOf": "2026-12-27",
+  "dataAsOf": "2026-12-28",
   "annualKm": 20000,
   "taxYear": 2026,
   "taxRuleEffectiveDate": "2026-07-01",
   "taxRuleSource": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029491353",
-  "gasPrice": 1806.26,
-  "dieselPrice": 1798.28,
-  "lpgPrice": 1177.84,
+  "gasPrice": 1805.73,
+  "dieselPrice": 1797.76,
+  "lpgPrice": 1177.91,
   "fuelPriceSource": "한국석유공사 오피넷 전국 평균",
-  "fuelPriceAsOf": "2026-12-27",
+  "fuelPriceAsOf": "2026-12-28",
   "fuelPriceStale": false,
   "cars": [
     {
@@ -163,8 +163,8 @@ window.CAR_CATALOG={
         "tax": 649220,
         "taxBase": 499400,
         "educationTax": 149820,
-        "annualEnergy": 3087624,
-        "total": 3736844
+        "annualEnergy": 3086718,
+        "total": 3735938
       },
       "variants": [
         {
@@ -669,8 +669,8 @@ window.CAR_CATALOG={
         "tax": 649220,
         "taxBase": 499400,
         "educationTax": 149820,
-        "annualEnergy": 3344926,
-        "total": 3994146
+        "annualEnergy": 3343944,
+        "total": 3993164
       },
       "variants": [
         {
@@ -1377,8 +1377,8 @@ window.CAR_CATALOG={
         "tax": 290836,
         "taxBase": 223720,
         "educationTax": 67116,
-        "annualEnergy": 2408347,
-        "total": 2699183
+        "annualEnergy": 2407640,
+        "total": 2698476
       },
       "variants": [
         {
@@ -1626,8 +1626,8 @@ window.CAR_CATALOG={
         "tax": 649220,
         "taxBase": 499400,
         "educationTax": 149820,
-        "annualEnergy": 3010433,
-        "total": 3659653
+        "annualEnergy": 3009550,
+        "total": 3658770
       },
       "variants": [
         {
@@ -2767,8 +2767,8 @@ window.CAR_CATALOG={
         "tax": 649220,
         "taxBase": 499400,
         "educationTax": 149820,
-        "annualEnergy": 3686245,
-        "total": 4335465
+        "annualEnergy": 3685163,
+        "total": 4334383
       },
       "variants": [
         {
