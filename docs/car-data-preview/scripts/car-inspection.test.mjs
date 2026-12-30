@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {calculateInspectionWindow, createInspectionCalendar} from '../assets/car-inspection.js';
+import {calculateInspectionWindow, createInspectionCalendar, getInspectionTiming} from '../assets/car-inspection.js';
 
 test('subtracts 90 days and adds 31 days across calendar boundaries', () => {
   const inputs = [
@@ -22,6 +22,43 @@ test('rejects impossible and out-of-range dates without Date overflow normalizat
     assert.equal(createInspectionCalendar(invalid), null, String(invalid));
   }
   assert.equal(calculateInspectionWindow('2000-02-29').end, '2000-03-31');
+});
+
+test('reports the opening, remaining days and deadline against the Korean civil date', () => {
+  const expiry = '2026-03-01'; // Window opens 2025-12-01 and ends 2026-04-01.
+  for (const [instant, expected] of [
+    ['2025-11-30T14:59:59.999Z', '검사 기간이 시작되기까지 1일 남았습니다.'],
+    ['2025-11-30T15:00:00.000Z', '검사 기간입니다. 마감일까지 121일 남았습니다.'],
+    ['2026-03-31T14:59:59.999Z', '검사 기간입니다. 마감일까지 1일 남았습니다.'],
+    ['2026-03-31T15:00:00.000Z', '오늘이 검사받을 수 있는 마지막 날입니다.'],
+    ['2026-04-01T14:59:59.999Z', '오늘이 검사받을 수 있는 마지막 날입니다.']
+  ]) {
+    const result = getInspectionTiming(expiry, new Date(instant));
+    assert.equal(result.timing, expected);
+    assert.equal(result.penaltyNote, '');
+  }
+});
+
+test('overdue guidance uses days after the end of the window and is conditional on not inspecting', () => {
+  const expiry = '2026-03-01';
+  const end = Date.parse('2026-04-01T00:00:00+09:00');
+  for (const [days, amount] of [[1,/4만 원입니다/], [30,/4만 원입니다/],
+    [31,/2만 원이 더해지는 구간/], [114,/2만 원이 더해지는 구간/], [115,/60만 원 구간/]]) {
+    const result = getInspectionTiming(expiry, new Date(end + days * 86_400_000));
+    assert.equal(result.timing, `일반 검사 마감일이 ${days}일 지났습니다.`);
+    assert.match(result.penaltyNote, /^아직 검사받지 않았다면/);
+    assert.match(result.penaltyNote, amount);
+  }
+});
+
+test('historical deadlines do not receive a current penalty or a backdated opening date', () => {
+  const instant = new Date('2026-03-01T00:00:00Z');
+  for (const expiry of ['2022-04-14', '2024-12-31', '2026-02-30', '']) {
+    assert.equal(getInspectionTiming(expiry, instant), null);
+  }
+  assert.equal(getInspectionTiming('2025-01-01', instant).start, null);
+  assert.equal(getInspectionTiming('2025-01-01', instant).end, '2025-02-01');
+  assert.equal(getInspectionTiming('2025-04-01', instant).start, '2025-01-01');
 });
 
 test('creates one all-day calendar event at the deadline and a one-week reminder', () => {
