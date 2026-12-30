@@ -3,6 +3,8 @@ const sources = {
   reservation: 'https://www.cyberts.kr/cp/pvr/prm/readCpPvrPrsecResveMainView.do',
   fees: 'https://main.kotsa.or.kr/portal/contents.do?menuCode=01010102',
   faq: 'https://main.kotsa.or.kr/portal/bbs/faq_list.do?cateCode=C01&amp;menuCode=04010000',
+  penalty: 'https://www.suwon.go.kr/sw-www/deptHome/dep_traffic/traffic05/traffic05-03/traffic05-03-01.jsp',
+  documents: 'https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031055429',
   periodicLaw: 'https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032816139',
   comprehensiveLaw: 'https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031055443'
 };
@@ -10,8 +12,8 @@ const sources = {
 export function renderCarInspectionPage() {
   return {
     schemaType: 'WebPage',
-    title: '자동차 검사 기간 계산·조회·예약',
-    description: '검사 만료일로 검사 가능 기간을 계산하세요. TS 공식 조회·예약과 정기·종합검사 수수료를 확인할 수 있습니다.',
+    title: '자동차검사 기간 조회·예약과 과태료 기준',
+    description: '검사 유효기간 만료일을 입력하면 오늘 기준으로 남은 기간이나 지연 일수와 과태료 구간을 확인할 수 있습니다. 방문 준비물·검사 비용을 확인하고 TS에서 예약하세요.',
     content: `<section class="db-section car-inspection">
   <div class="db-shell">
     <div class="utility-grid">
@@ -20,9 +22,9 @@ export function renderCarInspectionPage() {
           <h2>검사 가능 기간 계산</h2>
           <div class="utility-fields">
             <label for="inspectionExpiry">검사 유효기간 만료일
-              <input id="inspectionExpiry" type="date" min="1900-01-01" max="9998-12-31" aria-describedby="inspectionExpiryHelp" required>
+              <input id="inspectionExpiry" type="date" min="2025-01-01" max="9998-12-31" aria-describedby="inspectionExpiryHelp" required>
             </label>
-            <p id="inspectionExpiryHelp" class="notice">검사 안내문에 표시된 만료일을 입력하세요. 날짜는 브라우저에서만 처리합니다.</p>
+            <p id="inspectionExpiryHelp" class="notice">안내문의 검사 유효기간 만료일을 입력하세요. 2025년 이후 만료일을 지원하며 입력한 날짜는 이 브라우저에서만 사용합니다.</p>
           </div>
           <button class="utility-button" type="submit" disabled>검사 기간 계산</button>
           <a class="inspection-date-lookup" href="${sources.lookup}">만료일 모르면 TS에서 조회</a>
@@ -30,14 +32,17 @@ export function renderCarInspectionPage() {
         </form>
         <p id="inspectionAnnouncement" class="inspection-sr-only" aria-live="polite" aria-atomic="true"></p>
         <section id="inspectionResult" class="tool-panel utility-result inspection-result" aria-labelledby="inspectionResultTitle" hidden>
-          <h2 id="inspectionResultTitle">법정 검사 기간</h2>
+          <h2 id="inspectionResultTitle">내 검사 일정</h2>
+          <p id="inspectionTiming" class="inspection-timing" hidden></p>
+          <p id="inspectionPenaltyNote" hidden></p>
           <dl class="inspection-dates">
             <div><dt>검사받을 수 있는 첫날</dt><dd><time id="inspectionStart"></time></dd></div>
             <div><dt>검사받을 수 있는 마지막 날</dt><dd><time id="inspectionEnd"></time></dd></div>
           </dl>
           <p class="notice">일반 기간 기준입니다. 검사소 휴무일과 예약 가능일은 사이버검사소에서 확인하세요.</p>
           <button id="inspectionCalendar" class="utility-button" type="button">마지막 날 캘린더에 저장</button>
-          <p class="notice">7일 전 알림이 포함된 일정 파일(.ics)을 받습니다. 캘린더 앱에서 파일을 열어 등록하세요. 실제 예약은 TS에서 진행합니다.</p>
+          <p id="inspectionCalendarHelp" class="notice">7일 전 알림이 포함된 일정 파일(.ics)을 받습니다. 캘린더 앱에서 파일을 열어 등록하세요.</p>
+          <a class="inspection-source" href="${sources.reservation}">TS에서 검사 예약하기</a>
         </section>
       </div>
       <section class="tool-panel inspection-lookup" aria-labelledby="inspectionLookupTitle">
@@ -47,6 +52,11 @@ export function renderCarInspectionPage() {
           <a href="${sources.lookup}">TS에서 내 차 검사 기간 조회</a>
           <a href="${sources.reservation}">TS 자동차 검사 예약</a>
         </nav>
+        <nav class="utility-links inspection-page-links" aria-label="자동차검사 안내 바로가기">
+          <a href="#inspection-penalty">검사 지연 과태료</a>
+          <a href="#inspection-checklist">방문 준비물</a>
+          <a href="#inspectionFeesTitle">검사 비용</a>
+        </nav>
       </section>
     </div>
   </div>
@@ -54,6 +64,29 @@ export function renderCarInspectionPage() {
 <section class="db-section car-inspection" data-reviewed-tool="car-inspection">
   <div class="db-shell">
     <div class="utility-reading">
+      <div class="inspection-reference" role="region" aria-labelledby="inspection-penalty">
+        <h2 id="inspection-penalty">자동차검사 과태료는 언제부터 붙나요?</h2>
+        <p>검사 가능 기간의 <strong>마지막 날 다음 날</strong>이 지연 1일째입니다. 안내문에 적힌 유효기간 만료일과 구분해서 보세요.</p>
+        <dl class="inspection-penalty-bands">
+          <div><dt>지연 1~30일</dt><dd>4만 원</dd></div>
+          <div><dt>31~114일</dt><dd>4만 원에 31일째부터 3일 초과마다 2만 원 가산</dd></div>
+          <div><dt>115일 이상</dt><dd>60만 원</dd></div>
+        </dl>
+        <p class="notice">일반 정기·종합검사를 받지 않았을 때의 기준입니다. 이미 검사를 받았다면 오늘까지의 경과 일수를 적용하지 않습니다. 유예·연장이나 개별 통지가 있으면 안내받은 기한과 관할 지자체 고지액을 확인하세요.</p>
+        <a class="inspection-source" href="${sources.penalty}">공식 과태료 부과 기준 보기</a>
+      </div>
+      <div class="inspection-reference" role="region" aria-labelledby="inspection-checklist">
+        <h2 id="inspection-checklist">자동차검사 방문 준비물</h2>
+        <ul>
+          <li><strong>검사받을 차량</strong>을 예약한 검사소로 가져가세요.</li>
+          <li><strong>의무보험 가입증명서</strong>는 검사소에서 가입 여부를 전산으로 확인하면 제출을 생략할 수 있습니다. 전산 확인이 어려우면 증명서가 필요합니다.</li>
+          <li>일반 승용차 정기·종합검사의 법정 구비서류에 자동차등록증 원본은 포함되지 않습니다. 특수장비 장착 차량은 해당 검사소에 추가 서류를 확인하세요.</li>
+        </ul>
+        <nav class="utility-links inspection-source-links" aria-label="검사 구비서류 근거">
+          <a href="${sources.periodicLaw}">정기검사 구비서류</a>
+          <a href="${sources.documents}">종합검사 구비서류</a>
+        </nav>
+      </div>
       <h2>자동차 검사 기간 계산 기준과 예시</h2>
       <p data-calculation-formula="inspection-window">자동차 정기검사와 종합검사의 일반 검사 기간은 검사 유효기간 만료일 <strong>90일 전</strong>부터 <strong>31일 후</strong>까지입니다. 첫날과 마지막 날을 포함합니다.</p>
       <p data-calculation-example="inspection-window">만료일이 <time datetime="2027-01-15">2027-01-15</time>라면 <time datetime="2026-10-17">2026-10-17</time>부터 <time datetime="2027-02-15">2027-02-15</time>까지 검사받을 수 있습니다.</p>

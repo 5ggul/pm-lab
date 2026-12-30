@@ -346,6 +346,8 @@ try {
 
   await scenario('inspection dates, keyboard validation and private calendar download', async () => {
     await open(page, inspectionRoute);
+    // The calendar action is available only while this fixture's deadline is still ahead.
+    await page.clock.setFixedTime(new Date('2027-01-10T03:00:00Z'));
     const expiry = page.locator('#inspectionExpiry');
     const result = page.locator('#inspectionResult');
     const announce = page.locator('#inspectionAnnouncement');
@@ -391,6 +393,51 @@ try {
     }
   });
 
+  await scenario('inspection overdue guidance uses Seoul dates and the last permitted day', async () => {
+    const timedPage = await qaPage({timezoneId:'America/Los_Angeles'});
+    try {
+      // Seoul has just reached June 1 while UTC and the browser are still on May 31.
+      await timedPage.clock.setFixedTime(new Date('2026-05-31T15:15:00Z'));
+      await open(timedPage,inspectionRoute);
+      const expiry = timedPage.locator('#inspectionExpiry');
+      const submit = timedPage.locator('#inspectionForm button[type="submit"]');
+      const timing = timedPage.locator('#inspectionTiming');
+      const penalty = timedPage.locator('#inspectionPenaltyNote');
+      const bands = [
+        {expiry:'2026-05-01',days:0},
+        {expiry:'2026-04-30',days:1},
+        {expiry:'2026-04-01',days:30},
+        {expiry:'2026-03-31',days:31},
+        {expiry:'2026-01-06',days:115}
+      ];
+      for (const entry of bands) {
+        await expiry.fill(entry.expiry);
+        check(await timedPage.locator('#inspectionResult').isHidden(), 'changing the expiry clears the previous inspection status');
+        await submit.press('Enter');
+        const status = await timing.innerText();
+        if (!entry.days) {
+          check(/오늘/.test(status) && /마감|마지막/.test(status), 'inspection is still on time on the last permitted Seoul date',status);
+          check(await timedPage.locator('#inspectionCalendar').isVisible(), 'deadline day still offers a calendar entry');
+          check(await penalty.isHidden() || !/4\s*만\s*원|40,000\s*원/.test(await penalty.innerText()), 'the last permitted day carries no late fee');
+          continue;
+        }
+        check(new RegExp('(?:^|[^0-9])'+entry.days+'\\s*일').test(status) && /지연|경과|지났|늦/.test(status), 'inspection reports '+entry.days+' overdue days',status);
+        const rule = await penalty.innerText();
+        check(await timedPage.locator('#inspectionCalendar').isHidden() && await timedPage.locator('#inspectionCalendarHelp').isHidden(), 'overdue periods have no expired calendar reminder');
+        check(await timedPage.locator('#inspectionResult').getByRole('link',{name:'TS에서 검사 예약하기'}).isVisible(), 'overdue drivers can open the official reservation');
+        if (entry.days <= 30) check(/4\s*만\s*원|40,000\s*원/.test(rule), 'first 30 days use the base inspection penalty',rule);
+        else if (entry.days === 31) check(/3\s*일/.test(rule) && /2\s*만\s*원|20,000\s*원/.test(rule), 'day 31 shows the statutory increment rule',rule);
+        else check(/60\s*만\s*원|600,000\s*원/.test(rule), 'day 115 reaches the maximum inspection penalty',rule);
+      }
+      await expiry.fill('2024-12-31');
+      await submit.press('Enter');
+      check(await expiry.getAttribute('min') === '2025-01-01' && await expiry.evaluate(input => input.validity.rangeUnderflow), 'historical expiry cannot use the current inspection rules');
+      check(await timedPage.locator('#inspectionResult').isHidden() && await penalty.isHidden(), 'no previous penalty survives a historical date');
+    } finally {
+      await timedPage.context().close();
+    }
+  });
+
   await scenario('inspection fees and official handoffs are readable without scripts', async () => {
     const staticPage = await qaPage({javaScriptEnabled:false});
     try {
@@ -398,6 +445,16 @@ try {
       const content = await staticPage.locator('main').innerText();
       check(/90\s*일/.test(content) && /31\s*일/.test(content), 'inspection date rule remains readable with JavaScript disabled');
       check(content.includes('23,000') && /정기검사/.test(content) && /종합검사/.test(content), 'published fees distinguish periodic and comprehensive inspections without JavaScript');
+      const penaltyGuide = staticPage.locator('#inspection-penalty');
+      const checklist = staticPage.locator('#inspection-checklist');
+      check(await penaltyGuide.isVisible() && await checklist.isVisible(), 'inspection penalty and visit checklist are available without JavaScript');
+      const penaltyText = await staticPage.getByRole('region',{name:'자동차검사 과태료는 언제부터 붙나요?'}).innerText();
+      const checklistText = await staticPage.getByRole('region',{name:'자동차검사 방문 준비물'}).innerText();
+      check(/30\s*일/.test(penaltyText) && /115\s*일/.test(penaltyText) && /60\s*만\s*원|600,000\s*원/.test(penaltyText), 'static inspection penalty explains the first and maximum bands');
+      check(/보험/.test(checklistText) && /전산/.test(checklistText), 'inspection checklist covers electronic confirmation of mandatory insurance');
+      const sourceLinks = await staticPage.locator('main a[href^="https://"]').evaluateAll(links => links.map(link => link.href));
+      check(sourceLinks.some(link => new URL(link).hostname.endsWith('kotsa.or.kr') && link.includes('faq')), 'static inspection guide links to the official TS guidance');
+      check(sourceLinks.some(link => new URL(link).hostname === 'www.law.go.kr'), 'inspection guidance cites the legal basis without scripts');
       for (const url of [
         'https://www.cyberts.kr/is/pvi/pvi/readIsPviPrsecValidityInqireView.do',
         'https://www.cyberts.kr/cp/pvr/prm/readCpPvrPrsecResveMainView.do'
